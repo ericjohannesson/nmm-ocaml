@@ -1143,7 +1143,7 @@ let rec string_of_ts_c_ref (doc_settings : t_doc_settings)
       | [] -> raise (Error "path to id cannot be empty"))
 
 let check_cref_table (doc_settings : t_doc_settings) (table : t_cref_table) :
-    t_cref_table =
+    unit =
   let rec aux1 (lst : t_cref_table) (acc : (Doc_types.tr_id * t_path) list) :
       (Doc_types.tr_id * t_path) list =
     match lst with
@@ -1180,8 +1180,7 @@ let check_cref_table (doc_settings : t_doc_settings) (table : t_cref_table) :
         | false -> aux2 tl)
   in
   let lst : (Doc_types.tr_id * t_path) list = aux1 table [] in
-  let _ : unit = aux2 lst in
-  table
+  aux2 lst
 
 (* labels *)
 
