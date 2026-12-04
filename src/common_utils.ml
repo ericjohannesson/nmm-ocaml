@@ -723,6 +723,11 @@ let doc_settings_of_preamble_options (options : t_preamble_options) :
       | Some value -> value
       | None -> default.nte_numbering
     );
+    auto_numbering = (
+      match options.auto_numbering with
+      | Some value -> value
+      | None -> default.auto_numbering
+    );
     allow_custom_numbering = (
       match options.allow_custom_numbering with
       | Some value -> value
