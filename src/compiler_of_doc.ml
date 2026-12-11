@@ -7,7 +7,7 @@ exception Error of string
 
 type t_acc =
   | CREF_TABLE of t_cref_table
-  | LINES of string list
+  | TXT of string list
   | EXML of Xml.xml list
   | MARGIN_LABELS of string list
   | NTE_TABLE of t_nte_table
@@ -16,7 +16,7 @@ type t_acc =
 
 let add_empty_lines_after_blk (tl : tu_blk list) (acc : t_acc) : t_acc =
   match (tl, acc) with
-  | _ :: _, LINES lines -> LINES (List.concat [ lines; [ "" ] ])
+  | _ :: _, TXT lines -> TXT (List.concat [ lines; [ "" ] ])
   | _, _ -> acc
 
 let rec acc_of_ts_blks (doc_settings : t_doc_settings)
@@ -38,7 +38,7 @@ let rec acc_of_ts_blks (doc_settings : t_doc_settings)
   match blks with
   | Cs_blks (blk_list : tu_blk list) -> (
       match acc with
-      | LINES _ ->
+      | TXT _ ->
           let filter (blk : tu_blk) : tu_blk option =
             match blk with Cu_blk_nte _ -> None | _ -> Some blk
           in
@@ -88,11 +88,11 @@ and acc_of_ts_blk_qtn (doc_settings : t_doc_settings) (path : t_path)
     (acc : t_acc) (blk_qtn : ts_blk_qtn) : t_acc =
   match acc with
   | MARGIN_LABELS _ | CREF_TABLE _ | NTE_TABLE _ -> acc
-  | LINES acc_lines ->
+  | TXT acc_lines ->
       let lines : string list =
         Txt_utils.lines_of_ts_blk_qtn doc_settings path blk_qtn
       in
-      LINES (List.concat [ acc_lines; lines ])
+      TXT (List.concat [ acc_lines; lines ])
   | EXML acc_list ->
       let exml : Xml.xml = Exml_utils.xml_of_ts_blk_qtn blk_qtn in
       EXML (List.concat [ acc_list; [ exml ] ])
@@ -104,12 +104,12 @@ and acc_of_ts_blk_txt (doc_settings : t_doc_settings)
     (acc : t_acc) (blk_txt : ts_blk_txt) : t_acc =
   match acc with
   | MARGIN_LABELS _ | CREF_TABLE _ -> acc
-  | LINES acc_lines ->
+  | TXT acc_lines ->
       let lines : string list =
         Txt_utils.lines_of_ts_blk_txt doc_settings cref_table nte_table path
           blk_txt
       in
-      LINES (List.concat [ acc_lines; lines ])
+      TXT (List.concat [ acc_lines; lines ])
   | EXML acc_list ->
       let exml : Xml.xml =
         Exml_utils.xml_of_ts_blk_txt doc_settings cref_table nte_table path
@@ -152,9 +152,9 @@ and acc_of_ts_blk_dsp (doc_settings : t_doc_settings)
           match acc with
           | MARGIN_LABELS _ -> (acc, auto_nr)
           | CREF_TABLE _ | NTE_TABLE _ -> aux auto_nr acc dsp_line_list
-          | LINES acc_lines -> (
-              match aux auto_nr (LINES []) dsp_line_list with
-              | LINES lines, nr -> (LINES (List.concat [ acc_lines; lines ]), nr)
+          | TXT acc_lines -> (
+              match aux auto_nr (TXT []) dsp_line_list with
+              | TXT lines, nr -> (TXT (List.concat [ acc_lines; lines ]), nr)
               | _ -> raise (Error "accumulator type"))
           | EXML acc_list -> (
               match aux auto_nr (EXML []) dsp_line_list with
@@ -173,12 +173,12 @@ and acc_of_tr_dsp_line (doc_settings : t_doc_settings)
       | Some (id : tr_id) ->
           CREF_TABLE ((id, path, Cref_element_dsp_line dsp_line) :: table)
       | None -> acc)
-  | LINES acc_lines ->
+  | TXT acc_lines ->
       let lines : string list =
         Txt_utils.lines_of_tr_dsp_line doc_settings cref_table nte_table path
           dsp_line
       in
-      LINES (List.concat [ acc_lines; lines ])
+      TXT (List.concat [ acc_lines; lines ])
   | EXML acc_list ->
       let exml : Xml.xml =
         Exml_utils.xml_of_tr_dsp_line doc_settings cref_table nte_table path
@@ -198,11 +198,11 @@ and acc_of_ts_blk_vrb (doc_settings : t_doc_settings) (path : t_path)
     (acc : t_acc) (blk_vrb : ts_blk_vrb) : t_acc =
   match acc with
   | NTE_TABLE _ | MARGIN_LABELS _ | CREF_TABLE _ -> acc
-  | LINES acc_lines ->
+  | TXT acc_lines ->
       let lines : string list =
         Txt_utils.lines_of_ts_blk_vrb doc_settings path blk_vrb
       in
-      LINES (List.concat [ acc_lines; lines ])
+      TXT (List.concat [ acc_lines; lines ])
   | EXML acc_list ->
       let exml : Xml.xml = Exml_utils.xml_of_ts_blk_vrb blk_vrb in
       EXML (List.concat [ acc_list; [ exml ] ])
@@ -248,7 +248,7 @@ and acc_of_tr_blk_nte (doc_settings : t_doc_settings)
   | CREF_TABLE table ->
       CREF_TABLE
         ((blk_nte.fld_blk_nte_id, path, Cref_element_blk_nte blk_nte) :: table)
-  | MARGIN_LABELS _ | LINES _ | EXML _ | NTE_TABLE _ -> acc
+  | MARGIN_LABELS _ | TXT _ | EXML _ | NTE_TABLE _ -> acc
 
 and lines_of_nte_blks (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (path : t_path) (blks : ts_blks) : string list =
@@ -259,8 +259,8 @@ and lines_of_nte_blks (doc_settings : t_doc_settings)
     | CREF_TABLE table -> table
     | _ -> raise (Error "accumulator type")
   in
-  match acc_of_ts_blks doc_settings new_cref_table [] path (LINES []) blks with
-  | LINES lines -> (
+  match acc_of_ts_blks doc_settings new_cref_table [] path (TXT []) blks with
+  | TXT lines -> (
       match lines with
       | hd :: tl -> insert_label doc_settings path hd :: tl
       | [] -> [])
@@ -492,18 +492,18 @@ and acc_of_tr_blk_itm (doc_settings : t_doc_settings)
       in
       acc_of_ts_blks doc_settings cref_table nte_table path new_acc
         blk_itm.fld_blk_itm_main
-  | LINES acc_lines -> (
+  | TXT acc_lines -> (
       match
-        acc_of_ts_blks doc_settings cref_table nte_table path (LINES [])
+        acc_of_ts_blks doc_settings cref_table nte_table path (TXT [])
           blk_itm.fld_blk_itm_main
       with
-      | LINES (lines : string list) ->
+      | TXT (lines : string list) ->
           let head : string = List.hd lines in
           let newhead : string =
             Txt_utils.insert_label doc_settings path head
           in
           let newlines : string list = newhead :: List.tl lines in
-          LINES (List.concat [ acc_lines; newlines ])
+          TXT (List.concat [ acc_lines; newlines ])
       | _ -> raise (Error "accumulator type"))
   | EXML acc_list ->
       let xml_list_main =
@@ -547,18 +547,18 @@ and acc_of_ts_blk_blt (doc_settings : t_doc_settings)
       | MARGIN_LABELS _ -> acc
       | NTE_TABLE _ | CREF_TABLE _ ->
           acc_of_ts_blks doc_settings cref_table nte_table path acc blks
-      | LINES acc_lines -> (
+      | TXT acc_lines -> (
           match
-            acc_of_ts_blks doc_settings cref_table nte_table path (LINES [])
+            acc_of_ts_blks doc_settings cref_table nte_table path (TXT [])
               blks
           with
-          | LINES (lines_hd :: lines_tl : string list) ->
+          | TXT (lines_hd :: lines_tl : string list) ->
               let new_head : string =
                 Txt_utils.insert_label doc_settings path lines_hd
               in
               let new_lines : string list = new_head :: lines_tl in
-              LINES (List.concat [ acc_lines; new_lines ])
-          | LINES [] -> raise (Error "blk_blt empty")
+              TXT (List.concat [ acc_lines; new_lines ])
+          | TXT [] -> raise (Error "blk_blt empty")
           | _ -> raise (Error "accumulator type"))
       | EXML acc_list ->
           let xml_list_main : Xml.xml list =
@@ -617,17 +617,17 @@ let acc_of_tr_par_std (doc_settings : t_doc_settings)
       in
       acc_of_ts_blks doc_settings cref_table nte_table path newacc
         par_std.fld_par_main
-  | LINES acc_lines -> (
+  | TXT acc_lines -> (
       let new_par = Txt_utils.copy_hdr_to_main doc_settings par_std in
       let lines_endnotes : string list =
         lines_of_nte_table doc_settings cref_table path nte_table
       in
       match
-        acc_of_ts_blks doc_settings cref_table nte_table path_origin (LINES [])
+        acc_of_ts_blks doc_settings cref_table nte_table path_origin (TXT [])
           new_par.fld_par_main
       with
-      | LINES (hd :: tl) ->
-          LINES
+      | TXT (hd :: tl) ->
+          TXT
             (List.concat
                [
                  acc_lines;
@@ -708,7 +708,7 @@ let acc_of_tu_par (doc_settings : t_doc_settings) (cref_table : t_cref_table)
 
 let add_empty_lines_after_par (tl : tu_par list) (acc : t_acc) : t_acc =
   match (tl, acc) with
-  | _ :: _, LINES lines -> LINES (List.concat [ lines; [ ""; "" ] ])
+  | _ :: _, TXT lines -> TXT (List.concat [ lines; [ ""; "" ] ])
   | _, _ -> acc
 
 let acc_of_ts_pars (doc_settings : t_doc_settings) (cref_table : t_cref_table)
@@ -769,16 +769,16 @@ let acc_of_tr_sec (doc_settings : t_doc_settings) (cref_table : t_cref_table)
       in
       acc_of_sec_main doc_settings cref_table nte_table path newacc
         sec.fld_sec_main
-  | LINES acc_lines ->
+  | TXT acc_lines ->
       let lines : string list =
         match (sec.fld_sec_hdr, sec.fld_sec_main) with
         | None, Cu_pars_or_blks_blks _ -> (
             match
-              acc_of_sec_main doc_settings cref_table nte_table path (LINES [])
+              acc_of_sec_main doc_settings cref_table nte_table path (TXT [])
                 sec.fld_sec_main
             with
-            | LINES (hd :: tl) -> insert_label doc_settings path hd :: tl
-            | LINES [] -> raise (Error "sec empty")
+            | TXT (hd :: tl) -> insert_label doc_settings path hd :: tl
+            | TXT [] -> raise (Error "sec empty")
             | _ -> raise (Error "accumulator type"))
         | _, _ -> (
             let lines_hdr : string list =
@@ -786,10 +786,10 @@ let acc_of_tr_sec (doc_settings : t_doc_settings) (cref_table : t_cref_table)
                 path sec.fld_sec_hdr
             in
             match
-              acc_of_sec_main doc_settings cref_table nte_table path (LINES [])
+              acc_of_sec_main doc_settings cref_table nte_table path (TXT [])
                 sec.fld_sec_main
             with
-            | LINES lines_main -> List.concat [ lines_hdr; lines_main ]
+            | TXT lines_main -> List.concat [ lines_hdr; lines_main ]
             | _ -> raise (Error "accumulator type"))
       in
       let lines_endnotes : string list =
@@ -798,7 +798,7 @@ let acc_of_tr_sec (doc_settings : t_doc_settings) (cref_table : t_cref_table)
             lines_of_nte_table doc_settings cref_table path nte_table
         | _ -> []
       in
-      LINES (List.concat [ acc_lines; lines; lines_endnotes ])
+      TXT (List.concat [ acc_lines; lines; lines_endnotes ])
   | EXML acc_list ->
       let xml_list_main : Xml.xml list =
         match
@@ -858,7 +858,7 @@ let acc_of_tr_sec (doc_settings : t_doc_settings) (cref_table : t_cref_table)
 
 let add_empty_lines_after_sec (tl : tr_sec list) (acc : t_acc) : t_acc =
   match (tl, acc) with
-  | _ :: _, LINES lines -> LINES (List.concat [ lines; [ ""; ""; "" ] ])
+  | _ :: _, TXT lines -> TXT (List.concat [ lines; [ ""; ""; "" ] ])
   | _, _ -> acc
 
 let is_appendix (sec : tr_sec) : bool =
@@ -939,17 +939,17 @@ let acc_of_tr_ch (doc_settings : t_doc_settings) (cref_table : t_cref_table)
       in
       acc_of_ch_main doc_settings cref_table nte_table path newacc
         ch.fld_ch_main
-  | LINES acc_lines ->
+  | TXT acc_lines ->
       let lines_hdr : string list =
         Txt_utils.lines_of_ts_hdr_opt doc_settings cref_table nte_table path
           ch.fld_ch_hdr
       in
       let lines_main : string list =
         match
-          acc_of_ch_main doc_settings cref_table nte_table path (LINES [])
+          acc_of_ch_main doc_settings cref_table nte_table path (TXT [])
             ch.fld_ch_main
         with
-        | LINES lines -> lines
+        | TXT lines -> lines
         | _ -> raise (Error "accumulator type")
       in
       let lines_endnotes : string list =
@@ -958,7 +958,7 @@ let acc_of_tr_ch (doc_settings : t_doc_settings) (cref_table : t_cref_table)
             lines_of_nte_table doc_settings cref_table path nte_table
         | _ -> []
       in
-      LINES (List.concat [ acc_lines; lines_hdr; lines_main; lines_endnotes ])
+      TXT (List.concat [ acc_lines; lines_hdr; lines_main; lines_endnotes ])
   | EXML acc_list ->
       let xml_list_main : Xml.xml list =
         match
@@ -1010,7 +1010,7 @@ let acc_of_tr_ch (doc_settings : t_doc_settings) (cref_table : t_cref_table)
 
 let add_empty_lines_after_ch (tl : tr_ch list) (acc : t_acc) : t_acc =
   match (tl, acc) with
-  | _ :: _, LINES lines -> LINES (List.concat [ lines; [ ""; ""; ""; "" ] ])
+  | _ :: _, TXT lines -> TXT (List.concat [ lines; [ ""; ""; ""; "" ] ])
   | _, _ -> acc
 
 let acc_of_ts_chs (doc_settings : t_doc_settings) (cref_table : t_cref_table)
@@ -1038,7 +1038,7 @@ let acc_of_ts_abstract (doc_settings : t_doc_settings)
   match abstract with
   | Cs_abstract (blks : ts_blks) -> (
       match acc with
-      | LINES _ -> (
+      | TXT _ -> (
           let padding : string list =
             match doc_class with
             | DOC_CHS -> [ ""; ""; ""; "" ]
@@ -1054,10 +1054,10 @@ let acc_of_ts_abstract (doc_settings : t_doc_settings)
             | _ -> lines_of_nte_table doc_settings cref_table path nte_table
           in
           match
-            acc_of_ts_blks doc_settings cref_table nte_table path (LINES [])
+            acc_of_ts_blks doc_settings cref_table nte_table path (TXT [])
               blks
           with
-          | LINES lines -> LINES (List.concat [ hdr; lines; endnotes; padding ])
+          | TXT lines -> TXT (List.concat [ hdr; lines; endnotes; padding ])
           | _ -> raise (Error "accumulator type"))
       | EXML _ ->
           let hdr : Xml.xml list =
@@ -1097,7 +1097,7 @@ let acc_of_ts_refs (doc_settings : t_doc_settings) (cref_table : t_cref_table)
   match refs with
   | Cs_refs (blks : ts_blks) -> (
       match acc with
-      | LINES _ -> (
+      | TXT _ -> (
           let padding : string list =
             match doc_class with
             | DOC_CHS -> [ ""; ""; ""; "" ]
@@ -1113,10 +1113,10 @@ let acc_of_ts_refs (doc_settings : t_doc_settings) (cref_table : t_cref_table)
             | _ -> lines_of_nte_table doc_settings cref_table path nte_table
           in
           match
-            acc_of_ts_blks doc_settings cref_table nte_table path (LINES [])
+            acc_of_ts_blks doc_settings cref_table nte_table path (TXT [])
               blks
           with
-          | LINES lines -> LINES (List.concat [ padding; hdr; lines; endnotes ])
+          | TXT lines -> TXT (List.concat [ padding; hdr; lines; endnotes ])
           | _ -> raise (Error "accumulator type"))
       | EXML _ ->
           let hdr : Xml.xml list =
@@ -1244,7 +1244,7 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
         | _ -> raise (Error "accumulator type")
       in
       CREF_TABLE (List.concat [ table_abstract; table_main; table_refs ])
-  | LINES _ ->
+  | TXT _ ->
       let lines_title : string list =
         Txt_utils.lines_of_ts_title_opt doc_settings doc.fld_doc_title
       in
@@ -1262,7 +1262,7 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
               acc_of_ts_abstract doc_settings cref_table nte_table doc_class
                 (ABSTRACT_NODE :: path) acc abstract
             with
-            | LINES lines -> lines
+            | TXT lines -> lines
             | _ -> raise (Error "accumulator type"))
       in
       let lines_refs : string list =
@@ -1273,7 +1273,7 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
               acc_of_ts_refs doc_settings cref_table nte_table doc_class
                 (REFS_NODE :: path) acc refs
             with
-            | LINES lines -> lines
+            | TXT lines -> lines
             | _ -> raise (Error "accumulator type"))
       in
       let lines_main : string list =
@@ -1281,7 +1281,7 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
           acc_of_tu_doc_main doc_settings cref_table nte_table path acc
             doc.fld_doc_main
         with
-        | LINES lines -> lines
+        | TXT lines -> lines
         | _ -> raise (Error "accumulator type")
       in
       let lines_authors_date : string list =
@@ -1296,7 +1296,7 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
         | DOC_BLKS -> lines_of_nte_table doc_settings cref_table path nte_table
         | _ -> []
       in
-      LINES
+      TXT
         (List.concat
            [
              lines_title;
@@ -1424,9 +1424,9 @@ let lines_of_tr_doc (doc_settings : t_doc_settings) (doc : tr_doc) : string list
   let _ : unit = IO.quiet.contents <- quiet in
   let _ : unit = check_cref_table doc_settings cref_table in
   match
-    acc_of_tr_doc doc_settings cref_table nte_table ([] : t_path) (LINES []) doc
+    acc_of_tr_doc doc_settings cref_table nte_table ([] : t_path) (TXT []) doc
   with
-  | LINES lines -> lines
+  | TXT lines -> lines
   | _ -> raise (Error "accumulator type")
 
 let txt_of_tr_doc (txt_options : t_txt_options) (doc : tr_doc) : string =
