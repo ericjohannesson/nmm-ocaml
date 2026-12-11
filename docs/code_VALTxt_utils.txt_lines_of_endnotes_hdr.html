@@ -18,30 +18,20 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.lines_of_refs_hdr</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.txt_lines_of_endnotes_hdr</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> lines_of_refs_hdr (doc_settings : t_doc_settings) (doc_class : t_doc_class)
-    : string list =
-  <span class="keyword">match</span> doc_settings.refs_hdr <span class="keyword">with</span>
+<code class="code"><span class="keyword">let</span> txt_lines_of_endnotes_hdr (doc_settings : t_doc_settings) (path : t_path) :
+    string list =
+  <span class="keyword">match</span> doc_settings.endnotes_hdr <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> []
-  <span class="keywordsign">|</span> <span class="constructor">Some</span> (hdr, _) <span class="keywordsign">-&gt;</span>
-      <span class="keyword">let</span> underline_symbol : string =
-        <span class="keyword">match</span> doc_class <span class="keyword">with</span> <span class="constructor">DOC_CHS</span> <span class="keywordsign">-&gt;</span> <span class="string">"═"</span> <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span> <span class="string">"─"</span>
-      <span class="keyword">in</span>
-      <span class="keyword">let</span> indent : string = <span class="constructor">String</span>.make doc_settings.refs_indent <span class="string">' '</span> <span class="keyword">in</span>
-      <span class="keyword">let</span> underline =
-        make_string
-          (<span class="constructor">Int</span>.min (utf_8_length hdr)
-             (doc_settings.doc_width - doc_settings.refs_indent))
-          underline_symbol
-      <span class="keyword">in</span>
-      <span class="keyword">let</span> hdr_lines : string list =
-        lines_of_string doc_settings.doc_width doc_settings.refs_indent hdr
-      <span class="keyword">in</span>
-      <span class="constructor">List</span>.concat [ hdr_lines; [ indent ^ underline; <span class="string">""</span> ] ]</code></body></html>
+  <span class="keywordsign">|</span> <span class="constructor">Some</span> hdr <span class="keywordsign">-&gt;</span>
+      lines_of_string doc_settings.doc_width
+        (indent_of_path doc_settings path)
+        hdr</code></body></html>

@@ -19,3 +19,5 @@ val exml_of_tr_doc : Common_utils.t_exml_options -> Doc_types.tr_doc -> Xml.xml
 val margin_labels_of_tr_doc :
   Common_utils.t_doc_settings -> Doc_types.tr_doc -> string list
 (** For determining the size of the left margin. *)
+
+val nmm_of_tr_doc : Common_utils.t_nmm_options -> Doc_types.tr_doc -> string

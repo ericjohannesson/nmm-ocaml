@@ -244,7 +244,6 @@ test_normalize_axml () {
 	rm -rf $temp_dir_txt_of_xml
 
 	return $exit_code
-
 }
 
 make_txt_output_margin () {
@@ -265,6 +264,36 @@ make_txt_output_margin () {
 	return $exit_code
 }
 
+test_nmm_of_nmm () {
+  local exit_code=0
+  local curr_code=0
+
+  local input_dir="nmm_input"
+  local expected_output_dir="expected_html_output"
+  local output_dir_nmm="nmm-of-nmm_output"
+  local output_dir="html-of-nmm-of-nmm_output"
+  mkdir -p $output_dir $output_dir_nmm
+
+  for file in $(ls $input_dir/*.nmm); do
+    ../bin/nmm-ocaml nmm-of-nmm --quiet --width 100 "$file" &> "$output_dir_nmm/$(basename $file)"
+    ../bin/nmm-ocaml html-of-nmm --quiet "$output_dir_nmm/$(basename $file)" &> "$output_dir/$(basename $file).html"
+  done
+
+
+  for file in $(ls $output_dir/*.html); do
+    diff "$expected_output_dir/$(basename $file)" "$file" > /dev/null
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+      echo "differs from expected output: $file" 1>&2
+    else
+      rm "$file" "$output_dir_nmm/$(basename -s .html $file)"
+    fi
+  done
+
+  return $exit_code
+
+}
 
 make_tests () {
 	local exit_code=0
@@ -363,6 +392,13 @@ make_tests () {
 	fi
 
 	show_txt_diff_margin
+	curr_code=$?
+	if [ $curr_code -gt 0 ]
+	then
+		exit_code=$curr_code
+	fi
+
+	test_nmm_of_nmm
 	curr_code=$?
 	if [ $curr_code -gt 0 ]
 	then

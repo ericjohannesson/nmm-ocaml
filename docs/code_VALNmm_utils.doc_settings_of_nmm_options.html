@@ -18,16 +18,30 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.lines_of_tu_date_opt</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Nmm_utils.doc_settings_of_nmm_options</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> lines_of_tu_date_opt (doc_settings : t_doc_settings)
-    (date_opt : tu_date option) : string list =
-  <span class="keyword">match</span> date_opt <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> []
-  <span class="keywordsign">|</span> <span class="constructor">Some</span> date <span class="keywordsign">-&gt;</span> lines_of_tu_date doc_settings date</code></body></html>
+<code class="code"><span class="keyword">let</span> doc_settings_of_nmm_options (options : t_nmm_options) : t_doc_settings =
+  <span class="keyword">let</span> default : t_doc_settings = doc_settings_default () <span class="keyword">in</span>
+  <span class="keyword">let</span> options_tab_length : int =
+    <span class="keyword">match</span> options.indent <span class="keyword">with</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.tab_length <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
+  <span class="keyword">in</span>
+  <span class="keyword">let</span> options_doc_width : int =
+    <span class="keyword">match</span> options.width <span class="keyword">with</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> default.doc_width <span class="keywordsign">|</span> <span class="constructor">Some</span> value <span class="keywordsign">-&gt;</span> value
+  <span class="keyword">in</span>
+  {
+    default <span class="keyword">with</span>
+    left_margin = 0;
+    doc_width = options_doc_width;
+    tab_length = options_tab_length;
+    title_indent = options_tab_length;
+    author_indent = options_tab_length;
+    date_indent = options_tab_length;
+    abstract_indent = options_tab_length;
+  }</code></body></html>

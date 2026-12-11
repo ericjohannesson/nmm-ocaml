@@ -18,15 +18,16 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Common_utils.node_of_dsp_line</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Common_utils.node_of_tr_dsp_line</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> node_of_dsp_line (doc_settings : t_doc_settings) (path : t_path)
+<code class="code"><span class="keyword">let</span> node_of_tr_dsp_line (doc_settings : t_doc_settings) (path : t_path)
     (auto_nr : int) (a : <span class="constructor">Doc_types</span>.tr_dsp_line) : t_node =
   <span class="keyword">match</span> a.fld_dsp_line_lbl <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">Some</span> (<span class="constructor">Cu_lbl_auto</span> <span class="constructor">Cs_lbl_auto</span>) <span class="keywordsign">-&gt;</span> (

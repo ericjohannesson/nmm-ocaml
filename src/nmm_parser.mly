@@ -452,7 +452,7 @@ blk_blt0:
 blk_itm0:
   |itm_lbl_tab blks1                              { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $2}:tr_blk_itm }
   |itm_lbl_tab lb1 blks1                          { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
-  |itm_lbl_tab_id lb1 blks1                       { {fld_blk_itm_lbl=first $1;fld_blk_itm_tag_or_id=Some (second $1);fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
+  |itm_lbl_tab_id tab1 blks1                       { {fld_blk_itm_lbl=first $1;fld_blk_itm_tag_or_id=Some (second $1);fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
 ;
 
 blk_dsp0:
@@ -540,6 +540,7 @@ lb0:
   |NL                                             { }
 ;
 
+
 /* ************* General recipe for n>0: ***********************************************
 
 blks(n):
@@ -620,7 +621,7 @@ blk_blt(n):
 blk_itm(n):
   |itm_lbl_tab blks(n+1)                                  { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $2}:tr_blk_itm }
   |itm_lbl_tab lb(n+1) blks(n+1)                          { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
-  |itm_lbl_tab itm_id lb(n+1) blks(n+1)                   { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=Some $2;fld_blk_itm_main=Cs_blks $4}:tr_blk_itm }
+  |itm_lbl_tab itm_id tab(n+1) blks(n+1)                   { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=Some $2;fld_blk_itm_main=Cs_blks $4}:tr_blk_itm }
 ;
 
 blk_dsp(n):
@@ -718,6 +719,7 @@ blk_nte(n):
 lb(n):
   |lb(n-1)_TAB                                    { }
 ;
+
 ********************************************************************************* */
 
 /* ************* Level 1 ************ */
@@ -804,7 +806,7 @@ blk_blt1:
 blk_itm1:
   |itm_lbl_tab blks2                              { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $2}:tr_blk_itm }
   |itm_lbl_tab lb2 blks2                          { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
-  |itm_lbl_tab_id lb2 blks2                       { {fld_blk_itm_lbl=first $1;fld_blk_itm_tag_or_id=Some (second $1);fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
+  |itm_lbl_tab_id tab2 blks2                      { {fld_blk_itm_lbl=first $1;fld_blk_itm_tag_or_id=Some (second $1);fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
 ;
 
 blk_dsp1:
@@ -904,6 +906,7 @@ lb1:
   |NL_TAB                                         { }
 ;
 
+
 /* ************* Level 2 ************ */
 
 blks2:
@@ -988,7 +991,7 @@ blk_blt2:
 blk_itm2:
   |itm_lbl_tab blks3                              { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $2}:tr_blk_itm }
   |itm_lbl_tab lb3 blks3                          { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
-  |itm_lbl_tab_id lb3 blks3                       { {fld_blk_itm_lbl=first $1;fld_blk_itm_tag_or_id=Some (second $1);fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
+  |itm_lbl_tab_id tab3 blks3                      { {fld_blk_itm_lbl=first $1;fld_blk_itm_tag_or_id=Some (second $1);fld_blk_itm_main=Cs_blks $3}:tr_blk_itm }
 ;
 
 blk_dsp2:
@@ -1382,10 +1385,12 @@ itm_custom_tab:
 
 itm_auto_tab_id:
   |ITM_AUTO_TAB_ID                                { (Cs_lbl_auto, tag_or_id_of_string (get_id_string $1)): ts_lbl_auto * tu_tag_or_id }
+  |ITM_AUTO_TAB_ID nls                            { (Cs_lbl_auto, tag_or_id_of_string (get_id_string $1)): ts_lbl_auto * tu_tag_or_id }
 ;
 
 itm_custom_tab_id:
   |ITM_CUSTOM_TAB_ID                              { (Cs_lbl_custom (get_custom_string $1), tag_or_id_of_string (get_id_string $1)): ts_lbl_custom * tu_tag_or_id }
+  |ITM_CUSTOM_TAB_ID nls                          { (Cs_lbl_custom (get_custom_string $1), tag_or_id_of_string (get_id_string $1)): ts_lbl_custom * tu_tag_or_id }
 ;
 
 dash_tab:

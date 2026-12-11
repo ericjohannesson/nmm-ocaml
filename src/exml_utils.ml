@@ -272,7 +272,7 @@ let xml_list_of_ts_txt_lines (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (txt_lines : ts_txt_lines) : Xml.xml list =
   xml_list_of_ts_txt_units doc_settings cref_table nte_table path
-    (Cs_txt_units (Common_utils.txt_units_of_txt_lines txt_lines))
+    (Cs_txt_units (Common_utils.txt_units_of_ts_txt_lines txt_lines))
 
 let xml_of_ts_blk_txt (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
@@ -283,7 +283,7 @@ let xml_of_ts_blk_txt (doc_settings : t_doc_settings)
         ( "blk_txt",
           [],
           xml_list_of_ts_txt_units doc_settings cref_table nte_table path
-            (Cs_txt_units (Common_utils.txt_units_of_txt_lines txt_lines)) )
+            (Cs_txt_units (Common_utils.txt_units_of_ts_txt_lines txt_lines)) )
 
 (* dsp_line *)
 
@@ -306,8 +306,7 @@ let xml_of_tr_dsp_line (doc_settings : t_doc_settings)
   in
   match a.fld_dsp_line_lbl with
   | None -> Xml.Element ("dsp_line", attr_list, [ xml_main ])
-  | Some _ ->
-      Xml.Element ("dsp_line", attr_list, [ xml_lbl; xml_main ])
+  | Some _ -> Xml.Element ("dsp_line", attr_list, [ xml_lbl; xml_main ])
 
 (* blk_vrb *)
 
@@ -400,12 +399,12 @@ let xml_of_ts_blk_qtn (blk_qtn : ts_blk_qtn) : Xml.xml =
 
 let add_parens (xml_list : Xml.xml list) : Xml.xml list =
   let left_paren : Xml.xml =
-    Xml.Element ("txt_unit_wysiwyg", [], [Xml.PCData "("])
+    Xml.Element ("txt_unit_wysiwyg", [], [ Xml.PCData "(" ])
   in
   let right_paren : Xml.xml =
-    Xml.Element ("txt_unit_wysiwyg", [], [Xml.PCData ")"])
+    Xml.Element ("txt_unit_wysiwyg", [], [ Xml.PCData ")" ])
   in
-  List.concat [[left_paren]; xml_list; [right_paren]]
+  List.concat [ [ left_paren ]; xml_list; [ right_paren ] ]
 
 let par_hdr_opt (doc_settings : t_doc_settings) (cref_table : t_cref_table)
     (nte_table : t_nte_table) (path : t_path)
@@ -428,25 +427,28 @@ let par_hdr_opt (doc_settings : t_doc_settings) (cref_table : t_cref_table)
     | Some (Cs_hdr (txt_lines : ts_txt_lines)) ->
         Some
           (xml_list_of_ts_txt_units doc_settings cref_table nte_table path
-             (Cs_txt_units (Common_utils.txt_units_of_txt_lines txt_lines)))
+             (Cs_txt_units (Common_utils.txt_units_of_ts_txt_lines txt_lines)))
   in
   let label : string = label_of_path doc_settings path in
   match (tag_content_opt, hdr_content_opt) with
   | Some tag_content, Some hdr_content ->
       let tag : string =
         match tag_content with
-        | [Xml.PCData s] -> s
+        | [ Xml.PCData s ] -> s
         | _ -> "" (* cannot happen *)
       in
       Some
         [
           Xml.Element ("par_tag", [], tag_content);
-          Xml.Element ("par_hdr", [("bookmark", label ^ "  " ^ tag)], add_parens hdr_content);
+          Xml.Element
+            ( "par_hdr",
+              [ ("bookmark", label ^ "  " ^ tag) ],
+              add_parens hdr_content );
         ]
   | None, Some hdr_content ->
-      Some [ Xml.Element ("par_hdr", [("bookmark", label)], hdr_content) ]
+      Some [ Xml.Element ("par_hdr", [ ("bookmark", label) ], hdr_content) ]
   | Some tag_content, None ->
-      Some [ Xml.Element ("par_tag_hdr", [("bookmark", label)], tag_content) ]
+      Some [ Xml.Element ("par_tag_hdr", [ ("bookmark", label) ], tag_content) ]
   | None, None -> None
 
 (* normalize *)
@@ -512,14 +514,7 @@ let doc_settings_of_exml_options (doc_settings : t_doc_settings)
     | None -> doc_settings.expand_tag
     | Some path -> Tags.expander_of_file path
   in
-  {
-    doc_settings with
-    expand_tag = expand_tag;
-    auto_numbering = auto_numbering;
-    allow_custom_numbering = allow_custom_numbering;
-  }
-
-
+  { doc_settings with expand_tag; auto_numbering; allow_custom_numbering }
 
 (* exml.dtd *)
 

@@ -18,18 +18,17 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.lines_of_ts_blk_txt</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Nmm_utils.nmm_lines_of_ts_blk_txt</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> lines_of_ts_blk_txt (doc_settings : t_doc_settings)
-    (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
+<code class="code"><span class="keyword">let</span> nmm_lines_of_ts_blk_txt (doc_settings : t_doc_settings) (path : t_path)
     (blk_txt : ts_blk_txt) : string list =
   <span class="keyword">match</span> blk_txt <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Cs_blk_txt</span> (txt_lines : ts_txt_lines) <span class="keywordsign">-&gt;</span>
-      lines_of_ts_txt_units doc_settings cref_table nte_table path
-        (<span class="constructor">Cs_txt_units</span> (<span class="constructor">Common_utils</span>.txt_units_of_txt_lines txt_lines))</code></body></html>
+  <span class="keywordsign">|</span> <span class="constructor">Cs_blk_txt</span> txt_lines <span class="keywordsign">-&gt;</span>
+      nmm_lines_of_ts_txt_lines doc_settings path txt_lines</code></body></html>

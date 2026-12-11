@@ -21,6 +21,7 @@ nmm-ocaml [
   | html-of-nmm  [HTML-OPTIONS] {NMM-FILE  | -}
   | exml-of-nmm  [EXML-OPTIONS] {NMM-FILE  | -}
   | axml-of-nmm  [AXML-OPTIONS] {NMM-FILE  | -}
+  | nmm-of-nmm   [NMM-OPTIONS ] {NMM-FILE  | -}
   | txt-of-axml  [TXT-OPTIONS ] {AXML-FILE | -}
   | html-of-axml [HTML-OPTIONS] {AXML-FILE | -}
   | exml-of-axml [EXML-OPTIONS] {AXML-FILE | -}
@@ -69,6 +70,12 @@ EXML-OPTIONS:
 
 AXML-OPTIONS:
   --tags TSV-FILE
+
+NMM-OPTIONS:
+  --tags TSV-FILE
+  --indent NON-NEGATIVE-INTEGER
+  --width NON-NEGATIVE-INTEGER
+  --quiet
 ```
 
 ## Install pre-built binary on debian-based linux with apt

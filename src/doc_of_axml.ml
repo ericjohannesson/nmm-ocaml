@@ -71,11 +71,11 @@ and f_ts_preamble_opt_of_xml_list (xml_list : Xml.xml list) :
                (String.concat ""
                   [ "unexcpected element: "; string_of_xml_list [ xml ] ])))
 
-
-and f_ts_preamble_lines_of_xml_list (xml_list : Xml.xml list) : ts_preamble_lines =
+and f_ts_preamble_lines_of_xml_list (xml_list : Xml.xml list) :
+    ts_preamble_lines =
   match xml_list with
   | [] -> raise (Error "empty preamble")
-  | [xml] -> (
+  | [ xml ] -> (
       match xml with
       | Xml.Element ("cs_preamble_lines", [], xmls) ->
           Cs_preamble_lines (List.map f_ts_preamble_line_of_xml xmls)
@@ -83,14 +83,13 @@ and f_ts_preamble_lines_of_xml_list (xml_list : Xml.xml list) : ts_preamble_line
           raise
             (Error
                (String.concat ""
-                  [ "unexcpected element: "; string_of_xml_list [ xml ] ]))
-  )
+                  [ "unexcpected element: "; string_of_xml_list [ xml ] ])))
   | _ :: _ ->
       raise
         (Error
            (String.concat ""
               [ "unexcpected element: "; string_of_xml_list xml_list ]))
- 
+
 and f_ts_preamble_line_of_xml (xml : Xml.xml) : ts_preamble_line =
   match xml with
   | Xml.Element ("cs_preamble_line", [], xmls) ->
@@ -1159,8 +1158,7 @@ and f_ts_c_ref_of_xml (xml : Xml.xml) : ts_c_ref =
 and f_ts_nte_ref_of_xml (nte_count : int) (xml : Xml.xml) : ts_nte_ref =
   match xml with
   | Xml.Element ("cs_nte_ref", [], [ xml ]) ->
-      Cs_nte_ref
-        (f_tr_id_of_xml xml, Cs_int nte_count)
+      Cs_nte_ref (f_tr_id_of_xml xml, Cs_int nte_count)
   | _ ->
       raise
         (Error
@@ -1172,9 +1170,7 @@ and f_ts_nte_ref_of_xml (nte_count : int) (xml : Xml.xml) : ts_nte_ref =
 and f_ts_nte_inline_of_xml_list (nte_count : int) (xml_list : Xml.xml list) :
     ts_nte_inline =
   match f_ts_blks_of_xml_list nte_count xml_list with
-  | blks, nte_nr ->
-      Cs_nte_inline (blks, Cs_int nte_nr)
-
+  | blks, nte_nr -> Cs_nte_inline (blks, Cs_int nte_nr)
 
 (* lbl *)
 

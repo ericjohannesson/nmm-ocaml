@@ -18,6 +18,7 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
@@ -99,11 +100,11 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">"unexcpected&nbsp;element:&nbsp;"</span>;&nbsp;string_of_xml_list&nbsp;[&nbsp;xml&nbsp;]&nbsp;])))<br>
 <br>
-<br>
-<span class="keyword">and</span>&nbsp;f_ts_preamble_lines_of_xml_list&nbsp;(xml_list&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list)&nbsp;:&nbsp;ts_preamble_lines&nbsp;=<br>
+<span class="keyword">and</span>&nbsp;f_ts_preamble_lines_of_xml_list&nbsp;(xml_list&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list)&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ts_preamble_lines&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;xml_list&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;raise&nbsp;(<span class="constructor">Error</span>&nbsp;<span class="string">"empty&nbsp;preamble"</span>)<br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[xml]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[&nbsp;xml&nbsp;]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;xml&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_preamble_lines"</span>,&nbsp;[],&nbsp;xmls)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Cs_preamble_lines</span>&nbsp;(<span class="constructor">List</span>.map&nbsp;f_ts_preamble_line_of_xml&nbsp;xmls)<br>
@@ -111,14 +112,13 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Error</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">"unexcpected&nbsp;element:&nbsp;"</span>;&nbsp;string_of_xml_list&nbsp;[&nbsp;xml&nbsp;]&nbsp;]))<br>
-&nbsp;&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">"unexcpected&nbsp;element:&nbsp;"</span>;&nbsp;string_of_xml_list&nbsp;[&nbsp;xml&nbsp;]&nbsp;])))<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;::&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Error</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<span class="string">"unexcpected&nbsp;element:&nbsp;"</span>;&nbsp;string_of_xml_list&nbsp;xml_list&nbsp;]))<br>
-&nbsp;<br>
+<br>
 <span class="keyword">and</span>&nbsp;f_ts_preamble_line_of_xml&nbsp;(xml&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml)&nbsp;:&nbsp;ts_preamble_line&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;xml&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_preamble_line"</span>,&nbsp;[],&nbsp;xmls)&nbsp;<span class="keywordsign">-&gt;</span><br>
@@ -1187,8 +1187,7 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <span class="keyword">and</span>&nbsp;f_ts_nte_ref_of_xml&nbsp;(nte_count&nbsp;:&nbsp;int)&nbsp;(xml&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml)&nbsp;:&nbsp;ts_nte_ref&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;xml&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_nte_ref"</span>,&nbsp;[],&nbsp;[&nbsp;xml&nbsp;])&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Cs_nte_ref</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(f_tr_id_of_xml&nbsp;xml,&nbsp;<span class="constructor">Cs_int</span>&nbsp;nte_count)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Cs_nte_ref</span>&nbsp;(f_tr_id_of_xml&nbsp;xml,&nbsp;<span class="constructor">Cs_int</span>&nbsp;nte_count)<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Error</span><br>
@@ -1200,9 +1199,7 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <span class="keyword">and</span>&nbsp;f_ts_nte_inline_of_xml_list&nbsp;(nte_count&nbsp;:&nbsp;int)&nbsp;(xml_list&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;ts_nte_inline&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;f_ts_blks_of_xml_list&nbsp;nte_count&nbsp;xml_list&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;blks,&nbsp;nte_nr&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Cs_nte_inline</span>&nbsp;(blks,&nbsp;<span class="constructor">Cs_int</span>&nbsp;nte_nr)<br>
-<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;blks,&nbsp;nte_nr&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Cs_nte_inline</span>&nbsp;(blks,&nbsp;<span class="constructor">Cs_int</span>&nbsp;nte_nr)<br>
 <br>
 <span class="comment">(*&nbsp;lbl&nbsp;*)</span><br>
 <br>

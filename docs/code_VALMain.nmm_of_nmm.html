@@ -18,23 +18,18 @@
 <link title="Tags" rel="Chapter" href="Tags.html">
 <link title="Txt_utils" rel="Chapter" href="Txt_utils.html">
 <link title="Exml_utils" rel="Chapter" href="Exml_utils.html">
+<link title="Nmm_utils" rel="Chapter" href="Nmm_utils.html">
 <link title="Compiler_of_doc" rel="Chapter" href="Compiler_of_doc.html">
 <link title="Axml_of_doc" rel="Chapter" href="Axml_of_doc.html">
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Common_utils.txt_units_of_txt_lines</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Main.nmm_of_nmm</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> txt_units_of_txt_lines (txt_lines : ts_txt_lines) : tu_txt_unit list =
-  <span class="keyword">let</span> space : tu_txt_unit = <span class="constructor">Cu_txt_unit_wysiwyg</span> (<span class="constructor">Cs_txt_unit_wysiwyg</span> <span class="string">" "</span>) <span class="keyword">in</span>
-  <span class="keyword">match</span> txt_lines <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Cs_txt_lines</span> txt_line_list <span class="keywordsign">-&gt;</span>
-      <span class="keyword">let</span> <span class="keyword">rec</span> aux (lines : ts_txt_line list) (acc : tu_txt_unit list) =
-        <span class="keyword">match</span> (lines, acc) <span class="keyword">with</span>
-        <span class="keywordsign">|</span> [], _ <span class="keywordsign">-&gt;</span> acc
-        <span class="keywordsign">|</span> hd :: tl, [] <span class="keywordsign">-&gt;</span> aux tl (txt_units_of_txt_line hd)
-        <span class="keywordsign">|</span> hd :: tl, _ <span class="keywordsign">-&gt;</span>
-            aux tl (<span class="constructor">List</span>.concat [ acc; [ space ]; txt_units_of_txt_line hd ])
-      <span class="keyword">in</span>
-      aux txt_line_list []</code></body></html>
+<code class="code"><span class="keyword">let</span> nmm_of_nmm (options : <span class="constructor">Common_utils</span>.t_nmm_options) (path : string) : string =
+  <span class="keyword">let</span> doc : <span class="constructor">Doc_types</span>.tr_doc =
+    doc_of_nmm (<span class="constructor">Common_utils</span>.axml_options_of_nmm_options options) path
+  <span class="keyword">in</span>
+  <span class="keyword">try</span> nmm_of_doc options doc
+  <span class="keyword">with</span> <span class="constructor">Error</span> e <span class="keywordsign">-&gt;</span> raise (<span class="constructor">Error</span> (<span class="constructor">String</span>.concat <span class="string">" "</span> [ path; <span class="string">"-&gt;"</span>; e ]))</code></body></html>
