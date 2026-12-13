@@ -217,7 +217,7 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("dsp_line_main", _, xml_list) ->
       Xml.Element
-        ( "div",
+        ( "pre",
           [ ("class", "dsp_line_main") ],
           List.map (html_of_exml doc_class) xml_list )
   | Xml.Element ("blk_vrb", _, xml_list) ->
