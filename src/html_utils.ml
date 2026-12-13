@@ -233,6 +233,7 @@ let rec html_of_exml (doc_class : Common_utils.t_doc_class) (element : Xml.xml)
   | Xml.Element ("vrb_line_empty", _, _) ->
       Xml.Element ("br", [ ("class", "vrb_line_empty") ], [])
   | Xml.Element ("txt_unit_wysiwyg", _, [ Xml.PCData s ]) -> Xml.PCData s
+  | Xml.Element ("txt_unit_esc", _, [ Xml.PCData s ]) -> Xml.PCData s
   | Xml.Element ("txt_unit_emph", _, xml_list) ->
       Xml.Element
         ( "em",

@@ -276,6 +276,12 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attr_list_of_ts_nte_inline&nbsp;doc_settings&nbsp;path&nbsp;b,<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;xml_of_ts_nte_inline&nbsp;doc_settings&nbsp;nte_table&nbsp;path&nbsp;b&nbsp;]&nbsp;)<br>
 <br>
+<span class="keyword">let</span>&nbsp;xml_of_ts_txt_unit_esc&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_esc)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"txt_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
+<br>
+<br>
 <span class="keyword">let</span>&nbsp;xml_of_tu_txt_unit&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(a&nbsp;:&nbsp;tu_txt_unit)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
@@ -289,6 +295,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_ts_txt_unit_nte_ref&nbsp;doc_settings&nbsp;nte_table&nbsp;path&nbsp;b<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_nte_inline</span>&nbsp;(b&nbsp;:&nbsp;ts_txt_unit_nte_inline)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_ts_txt_unit_nte_inline&nbsp;doc_settings&nbsp;nte_table&nbsp;path&nbsp;b<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;ts_txt_unit_esc)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;xml_of_ts_txt_unit_esc&nbsp;b<br>
 <br>
 <span class="keyword">let</span>&nbsp;xml_list_of_ts_txt_units&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(cref_table&nbsp;:&nbsp;t_cref_table)&nbsp;(nte_table&nbsp;:&nbsp;t_nte_table)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
@@ -597,7 +604,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;(blk_txt&nbsp;|&nbsp;blk_blt&nbsp;|&nbsp;blk_itm&nbsp;|&nbsp;blk_dsp&nbsp;|&nbsp;blk_vrb&nbsp;|&nbsp;blk_qtn&nbsp;)+)<br>
 &gt;<br>
 <br>
-&lt;!ELEMENT&nbsp;blk_txt&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
+&lt;!ELEMENT&nbsp;blk_txt&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 &lt;!ELEMENT&nbsp;blk_blt&nbsp;(blk_blt_lbl,&nbsp;blk_blt_main)&gt;<br>
 &lt;!ELEMENT&nbsp;blk_itm&nbsp;(blk_itm_lbl,&nbsp;blk_itm_main)&gt;<br>
 &lt;!ATTLIST&nbsp;blk_itm&nbsp;<br>
@@ -616,12 +623,12 @@
 &lt;!ELEMENT&nbsp;blk_blt_main&nbsp;(blk_txt&nbsp;|&nbsp;blk_blt&nbsp;|&nbsp;blk_itm&nbsp;|&nbsp;blk_dsp&nbsp;|&nbsp;blk_vrb&nbsp;|&nbsp;blk_qtn)+&gt;<br>
 &lt;!ELEMENT&nbsp;blk_itm_main&nbsp;(blk_txt&nbsp;|&nbsp;blk_blt&nbsp;|&nbsp;blk_itm&nbsp;|&nbsp;blk_dsp&nbsp;|&nbsp;blk_vrb&nbsp;|&nbsp;blk_qtn)+&gt;<br>
 <br>
-&lt;!ELEMENT&nbsp;ch_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
-&lt;!ELEMENT&nbsp;sec_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
+&lt;!ELEMENT&nbsp;ch_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
+&lt;!ELEMENT&nbsp;sec_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 &lt;!ATTLIST&nbsp;sec_hdr<br>
 &nbsp;&nbsp;&nbsp;&nbsp;bookmark&nbsp;CDATA&nbsp;#REQUIRED<br>
 &gt;<br>
-&lt;!ELEMENT&nbsp;par_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
+&lt;!ELEMENT&nbsp;par_hdr&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 &lt;!ATTLIST&nbsp;par_hdr<br>
 &nbsp;&nbsp;&nbsp;&nbsp;bookmark&nbsp;CDATA&nbsp;#REQUIRED<br>
 &gt;<br>
@@ -653,6 +660,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;href&nbsp;CDATA&nbsp;#REQUIRED<br>
 &nbsp;&nbsp;&nbsp;&nbsp;id&nbsp;CDATA&nbsp;#REQUIRED<br>
 &gt;<br>
+&lt;!ELEMENT&nbsp;txt_unit_esc&nbsp;(#PCDATA)&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;dsp_line&nbsp;(dsp_line_lbl?,&nbsp;dsp_line_main)&gt;<br>
 &lt;!ATTLIST&nbsp;dsp_line&nbsp;<br>
@@ -660,7 +668,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;id&nbsp;CDATA&nbsp;#IMPLIED<br>
 &gt;<br>
 <br>
-&lt;!ELEMENT&nbsp;dsp_line_main&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte)+&gt;<br>
+&lt;!ELEMENT&nbsp;dsp_line_main&nbsp;(txt_unit_wysiwyg&nbsp;|&nbsp;txt_unit_emph&nbsp;|&nbsp;txt_unit_c_ref&nbsp;|&nbsp;txt_unit_nte&nbsp;|&nbsp;txt_unit_esc)+&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;doc_endnotes&nbsp;(doc_endnotes_hdr?,&nbsp;blk_nte+)&gt;<br>
 &lt;!ELEMENT&nbsp;ch_endnotes&nbsp;(ch_endnotes_hdr?,&nbsp;blk_nte+)&gt;<br>

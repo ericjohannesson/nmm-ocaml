@@ -292,6 +292,8 @@ and xml_of_tu_txt_unit (a : tu_txt_unit) : Xml.xml =
   | Cu_txt_unit_nte_inline (b : ts_txt_unit_nte_inline) ->
       Xml.Element
         ("cu_txt_unit_nte_inline", [], [ xml_of_ts_txt_unit_nte_inline b ])
+  | Cu_txt_unit_esc (b : ts_txt_unit_esc) ->
+      Xml.Element ("cu_txt_unit_esc", [], [ xml_of_ts_txt_unit_esc b ])
 
 and xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : Xml.xml =
   match a with
@@ -317,6 +319,11 @@ and xml_of_ts_txt_unit_nte_inline (a : ts_txt_unit_nte_inline) : Xml.xml =
   match a with
   | Cs_txt_unit_nte_inline (b : ts_nte_inline) ->
       Xml.Element ("cs_txt_unit_nte_inline", [], [ xml_of_ts_nte_inline b ])
+
+and xml_of_ts_txt_unit_esc (a : ts_txt_unit_esc) : Xml.xml =
+  match a with
+  | Cs_txt_unit_esc (b : string) ->
+      Xml.Element ("cs_txt_unit_esc", [], [ xml_of_string b ])
 
 (* blk_qtn *)
 
@@ -699,7 +706,7 @@ let axml_schema () : string =
 <!ELEMENT cs_qtn_line_std (cs_qtn_units)>
 <!ELEMENT cs_qtn_line_br (cs_qtn_units)>
 
-<!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline)+>
+<!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline | cu_txt_unit_esc)+>
 <!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph)*>
 <!ELEMENT cs_dsp_lines (cu_dsp_line_no_lbl | cu_dsp_line_lbld)+>
 
@@ -713,12 +720,14 @@ let axml_schema () : string =
 <!ELEMENT cu_txt_unit_c_ref (cs_txt_unit_c_ref)>
 <!ELEMENT cu_txt_unit_nte_ref (cs_txt_unit_nte_ref)>
 <!ELEMENT cu_txt_unit_nte_inline (cs_txt_unit_nte_inline)>
+<!ELEMENT cu_txt_unit_esc (cs_txt_unit_esc)>
 
 <!ELEMENT cs_txt_unit_wysiwyg (#PCDATA)>
 <!ELEMENT cs_txt_unit_emph (#PCDATA)>
 <!ELEMENT cs_txt_unit_c_ref (cs_c_ref)>
 <!ELEMENT cs_txt_unit_nte_ref (cs_nte_ref)>
 <!ELEMENT cs_txt_unit_nte_inline (cs_blks)>
+<!ELEMENT cs_txt_unit_esc (#PCDATA)>
 
 <!ELEMENT cu_qtn_unit_wysiwyg (cs_qtn_unit_wysiwyg)>
 <!ELEMENT cu_qtn_unit_emph (cs_qtn_unit_emph)>

@@ -247,6 +247,12 @@ let xml_of_ts_txt_unit_nte_inline (doc_settings : t_doc_settings)
           attr_list_of_ts_nte_inline doc_settings path b,
           [ xml_of_ts_nte_inline doc_settings nte_table path b ] )
 
+let xml_of_ts_txt_unit_esc (a : ts_txt_unit_esc) : Xml.xml =
+  match a with
+  | Cs_txt_unit_esc (b : string) ->
+      Xml.Element ("txt_unit_esc", [], [ xml_of_string b ])
+
+
 let xml_of_tu_txt_unit (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (a : tu_txt_unit) : Xml.xml =
@@ -260,6 +266,7 @@ let xml_of_tu_txt_unit (doc_settings : t_doc_settings)
       xml_of_ts_txt_unit_nte_ref doc_settings nte_table path b
   | Cu_txt_unit_nte_inline (b : ts_txt_unit_nte_inline) ->
       xml_of_ts_txt_unit_nte_inline doc_settings nte_table path b
+  | Cu_txt_unit_esc (b : ts_txt_unit_esc) -> xml_of_ts_txt_unit_esc b
 
 let xml_list_of_ts_txt_units (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
@@ -568,7 +575,7 @@ let exml_schema () : string =
     (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn )+)
 >
 
-<!ELEMENT blk_txt (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
+<!ELEMENT blk_txt (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
 <!ELEMENT blk_blt (blk_blt_lbl, blk_blt_main)>
 <!ELEMENT blk_itm (blk_itm_lbl, blk_itm_main)>
 <!ATTLIST blk_itm 
@@ -587,12 +594,12 @@ let exml_schema () : string =
 <!ELEMENT blk_blt_main (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn)+>
 <!ELEMENT blk_itm_main (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn)+>
 
-<!ELEMENT ch_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
-<!ELEMENT sec_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
+<!ELEMENT ch_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
+<!ELEMENT sec_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
 <!ATTLIST sec_hdr
     bookmark CDATA #REQUIRED
 >
-<!ELEMENT par_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
+<!ELEMENT par_hdr (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
 <!ATTLIST par_hdr
     bookmark CDATA #REQUIRED
 >
@@ -624,6 +631,7 @@ let exml_schema () : string =
     href CDATA #REQUIRED
     id CDATA #REQUIRED
 >
+<!ELEMENT txt_unit_esc (#PCDATA)>
 
 <!ELEMENT dsp_line (dsp_line_lbl?, dsp_line_main)>
 <!ATTLIST dsp_line 
@@ -631,7 +639,7 @@ let exml_schema () : string =
     id CDATA #IMPLIED
 >
 
-<!ELEMENT dsp_line_main (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte)+>
+<!ELEMENT dsp_line_main (txt_unit_wysiwyg | txt_unit_emph | txt_unit_c_ref | txt_unit_nte | txt_unit_esc)+>
 
 <!ELEMENT doc_endnotes (doc_endnotes_hdr?, blk_nte+)>
 <!ELEMENT ch_endnotes (ch_endnotes_hdr?, blk_nte+)>

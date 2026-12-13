@@ -56,7 +56,7 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">DSP_CUSTOM</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;[&nbsp;<span class="string">"("</span>;&nbsp;s;&nbsp;<span class="string">")"</span>&nbsp;])<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">DSP_NONE</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">None</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">DSP_TAG_AUTO</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Some</span>&nbsp;<span class="string">"()"</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">DSP_TAG_CUSTOM</span>&nbsp;(s,&nbsp;_)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;[&nbsp;<span class="string">"("</span>;&nbsp;s;&nbsp;<span class="string">")"</span>&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">DSP_TAG_CUSTOM</span>&nbsp;(_,&nbsp;s)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">Some</span>&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;[&nbsp;<span class="string">"("</span>;&nbsp;s;&nbsp;<span class="string">")"</span>&nbsp;])<br>
 <br>
 <span class="keyword">let</span>&nbsp;nmm_label_of_node_opt&nbsp;(node&nbsp;:&nbsp;t_node)&nbsp;:&nbsp;string&nbsp;option&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;node&nbsp;<span class="keyword">with</span><br>
@@ -256,6 +256,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nmm_string_of_ts_nte_ref&nbsp;b<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_nte_inline</span>&nbsp;(<span class="constructor">Cs_txt_unit_nte_inline</span>&nbsp;(b&nbsp;:&nbsp;ts_nte_inline))&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nmm_string_of_ts_nte_inline&nbsp;b<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_esc</span>&nbsp;(<span class="constructor">Cs_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;string))&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"\\"</span>&nbsp;^&nbsp;b<br>
 <br>
 <span class="keyword">let</span>&nbsp;nmm_lines_of_ts_txt_lines&nbsp;(doc_settings&nbsp;:&nbsp;t_doc_settings)&nbsp;(path&nbsp;:&nbsp;t_path)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(txt_lines&nbsp;:&nbsp;ts_txt_lines)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>

@@ -611,6 +611,10 @@ and f_ts_txt_units_of_xml (nte_count : int) (xml : Xml.xml) : ts_txt_units * int
                      (f_ts_txt_unit_nte_inline_of_xml nte_nr xml)
                   :: acc)
                   (nte_nr + 1)
+            | Xml.Element ("cu_txt_unit_esc", [], [ xml ]) ->
+                aux tl
+                  (Cu_txt_unit_esc (f_ts_txt_unit_esc_of_xml xml) :: acc)
+                  nte_nr
             | _ ->
                 raise
                   (Error
@@ -640,6 +644,8 @@ and f_tu_txt_unit_of_xml (nte_count : int) (xml : Xml.xml) : tu_txt_unit =
       Cu_txt_unit_nte_ref (f_ts_txt_unit_nte_ref_of_xml nte_count xml)
   | Xml.Element ("cu_txt_unit_nte_inline", [], [ xml ]) ->
       Cu_txt_unit_nte_inline (f_ts_txt_unit_nte_inline_of_xml nte_count xml)
+  | Xml.Element ("cu_txt_unit_esc", [], [ xml ]) ->
+      Cu_txt_unit_esc (f_ts_txt_unit_esc_of_xml xml)
   | _ ->
       raise
         (Error
@@ -711,6 +717,17 @@ and f_ts_txt_unit_nte_inline_of_xml (nte_count : int) (xml : Xml.xml) :
                 "expected cs_txt_unit_nte_ref; got: ";
                 string_of_xml_list [ xml ];
               ]))
+
+and f_ts_txt_unit_esc_of_xml (xml : Xml.xml) : ts_txt_unit_esc =
+  match xml with
+  | Xml.Element ("cs_txt_unit_esc", [], pcdata_list) ->
+      Cs_txt_unit_esc (f_string_of_pcdata_list pcdata_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_txt_unit_esc; got: "; string_of_xml_list [ xml ] ]))
+
 
 and f_ts_txt_units_of_xml_list (nte_count : int) (xml_list : Xml.xml list) :
     ts_txt_units * int =

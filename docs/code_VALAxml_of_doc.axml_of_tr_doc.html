@@ -311,6 +311,8 @@
   <span class="keywordsign">|</span> <span class="constructor">Cu_txt_unit_nte_inline</span> (b : ts_txt_unit_nte_inline) <span class="keywordsign">-&gt;</span>
       <span class="constructor">Xml</span>.<span class="constructor">Element</span>
         (<span class="string">"cu_txt_unit_nte_inline"</span>, [], [ xml_of_ts_txt_unit_nte_inline b ])
+  <span class="keywordsign">|</span> <span class="constructor">Cu_txt_unit_esc</span> (b : ts_txt_unit_esc) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cu_txt_unit_esc"</span>, [], [ xml_of_ts_txt_unit_esc b ])
 
 <span class="keyword">and</span> xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : <span class="constructor">Xml</span>.xml =
   <span class="keyword">match</span> a <span class="keyword">with</span>
@@ -336,6 +338,11 @@
   <span class="keyword">match</span> a <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">Cs_txt_unit_nte_inline</span> (b : ts_nte_inline) <span class="keywordsign">-&gt;</span>
       <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_txt_unit_nte_inline"</span>, [], [ xml_of_ts_nte_inline b ])
+
+<span class="keyword">and</span> xml_of_ts_txt_unit_esc (a : ts_txt_unit_esc) : <span class="constructor">Xml</span>.xml =
+  <span class="keyword">match</span> a <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Cs_txt_unit_esc</span> (b : string) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_txt_unit_esc"</span>, [], [ xml_of_string b ])
 
 <span class="comment">(* blk_qtn *)</span>
 

@@ -27,7 +27,7 @@ let nmm_label_of_dsp_line_node_opt (dsp_line_node : t_dsp_line_node) :
   | DSP_CUSTOM s -> Some (String.concat "" [ "("; s; ")" ])
   | DSP_NONE -> None
   | DSP_TAG_AUTO _ -> Some "()"
-  | DSP_TAG_CUSTOM (s, _) -> Some (String.concat "" [ "("; s; ")" ])
+  | DSP_TAG_CUSTOM (_, s) -> Some (String.concat "" [ "("; s; ")" ])
 
 let nmm_label_of_node_opt (node : t_node) : string option =
   match node with
@@ -227,6 +227,7 @@ and nmm_string_of_tu_txt_unit (a : tu_txt_unit) : string =
       nmm_string_of_ts_nte_ref b
   | Cu_txt_unit_nte_inline (Cs_txt_unit_nte_inline (b : ts_nte_inline)) ->
       nmm_string_of_ts_nte_inline b
+  | Cu_txt_unit_esc (Cs_txt_unit_esc (b : string)) -> "\\" ^ b
 
 let nmm_lines_of_ts_txt_lines (doc_settings : t_doc_settings) (path : t_path)
     (txt_lines : ts_txt_lines) : string list =

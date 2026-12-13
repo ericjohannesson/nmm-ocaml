@@ -419,6 +419,7 @@ txt_unit0:
   |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
   |txt_unit_nte_ref                               { Cu_txt_unit_nte_ref $1 : tu_txt_unit }
   |txt_unit_nte_inline0                           { Cu_txt_unit_nte_inline $1 : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
 ;
 
 txt_unit_emph0:
@@ -775,6 +776,7 @@ txt_unit1:
   |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
   |txt_unit_nte_ref                               { Cu_txt_unit_nte_ref $1 : tu_txt_unit }
   |txt_unit_nte_inline1                           { Cu_txt_unit_nte_inline $1 : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
 ;
 
 txt_unit_emph1:
@@ -960,6 +962,7 @@ txt_unit2:
   |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
   |txt_unit_nte_ref                               { Cu_txt_unit_nte_ref $1 : tu_txt_unit }
   |txt_unit_nte_inline2                           { Cu_txt_unit_nte_inline $1 : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
 ;
 
 txt_unit_emph2:
@@ -1127,6 +1130,7 @@ txt_unit3:
   |txt_unit_emph3                                 { Cu_txt_unit_emph $1 : tu_txt_unit }
   |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
   |txt_unit_nte_ref                               { Cu_txt_unit_nte_ref $1 : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
 ;
 
 txt_unit_emph3:
@@ -1231,6 +1235,7 @@ dsp_unit:
   |txt_unit_emph                                  { Cu_txt_unit_emph $1 : tu_txt_unit }
   |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
   |txt_unit_nte_ref                               { Cu_txt_unit_nte_ref $1 : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
 ;
 
 txt_unit_wysiwyg:
@@ -1266,6 +1271,9 @@ txt_line_nte:
   |txt_units_nte                                  { Cs_txt_line (Cs_txt_units $1) : ts_txt_line }
 ;
 
+txt_unit_esc:
+  |ESC_CHAR                                       { Cs_txt_unit_esc $1 : ts_txt_unit_esc }
+;
 
 txt_units_nte:
   |txt_unit_nte                                   { $1 :: [] : tu_txt_unit list }
@@ -1276,6 +1284,7 @@ txt_unit_nte:
   |txt_unit_wysiwyg_nte                           { Cu_txt_unit_wysiwyg $1 : tu_txt_unit }
   |txt_unit_emph_nte                              { Cu_txt_unit_emph $1 : tu_txt_unit }
   |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
 ;
 
 txt_unit_wysiwyg_nte:
@@ -1297,7 +1306,6 @@ txt_nte:
   |LBR                                            { "[":string }
   |PILCROW                                        { "¶":string }
   |SECTION                                        { "§":string }
-  |ESC_CHAR                                       { $1:string }
 ;
 
 emph_txt:

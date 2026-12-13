@@ -321,6 +321,8 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_nte_inline</span>&nbsp;(b&nbsp;:&nbsp;ts_txt_unit_nte_inline)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="string">"cu_txt_unit_nte_inline"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_txt_unit_nte_inline&nbsp;b&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;ts_txt_unit_esc)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_txt_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_txt_unit_esc&nbsp;b&nbsp;])<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_txt_unit_wysiwyg&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_wysiwyg)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
@@ -346,6 +348,11 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_nte_inline</span>&nbsp;(b&nbsp;:&nbsp;ts_nte_inline)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_txt_unit_nte_inline"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_nte_inline&nbsp;b&nbsp;])<br>
+<br>
+<span class="keyword">and</span>&nbsp;xml_of_ts_txt_unit_esc&nbsp;(a&nbsp;:&nbsp;ts_txt_unit_esc)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_txt_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_txt_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
 <br>
 <span class="comment">(*&nbsp;blk_qtn&nbsp;*)</span><br>
 <br>
@@ -728,7 +735,7 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &lt;!ELEMENT&nbsp;cs_qtn_line_std&nbsp;(cs_qtn_units)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_qtn_line_br&nbsp;(cs_qtn_units)&gt;<br>
 <br>
-&lt;!ELEMENT&nbsp;cs_txt_units&nbsp;(cu_txt_unit_wysiwyg&nbsp;|&nbsp;cu_txt_unit_emph&nbsp;|&nbsp;cu_txt_unit_c_ref&nbsp;|&nbsp;cu_txt_unit_nte_ref&nbsp;|&nbsp;cu_txt_unit_nte_inline)+&gt;<br>
+&lt;!ELEMENT&nbsp;cs_txt_units&nbsp;(cu_txt_unit_wysiwyg&nbsp;|&nbsp;cu_txt_unit_emph&nbsp;|&nbsp;cu_txt_unit_c_ref&nbsp;|&nbsp;cu_txt_unit_nte_ref&nbsp;|&nbsp;cu_txt_unit_nte_inline&nbsp;|&nbsp;cu_txt_unit_esc)+&gt;<br>
 &lt;!ELEMENT&nbsp;cs_qtn_units&nbsp;(cu_qtn_unit_wysiwyg&nbsp;|&nbsp;cu_qtn_unit_emph)*&gt;<br>
 &lt;!ELEMENT&nbsp;cs_dsp_lines&nbsp;(cu_dsp_line_no_lbl&nbsp;|&nbsp;cu_dsp_line_lbld)+&gt;<br>
 <br>
@@ -742,12 +749,14 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &lt;!ELEMENT&nbsp;cu_txt_unit_c_ref&nbsp;(cs_txt_unit_c_ref)&gt;<br>
 &lt;!ELEMENT&nbsp;cu_txt_unit_nte_ref&nbsp;(cs_txt_unit_nte_ref)&gt;<br>
 &lt;!ELEMENT&nbsp;cu_txt_unit_nte_inline&nbsp;(cs_txt_unit_nte_inline)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_txt_unit_esc&nbsp;(cs_txt_unit_esc)&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;cs_txt_unit_wysiwyg&nbsp;(#PCDATA)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_txt_unit_emph&nbsp;(#PCDATA)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_txt_unit_c_ref&nbsp;(cs_c_ref)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_txt_unit_nte_ref&nbsp;(cs_nte_ref)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_txt_unit_nte_inline&nbsp;(cs_blks)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_txt_unit_esc&nbsp;(#PCDATA)&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;cu_qtn_unit_wysiwyg&nbsp;(cs_qtn_unit_wysiwyg)&gt;<br>
 &lt;!ELEMENT&nbsp;cu_qtn_unit_emph&nbsp;(cs_qtn_unit_emph)&gt;<br>

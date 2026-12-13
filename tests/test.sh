@@ -44,7 +44,7 @@ test_with_nmm () {
 test_with_xml () {
 	local exit_code=0
 	local curr_code=0
-	local input_dir="axml_input"
+	local input_dir="expected_axml_output"
 	for file in $(ls ${input_dir}/*.xml)
 	do
 		../bin/nmm-ocaml test-with-axml $@ $file > /dev/null
@@ -275,8 +275,8 @@ test_nmm_of_nmm () {
   mkdir -p $output_dir $output_dir_nmm
 
   for file in $(ls $input_dir/*.nmm); do
-    ../bin/nmm-ocaml nmm-of-nmm --quiet --width 100 "$file" &> "$output_dir_nmm/$(basename $file)"
-    ../bin/nmm-ocaml html-of-nmm --quiet "$output_dir_nmm/$(basename $file)" &> "$output_dir/$(basename $file).html"
+    ../bin/nmm-ocaml nmm-of-nmm --quiet --width 80 "$file" &> "$output_dir_nmm/$(basename $file)"
+    ../bin/nmm-ocaml html-of-nmm --quiet --allow-custom-numbering "$output_dir_nmm/$(basename $file)" &> "$output_dir/$(basename $file).html"
   done
 
 

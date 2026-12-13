@@ -289,6 +289,7 @@ let string_of_tu_txt_unit (doc_settings : t_doc_settings)
       string_of_ts_nte_ref doc_settings nte_table path b
   | Cu_txt_unit_nte_inline (Cs_txt_unit_nte_inline (b : ts_nte_inline)) ->
       string_of_ts_nte_inline doc_settings nte_table path b
+  | Cu_txt_unit_esc (Cs_txt_unit_esc (b : string)) -> b
 
 let string_of_ts_txt_units (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
