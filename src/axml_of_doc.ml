@@ -327,21 +327,28 @@ and xml_of_ts_txt_unit_esc (a : ts_txt_unit_esc) : Xml.xml =
 
 and xml_of_ts_emph_units (emph_units : ts_emph_units) : Xml.xml =
   match emph_units with
-  |Cs_emph_units emph_unit_list ->
-    Xml.Element ("cs_emph_units", [], List.map xml_of_tu_emph_unit emph_unit_list)
+  | Cs_emph_units emph_unit_list ->
+      Xml.Element
+        ("cs_emph_units", [], List.map xml_of_tu_emph_unit emph_unit_list)
 
 and xml_of_tu_emph_unit (emph_unit : tu_emph_unit) : Xml.xml =
   match emph_unit with
-  |Cu_emph_unit_std emph_unit_std -> Xml.Element ("cu_emph_unit_std", [], [ xml_of_ts_emph_unit_std emph_unit_std ])
-  |Cu_emph_unit_esc emph_unit_esc -> Xml.Element ("cu_emph_unit_esc", [], [ xml_of_ts_emph_unit_esc emph_unit_esc ])
+  | Cu_emph_unit_std emph_unit_std ->
+      Xml.Element
+        ("cu_emph_unit_std", [], [ xml_of_ts_emph_unit_std emph_unit_std ])
+  | Cu_emph_unit_esc emph_unit_esc ->
+      Xml.Element
+        ("cu_emph_unit_esc", [], [ xml_of_ts_emph_unit_esc emph_unit_esc ])
 
 and xml_of_ts_emph_unit_std (std : ts_emph_unit_std) : Xml.xml =
   match std with
-  |Cs_emph_unit_std s -> Xml.Element ("cs_emph_unit_std", [], [xml_of_string s])
+  | Cs_emph_unit_std s ->
+      Xml.Element ("cs_emph_unit_std", [], [ xml_of_string s ])
 
 and xml_of_ts_emph_unit_esc (esc : ts_emph_unit_esc) : Xml.xml =
   match esc with
-  |Cs_emph_unit_esc s -> Xml.Element ("cs_emph_unit_esc", [], [xml_of_string s])
+  | Cs_emph_unit_esc s ->
+      Xml.Element ("cs_emph_unit_esc", [], [ xml_of_string s ])
 
 (* blk_qtn *)
 

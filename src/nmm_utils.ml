@@ -178,15 +178,16 @@ let nmm_lines_of_tu_date_opt (doc_settings : t_doc_settings)
 
 let nmm_string_of_tu_emph_unit (emph_unit : tu_emph_unit) : string =
   match emph_unit with
-  |Cu_emph_unit_std (Cs_emph_unit_std s) -> s
-  |Cu_emph_unit_esc (Cs_emph_unit_esc s) -> "\\" ^ s
+  | Cu_emph_unit_std (Cs_emph_unit_std s) -> s
+  | Cu_emph_unit_esc (Cs_emph_unit_esc s) -> "\\" ^ s
 
-
-let nmm_emph (s : string) = String.concat "" ["*";s;"*"]
+let nmm_emph (s : string) = String.concat "" [ "*"; s; "*" ]
 
 let nmm_string_of_ts_emph_units (emph_units : ts_emph_units) : string =
   match emph_units with
-  |Cs_emph_units emph_unit_list -> nmm_emph (String.concat "" (List.map nmm_string_of_tu_emph_unit emph_unit_list))
+  | Cs_emph_units emph_unit_list ->
+      nmm_emph
+        (String.concat "" (List.map nmm_string_of_tu_emph_unit emph_unit_list))
 
 let nmm_string_of_ts_c_ref (c_ref : ts_c_ref) : string =
   match c_ref with
@@ -230,7 +231,8 @@ and nmm_string_of_ts_nte_inline (nte_inline : ts_nte_inline) : string =
 and nmm_string_of_tu_txt_unit (a : tu_txt_unit) : string =
   match a with
   | Cu_txt_unit_wysiwyg (Cs_txt_unit_wysiwyg (b : string)) -> b
-  | Cu_txt_unit_emph (Cs_txt_unit_emph (b : ts_emph_units)) -> nmm_string_of_ts_emph_units b
+  | Cu_txt_unit_emph (Cs_txt_unit_emph (b : ts_emph_units)) ->
+      nmm_string_of_ts_emph_units b
   | Cu_txt_unit_c_ref (Cs_txt_unit_c_ref (b : ts_c_ref)) ->
       nmm_string_of_ts_c_ref b
   | Cu_txt_unit_nte_ref (Cs_txt_unit_nte_ref (b : ts_nte_ref)) ->
@@ -280,7 +282,8 @@ let nmm_lines_of_tr_dsp_line (doc_settings : t_doc_settings) (path : t_path)
 (* blk_qtn *)
 
 let nmm_string_of_ts_qtn_unit_emph (qtn_unit_emph : ts_qtn_unit_emph) : string =
-  match qtn_unit_emph with Cs_qtn_unit_emph emph_units -> nmm_string_of_ts_emph_units emph_units
+  match qtn_unit_emph with
+  | Cs_qtn_unit_emph emph_units -> nmm_string_of_ts_emph_units emph_units
 
 let nmm_string_of_ts_qtn_unit_wysiwyg (qtn_unit_wysiwyg : ts_qtn_unit_wysiwyg) :
     string =
@@ -289,15 +292,13 @@ let nmm_string_of_ts_qtn_unit_wysiwyg (qtn_unit_wysiwyg : ts_qtn_unit_wysiwyg) :
 let nmm_string_of_ts_qtn_unit_esc (qtn_unit_esc : ts_qtn_unit_esc) : string =
   match qtn_unit_esc with Cs_qtn_unit_esc s -> "\\" ^ s
 
-
 let nmm_string_of_tu_qtn_unit (qtn_unit : tu_qtn_unit) : string =
   match qtn_unit with
   | Cu_qtn_unit_wysiwyg qtn_unit_wysiwyg ->
       nmm_string_of_ts_qtn_unit_wysiwyg qtn_unit_wysiwyg
   | Cu_qtn_unit_emph qtn_unit_emph ->
       nmm_string_of_ts_qtn_unit_emph qtn_unit_emph
-  | Cu_qtn_unit_esc qtn_unit_esc ->
-      nmm_string_of_ts_qtn_unit_esc qtn_unit_esc
+  | Cu_qtn_unit_esc qtn_unit_esc -> nmm_string_of_ts_qtn_unit_esc qtn_unit_esc
 
 let nmm_string_of_tu_qtn_unit_list (qtn_unit_list : tu_qtn_unit list) : string =
   String.concat "" (List.map nmm_string_of_tu_qtn_unit qtn_unit_list)

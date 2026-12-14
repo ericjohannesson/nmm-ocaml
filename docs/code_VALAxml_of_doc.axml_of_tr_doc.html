@@ -321,8 +321,8 @@
 
 <span class="keyword">and</span> xml_of_ts_txt_unit_emph (a : ts_txt_unit_emph) : <span class="constructor">Xml</span>.xml =
   <span class="keyword">match</span> a <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Cs_txt_unit_emph</span> (b : string) <span class="keywordsign">-&gt;</span>
-      <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_txt_unit_emph"</span>, [], [ xml_of_string b ])
+  <span class="keywordsign">|</span> <span class="constructor">Cs_txt_unit_emph</span> (emph_units : ts_emph_units) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_txt_unit_emph"</span>, [], [ xml_of_ts_emph_units emph_units ])
 
 <span class="keyword">and</span> xml_of_ts_txt_unit_c_ref (a : ts_txt_unit_c_ref) : <span class="constructor">Xml</span>.xml =
   <span class="keyword">match</span> a <span class="keyword">with</span>
@@ -343,6 +343,31 @@
   <span class="keyword">match</span> a <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">Cs_txt_unit_esc</span> (b : string) <span class="keywordsign">-&gt;</span>
       <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_txt_unit_esc"</span>, [], [ xml_of_string b ])
+
+<span class="keyword">and</span> xml_of_ts_emph_units (emph_units : ts_emph_units) : <span class="constructor">Xml</span>.xml =
+  <span class="keyword">match</span> emph_units <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Cs_emph_units</span> emph_unit_list <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span>
+        (<span class="string">"cs_emph_units"</span>, [], <span class="constructor">List</span>.map xml_of_tu_emph_unit emph_unit_list)
+
+<span class="keyword">and</span> xml_of_tu_emph_unit (emph_unit : tu_emph_unit) : <span class="constructor">Xml</span>.xml =
+  <span class="keyword">match</span> emph_unit <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Cu_emph_unit_std</span> emph_unit_std <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span>
+        (<span class="string">"cu_emph_unit_std"</span>, [], [ xml_of_ts_emph_unit_std emph_unit_std ])
+  <span class="keywordsign">|</span> <span class="constructor">Cu_emph_unit_esc</span> emph_unit_esc <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span>
+        (<span class="string">"cu_emph_unit_esc"</span>, [], [ xml_of_ts_emph_unit_esc emph_unit_esc ])
+
+<span class="keyword">and</span> xml_of_ts_emph_unit_std (std : ts_emph_unit_std) : <span class="constructor">Xml</span>.xml =
+  <span class="keyword">match</span> std <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Cs_emph_unit_std</span> s <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_emph_unit_std"</span>, [], [ xml_of_string s ])
+
+<span class="keyword">and</span> xml_of_ts_emph_unit_esc (esc : ts_emph_unit_esc) : <span class="constructor">Xml</span>.xml =
+  <span class="keyword">match</span> esc <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Cs_emph_unit_esc</span> s <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_emph_unit_esc"</span>, [], [ xml_of_string s ])
 
 <span class="comment">(* blk_qtn *)</span>
 
@@ -395,8 +420,8 @@
 
 <span class="keyword">and</span> xml_of_ts_qtn_unit_emph (a : ts_qtn_unit_emph) : <span class="constructor">Xml</span>.xml =
   <span class="keyword">match</span> a <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Cs_qtn_unit_emph</span> (b : string) <span class="keywordsign">-&gt;</span>
-      <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_qtn_unit_emph"</span>, [], [ xml_of_string b ])
+  <span class="keywordsign">|</span> <span class="constructor">Cs_qtn_unit_emph</span> (emph_units : ts_emph_units) <span class="keywordsign">-&gt;</span>
+      <span class="constructor">Xml</span>.<span class="constructor">Element</span> (<span class="string">"cs_qtn_unit_emph"</span>, [], [ xml_of_ts_emph_units emph_units ])
 
 <span class="keyword">and</span> xml_of_ts_qtn_unit_esc (a : ts_qtn_unit_esc) : <span class="constructor">Xml</span>.xml =
   <span class="keyword">match</span> a <span class="keyword">with</span>
