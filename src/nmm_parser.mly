@@ -385,7 +385,6 @@ crazy_blks0:
   |TAB special_blk_dsp0 special_blks0             { (Cu_blk_dsp $2)::$3 : tu_blk list }
 ;
 
-
 blk0:
   |blk_txt0                                       { Cu_blk_txt $1:tu_blk }
   |blk_blt0                                       { Cu_blk_blt $1:tu_blk }
@@ -434,25 +433,10 @@ emph_units0:
   |emph_unit lb0 emph_units0                      { ($1::(Cu_emph_unit_std (Cs_emph_unit_std " "))::$3) : tu_emph_unit list }
  ;
 
-txt_unit_nte_inline0:
-  |nte_inline0                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
-;
-
-nte_inline0:
-  |nte_inline_short                               { $1 : ts_nte_inline}
-  |nte_inline_long0                               { $1 : ts_nte_inline}
-;
-
-nte_inline_long0:
-  |NTE_LBR lb1 blks1 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
-;
-
-
 
 blk_blt0:
   |dash_tab blks1                                 { (Cs_blk_blt (Cs_blks $2)):ts_blk_blt }
 ;
-
 
 blk_itm0:
   |itm_lbl_tab blks1                              { {fld_blk_itm_lbl=$1;fld_blk_itm_tag_or_id=None;fld_blk_itm_main=Cs_blks $2}:tr_blk_itm }
@@ -539,7 +523,6 @@ emph_units_qtn0:
   |NL tab1 emph_units_qtn0                        { (Cu_emph_unit_std (Cs_emph_unit_std " "))::$3 : tu_emph_unit list }
  ;
 
-
 blk_nte0:
   |star_tab_id lb1 blks1                          { { fld_blk_nte_id=$1; fld_blk_nte_main=Cs_blks $3} : tr_blk_nte }
 ;
@@ -547,6 +530,52 @@ blk_nte0:
 lb0:
   |NL                                             { }
 ;
+
+/* inline notes */
+
+txt_unit_nte_inline0:
+  |nte_inline0                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
+;
+
+nte_inline0:
+  |nte_inline_long0                               { $1 : ts_nte_inline}
+  |nte_inline_short0                              { $1 : ts_nte_inline}
+;
+
+nte_inline_long0:
+  |NTE_LBR lb1 blks1 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
+;
+
+nte_inline_short0:
+  |NTE_LBR blk_txt_nte0 RBR                        { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
+;
+
+blk_txt_nte0:
+  |txt_lines_nte0                                  { (Cs_blk_txt (Cs_txt_lines $1)):ts_blk_txt }
+;
+
+txt_lines_nte0:
+  |txt_line_nte0                                   { ($1::[]):ts_txt_line list }
+;
+
+txt_line_nte0:
+  |txt_units_nte0                                  { Cs_txt_line (Cs_txt_units $1) : ts_txt_line }
+;
+
+txt_units_nte0:
+  |txt_unit_nte0                                   { $1 :: [] : tu_txt_unit list }
+  |txt_unit_nte0 lb0 txt_units_nte0                { $1 :: (Cu_txt_unit_wysiwyg (Cs_txt_unit_wysiwyg " ")):: $3 : tu_txt_unit list }
+  |txt_unit_nte0 txt_units_nte0                    { $1 :: $2 : tu_txt_unit list }
+;
+
+txt_unit_nte0:
+  |txt_unit_wysiwyg_nte                            { Cu_txt_unit_wysiwyg $1 : tu_txt_unit }
+  |txt_unit_emph0                                  { Cu_txt_unit_emph $1 : tu_txt_unit }
+  |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
+;
+
+
 
 
 /* ************* General recipe for n>0: ***********************************************
@@ -796,20 +825,6 @@ emph_units1:
   |emph_unit lb1 emph_units1                      { ($1::(Cu_emph_unit_std (Cs_emph_unit_std " "))::$3) : tu_emph_unit list }
  ;
 
-txt_unit_nte_inline1:
-  |nte_inline1                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
-;
-
-nte_inline1:
-  |nte_inline_short                               { $1 : ts_nte_inline}
-  |nte_inline_long1                               { $1 : ts_nte_inline}
-;
-
-nte_inline_long1:
-  |NTE_LBR lb2 blks2 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
-;
-
-
 blk_blt1:
   |dash_tab blks2                                 { (Cs_blk_blt (Cs_blks $2)):ts_blk_blt }
 ;
@@ -919,6 +934,51 @@ lb1:
   |NL_TAB                                         { }
 ;
 
+/* inline notes */
+
+txt_unit_nte_inline1:
+  |nte_inline1                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
+;
+
+nte_inline1:
+  |nte_inline_long1                               { $1 : ts_nte_inline}
+  |nte_inline_short1                              { $1 : ts_nte_inline}
+;
+
+nte_inline_long1:
+  |NTE_LBR lb2 blks2 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
+;
+
+nte_inline_short1:
+  |NTE_LBR blk_txt_nte1 RBR                        { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
+;
+
+blk_txt_nte1:
+  |txt_lines_nte1                                  { (Cs_blk_txt (Cs_txt_lines $1)):ts_blk_txt }
+;
+
+txt_lines_nte1:
+  |txt_line_nte1                                   { ($1::[]):ts_txt_line list }
+;
+
+txt_line_nte1:
+  |txt_units_nte1                                  { Cs_txt_line (Cs_txt_units $1) : ts_txt_line }
+;
+
+txt_units_nte1:
+  |txt_unit_nte1                                   { $1 :: [] : tu_txt_unit list }
+  |txt_unit_nte1 lb1 txt_units_nte1                { $1 :: (Cu_txt_unit_wysiwyg (Cs_txt_unit_wysiwyg " ")):: $3 : tu_txt_unit list }
+  |txt_unit_nte1 txt_units_nte1                    { $1 :: $2 : tu_txt_unit list }
+;
+
+txt_unit_nte1:
+  |txt_unit_wysiwyg_nte                            { Cu_txt_unit_wysiwyg $1 : tu_txt_unit }
+  |txt_unit_emph1                                  { Cu_txt_unit_emph $1 : tu_txt_unit }
+  |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
+;
+
+
 
 /* ************* Level 2 ************ */
 
@@ -986,18 +1046,6 @@ emph_units2:
   |emph_unit lb2 emph_units2                      { ($1::(Cu_emph_unit_std (Cs_emph_unit_std " "))::$3) : tu_emph_unit list }
  ;
 
-txt_unit_nte_inline2:
-  |nte_inline2                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
-;
-
-nte_inline2:
-  |nte_inline_short                               { $1 : ts_nte_inline}
-  |nte_inline_long2                               { $1 : ts_nte_inline}
-;
-
-nte_inline_long2:
-  |NTE_LBR lb3 blks3 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
-;
 
 blk_blt2:
   |dash_tab blks3                                 { (Cs_blk_blt (Cs_blks $2)):ts_blk_blt }
@@ -1106,6 +1154,53 @@ blk_nte2:
 lb2:
   |NL_TAB_TAB                                     { }
 ;
+
+/* inline notes */
+
+txt_unit_nte_inline2:
+  |nte_inline2                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
+;
+
+nte_inline2:
+  |nte_inline_long2                               { $1 : ts_nte_inline}
+  |nte_inline_short2                              { $1 : ts_nte_inline}
+;
+
+nte_inline_long2:
+  |NTE_LBR lb2 blks2 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
+;
+
+nte_inline_short2:
+  |NTE_LBR blk_txt_nte2 RBR                        { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
+;
+
+blk_txt_nte2:
+  |txt_lines_nte2                                  { (Cs_blk_txt (Cs_txt_lines $1)):ts_blk_txt }
+;
+
+txt_lines_nte2:
+  |txt_line_nte2                                   { ($1::[]):ts_txt_line list }
+;
+
+txt_line_nte2:
+  |txt_units_nte2                                  { Cs_txt_line (Cs_txt_units $1) : ts_txt_line }
+;
+
+txt_units_nte2:
+  |txt_unit_nte2                                   { $1 :: [] : tu_txt_unit list }
+  |txt_unit_nte2 lb2 txt_units_nte2                { $1 :: (Cu_txt_unit_wysiwyg (Cs_txt_unit_wysiwyg " ")):: $3 : tu_txt_unit list }
+  |txt_unit_nte2 txt_units_nte2                    { $1 :: $2 : tu_txt_unit list }
+;
+
+txt_unit_nte2:
+  |txt_unit_wysiwyg_nte                            { Cu_txt_unit_wysiwyg $1 : tu_txt_unit }
+  |txt_unit_emph2                                  { Cu_txt_unit_emph $1 : tu_txt_unit }
+  |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
+  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
+;
+
+
+
 
 /* ************* Level 3 ************ */
 
@@ -1280,22 +1375,10 @@ txt_unit_nte_ref:
   |nte_ref                                        { Cs_txt_unit_nte_ref $1 : ts_txt_unit_nte_ref }
 ;
 
-
-nte_inline_short:
-  |NTE_LBR blk_txt_nte RBR                        { Cs_nte_inline (Cs_blks [Cu_blk_txt $2], Cs_int $1) : ts_nte_inline}
+txt_unit_wysiwyg_nte:
+  |txt_nte                                        { Cs_txt_unit_wysiwyg $1 : ts_txt_unit_wysiwyg }
 ;
 
-blk_txt_nte:
-  |txt_lines_nte                                  { (Cs_blk_txt (Cs_txt_lines $1)):ts_blk_txt }
-;
-
-txt_lines_nte:
-  |txt_line_nte                                   { ($1::[]):ts_txt_line list }
-;
-
-txt_line_nte:
-  |txt_units_nte                                  { Cs_txt_line (Cs_txt_units $1) : ts_txt_line }
-;
 
 txt_unit_esc:
   |ESC_CHAR                                       { Cs_txt_unit_esc $1 : ts_txt_unit_esc }
@@ -1305,21 +1388,6 @@ qtn_unit_esc:
   |ESC_CHAR                                       { Cs_qtn_unit_esc $1 : ts_qtn_unit_esc }
 ;
 
-txt_units_nte:
-  |txt_unit_nte                                   { $1 :: [] : tu_txt_unit list }
-  |txt_unit_nte txt_units_nte                     { $1 :: $2 : tu_txt_unit list }
-;
-
-txt_unit_nte:
-  |txt_unit_wysiwyg_nte                           { Cu_txt_unit_wysiwyg $1 : tu_txt_unit }
-  |txt_unit_emph                                  { Cu_txt_unit_emph $1 : tu_txt_unit }
-  |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
-  |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
-;
-
-txt_unit_wysiwyg_nte:
-  |txt_nte                                        { Cs_txt_unit_wysiwyg $1 : ts_txt_unit_wysiwyg }
-;
 
 txt:
   |txt_nte                                        { $1 : string }
