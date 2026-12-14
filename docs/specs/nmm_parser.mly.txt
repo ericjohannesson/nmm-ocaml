@@ -522,6 +522,7 @@ qtn_units0:
 qtn_unit0:
   |qtn_unit_wysiwyg                               { Cu_qtn_unit_wysiwyg $1 : tu_qtn_unit }
   |qtn_unit_emph0                                 { Cu_qtn_unit_emph $1 : tu_qtn_unit }
+  |qtn_unit_esc                                   { Cu_qtn_unit_esc $1 : tu_qtn_unit }
 ;
 
 qtn_unit_emph0:
@@ -880,6 +881,7 @@ qtn_units1:
 qtn_unit1:
   |qtn_unit_wysiwyg                               { Cu_qtn_unit_wysiwyg $1 : tu_qtn_unit }
   |qtn_unit_emph1                                 { Cu_qtn_unit_emph $1 : tu_qtn_unit }
+  |qtn_unit_esc                                   { Cu_qtn_unit_esc $1 : tu_qtn_unit }
 ;
 
 qtn_unit_emph1:
@@ -1066,6 +1068,7 @@ qtn_units2:
 qtn_unit2:
   |qtn_unit_wysiwyg                               { Cu_qtn_unit_wysiwyg $1 : tu_qtn_unit }
   |qtn_unit_emph2                                 { Cu_qtn_unit_emph $1 : tu_qtn_unit }
+  |qtn_unit_esc                                   { Cu_qtn_unit_esc $1 : tu_qtn_unit }
 ;
 
 qtn_unit_emph2:
@@ -1191,6 +1194,7 @@ qtn_units3:
 qtn_unit3:
   |qtn_unit_wysiwyg                               { Cu_qtn_unit_wysiwyg $1 : tu_qtn_unit }
   |qtn_unit_emph3                                 { Cu_qtn_unit_emph $1 : tu_qtn_unit }
+  |qtn_unit_esc                                   { Cu_qtn_unit_esc $1 : tu_qtn_unit }
 ;
 
 qtn_unit_emph3:
@@ -1273,6 +1277,10 @@ txt_line_nte:
 
 txt_unit_esc:
   |ESC_CHAR                                       { Cs_txt_unit_esc $1 : ts_txt_unit_esc }
+;
+
+qtn_unit_esc:
+  |ESC_CHAR                                       { Cs_qtn_unit_esc $1 : ts_qtn_unit_esc }
 ;
 
 txt_units_nte:

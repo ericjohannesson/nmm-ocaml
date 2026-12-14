@@ -395,6 +395,8 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_qtn_unit_wysiwyg"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_qtn_unit_wysiwyg&nbsp;b&nbsp;])<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_emph</span>&nbsp;(b&nbsp;:&nbsp;ts_qtn_unit_emph)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_qtn_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_qtn_unit_emph&nbsp;b&nbsp;])<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;ts_qtn_unit_esc)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cu_qtn_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_qtn_unit_esc&nbsp;b&nbsp;])<br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_ts_qtn_unit_wysiwyg&nbsp;(a&nbsp;:&nbsp;ts_qtn_unit_wysiwyg)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
@@ -405,6 +407,11 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_emph</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_qtn_unit_emph"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
+<br>
+<span class="keyword">and</span>&nbsp;xml_of_ts_qtn_unit_esc&nbsp;(a&nbsp;:&nbsp;ts_qtn_unit_esc)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;a&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_qtn_unit_esc</span>&nbsp;(b&nbsp;:&nbsp;string)&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cs_qtn_unit_esc"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_string&nbsp;b&nbsp;])<br>
 <br>
 <span class="comment">(*&nbsp;blk_blt&nbsp;*)</span><br>
 <br>
@@ -736,7 +743,7 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &lt;!ELEMENT&nbsp;cs_qtn_line_br&nbsp;(cs_qtn_units)&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;cs_txt_units&nbsp;(cu_txt_unit_wysiwyg&nbsp;|&nbsp;cu_txt_unit_emph&nbsp;|&nbsp;cu_txt_unit_c_ref&nbsp;|&nbsp;cu_txt_unit_nte_ref&nbsp;|&nbsp;cu_txt_unit_nte_inline&nbsp;|&nbsp;cu_txt_unit_esc)+&gt;<br>
-&lt;!ELEMENT&nbsp;cs_qtn_units&nbsp;(cu_qtn_unit_wysiwyg&nbsp;|&nbsp;cu_qtn_unit_emph)*&gt;<br>
+&lt;!ELEMENT&nbsp;cs_qtn_units&nbsp;(cu_qtn_unit_wysiwyg&nbsp;|&nbsp;cu_qtn_unit_emph&nbsp;|&nbsp;cu_qtn_unit_esc)*&gt;<br>
 &lt;!ELEMENT&nbsp;cs_dsp_lines&nbsp;(cu_dsp_line_no_lbl&nbsp;|&nbsp;cu_dsp_line_lbld)+&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;cu_dsp_line_no_lbl&nbsp;(cs_dsp_line_no_lbl)&gt;<br>
@@ -760,8 +767,11 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <br>
 &lt;!ELEMENT&nbsp;cu_qtn_unit_wysiwyg&nbsp;(cs_qtn_unit_wysiwyg)&gt;<br>
 &lt;!ELEMENT&nbsp;cu_qtn_unit_emph&nbsp;(cs_qtn_unit_emph)&gt;<br>
+&lt;!ELEMENT&nbsp;cu_qtn_unit_esc&nbsp;(cs_qtn_unit_esc)&gt;<br>
+<br>
 &lt;!ELEMENT&nbsp;cs_qtn_unit_wysiwyg&nbsp;(#PCDATA)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_qtn_unit_emph&nbsp;(#PCDATA)&gt;<br>
+&lt;!ELEMENT&nbsp;cs_qtn_unit_esc&nbsp;(#PCDATA)&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;cs_c_ref&nbsp;(cr_id)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_nte_ref&nbsp;(cr_id)&gt;<br>

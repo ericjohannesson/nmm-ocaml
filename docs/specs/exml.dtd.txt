@@ -60,7 +60,7 @@
 <!ELEMENT vrb_line (#PCDATA)>
 <!ELEMENT vrb_line_empty EMPTY>
 
-<!ELEMENT blk_qtn (txt_unit_wysiwyg | txt_unit_emph | br)+>
+<!ELEMENT blk_qtn (txt_unit_wysiwyg | txt_unit_emph | br | txt_unit_esc)+>
 <!ELEMENT br EMPTY>
 
 <!ELEMENT blk_blt_main (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn)+>

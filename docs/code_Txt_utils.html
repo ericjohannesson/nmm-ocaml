@@ -622,11 +622,15 @@
 &nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;qtn_unit_wysiwyg&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">Cs_qtn_unit_wysiwyg</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
 <br>
+<span class="keyword">let</span>&nbsp;string_of_ts_qtn_unit_esc&nbsp;(qtn_unit_esc&nbsp;:&nbsp;ts_qtn_unit_esc)&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;qtn_unit_esc&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">Cs_qtn_unit_esc</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
+<br>
 <span class="keyword">let</span>&nbsp;string_of_tu_qtn_unit&nbsp;(qtn_unit&nbsp;:&nbsp;tu_qtn_unit)&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;qtn_unit&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_wysiwyg</span>&nbsp;qtn_unit_wysiwyg&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string_of_ts_qtn_unit_wysiwyg&nbsp;qtn_unit_wysiwyg<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_emph</span>&nbsp;qtn_unit_emph&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string_of_ts_qtn_unit_emph&nbsp;qtn_unit_emph<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cu_qtn_unit_esc</span>&nbsp;qtn_unit_esc&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string_of_ts_qtn_unit_esc&nbsp;qtn_unit_esc<br>
 <br>
 <span class="keyword">let</span>&nbsp;string_of_tu_qtn_unit_list&nbsp;(qtn_unit_list&nbsp;:&nbsp;tu_qtn_unit&nbsp;list)&nbsp;:&nbsp;string&nbsp;=<br>
 &nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">""</span>&nbsp;(<span class="constructor">List</span>.map&nbsp;string_of_tu_qtn_unit&nbsp;qtn_unit_list)<br>

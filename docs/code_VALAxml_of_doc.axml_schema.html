@@ -95,7 +95,7 @@
 &lt;!ELEMENT cs_qtn_line_br (cs_qtn_units)&gt;
 
 &lt;!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline | cu_txt_unit_esc)+&gt;
-&lt;!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph)*&gt;
+&lt;!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph | cu_qtn_unit_esc)*&gt;
 &lt;!ELEMENT cs_dsp_lines (cu_dsp_line_no_lbl | cu_dsp_line_lbld)+&gt;
 
 &lt;!ELEMENT cu_dsp_line_no_lbl (cs_dsp_line_no_lbl)&gt;
@@ -119,8 +119,11 @@
 
 &lt;!ELEMENT cu_qtn_unit_wysiwyg (cs_qtn_unit_wysiwyg)&gt;
 &lt;!ELEMENT cu_qtn_unit_emph (cs_qtn_unit_emph)&gt;
+&lt;!ELEMENT cu_qtn_unit_esc (cs_qtn_unit_esc)&gt;
+
 &lt;!ELEMENT cs_qtn_unit_wysiwyg (#PCDATA)&gt;
 &lt;!ELEMENT cs_qtn_unit_emph (#PCDATA)&gt;
+&lt;!ELEMENT cs_qtn_unit_esc (#PCDATA)&gt;
 
 &lt;!ELEMENT cs_c_ref (cr_id)&gt;
 &lt;!ELEMENT cs_nte_ref (cr_id)&gt;

@@ -360,6 +360,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;section&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">SECTION</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;pilcrow&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">PILCROW</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;txt&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">TXT</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;esc_char&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ESC_CHAR</span>&nbsp;(get_esc_char&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">ERROR</span><br>
