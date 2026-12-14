@@ -276,12 +276,18 @@ let nmm_string_of_ts_qtn_unit_wysiwyg (qtn_unit_wysiwyg : ts_qtn_unit_wysiwyg) :
     string =
   match qtn_unit_wysiwyg with Cs_qtn_unit_wysiwyg s -> s
 
+let nmm_string_of_ts_qtn_unit_esc (qtn_unit_esc : ts_qtn_unit_esc) : string =
+  match qtn_unit_esc with Cs_qtn_unit_esc s -> "\\" ^ s
+
+
 let nmm_string_of_tu_qtn_unit (qtn_unit : tu_qtn_unit) : string =
   match qtn_unit with
   | Cu_qtn_unit_wysiwyg qtn_unit_wysiwyg ->
       nmm_string_of_ts_qtn_unit_wysiwyg qtn_unit_wysiwyg
   | Cu_qtn_unit_emph qtn_unit_emph ->
       nmm_string_of_ts_qtn_unit_emph qtn_unit_emph
+  | Cu_qtn_unit_esc qtn_unit_esc ->
+      nmm_string_of_ts_qtn_unit_esc qtn_unit_esc
 
 let nmm_string_of_tu_qtn_unit_list (qtn_unit_list : tu_qtn_unit list) : string =
   String.concat "" (List.map nmm_string_of_tu_qtn_unit qtn_unit_list)

@@ -346,11 +346,17 @@ let xml_of_ts_qtn_unit_wysiwyg (qtn_unit_wysiwyg : ts_qtn_unit_wysiwyg) :
   | Cs_qtn_unit_wysiwyg s ->
       Xml.Element ("txt_unit_wysiwyg", [], [ xml_of_string s ])
 
+let xml_of_ts_qtn_unit_esc (qtn_unit_esc : ts_qtn_unit_esc) : Xml.xml =
+  match qtn_unit_esc with
+  | Cs_qtn_unit_esc s -> Xml.Element ("txt_unit_esc", [], [ xml_of_string s ])
+
+
 let xml_of_tu_qtn_unit (qtn_unit : tu_qtn_unit) : Xml.xml =
   match qtn_unit with
   | Cu_qtn_unit_wysiwyg qtn_unit_wysiwyg ->
       xml_of_ts_qtn_unit_wysiwyg qtn_unit_wysiwyg
   | Cu_qtn_unit_emph qtn_unit_emph -> xml_of_ts_qtn_unit_emph qtn_unit_emph
+  | Cu_qtn_unit_esc qtn_unit_esc -> xml_of_ts_qtn_unit_esc qtn_unit_esc
 
 let xml_list_of_tu_qtn_unit_list (qtn_unit_list : tu_qtn_unit list) :
     Xml.xml list =
@@ -588,7 +594,7 @@ let exml_schema () : string =
 <!ELEMENT vrb_line (#PCDATA)>
 <!ELEMENT vrb_line_empty EMPTY>
 
-<!ELEMENT blk_qtn (txt_unit_wysiwyg | txt_unit_emph | br)+>
+<!ELEMENT blk_qtn (txt_unit_wysiwyg | txt_unit_emph | br | txt_unit_esc)+>
 <!ELEMENT br EMPTY>
 
 <!ELEMENT blk_blt_main (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn)+>

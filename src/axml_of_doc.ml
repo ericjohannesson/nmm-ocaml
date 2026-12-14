@@ -366,6 +366,8 @@ and xml_of_tu_qtn_unit (a : tu_qtn_unit) : Xml.xml =
       Xml.Element ("cu_qtn_unit_wysiwyg", [], [ xml_of_ts_qtn_unit_wysiwyg b ])
   | Cu_qtn_unit_emph (b : ts_qtn_unit_emph) ->
       Xml.Element ("cu_qtn_unit_emph", [], [ xml_of_ts_qtn_unit_emph b ])
+  | Cu_qtn_unit_esc (b : ts_qtn_unit_esc) ->
+      Xml.Element ("cu_qtn_unit_esc", [], [ xml_of_ts_qtn_unit_esc b ])
 
 and xml_of_ts_qtn_unit_wysiwyg (a : ts_qtn_unit_wysiwyg) : Xml.xml =
   match a with
@@ -376,6 +378,11 @@ and xml_of_ts_qtn_unit_emph (a : ts_qtn_unit_emph) : Xml.xml =
   match a with
   | Cs_qtn_unit_emph (b : string) ->
       Xml.Element ("cs_qtn_unit_emph", [], [ xml_of_string b ])
+
+and xml_of_ts_qtn_unit_esc (a : ts_qtn_unit_esc) : Xml.xml =
+  match a with
+  | Cs_qtn_unit_esc (b : string) ->
+      Xml.Element ("cs_qtn_unit_esc", [], [ xml_of_string b ])
 
 (* blk_blt *)
 
@@ -707,7 +714,7 @@ let axml_schema () : string =
 <!ELEMENT cs_qtn_line_br (cs_qtn_units)>
 
 <!ELEMENT cs_txt_units (cu_txt_unit_wysiwyg | cu_txt_unit_emph | cu_txt_unit_c_ref | cu_txt_unit_nte_ref | cu_txt_unit_nte_inline | cu_txt_unit_esc)+>
-<!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph)*>
+<!ELEMENT cs_qtn_units (cu_qtn_unit_wysiwyg | cu_qtn_unit_emph | cu_qtn_unit_esc)*>
 <!ELEMENT cs_dsp_lines (cu_dsp_line_no_lbl | cu_dsp_line_lbld)+>
 
 <!ELEMENT cu_dsp_line_no_lbl (cs_dsp_line_no_lbl)>
@@ -731,8 +738,11 @@ let axml_schema () : string =
 
 <!ELEMENT cu_qtn_unit_wysiwyg (cs_qtn_unit_wysiwyg)>
 <!ELEMENT cu_qtn_unit_emph (cs_qtn_unit_emph)>
+<!ELEMENT cu_qtn_unit_esc (cs_qtn_unit_esc)>
+
 <!ELEMENT cs_qtn_unit_wysiwyg (#PCDATA)>
 <!ELEMENT cs_qtn_unit_emph (#PCDATA)>
+<!ELEMENT cs_qtn_unit_esc (#PCDATA)>
 
 <!ELEMENT cs_c_ref (cr_id)>
 <!ELEMENT cs_nte_ref (cr_id)>

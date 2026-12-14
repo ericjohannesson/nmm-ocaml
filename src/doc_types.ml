@@ -156,9 +156,11 @@ and ts_qtn_units = Cs_qtn_units of tu_qtn_unit list
 and tu_qtn_unit =
   | Cu_qtn_unit_wysiwyg of ts_qtn_unit_wysiwyg
   | Cu_qtn_unit_emph of ts_qtn_unit_emph
+  | Cu_qtn_unit_esc of ts_qtn_unit_esc
 
 and ts_qtn_unit_wysiwyg = Cs_qtn_unit_wysiwyg of string
 and ts_qtn_unit_emph = Cs_qtn_unit_emph of string
+and ts_qtn_unit_esc = Cs_qtn_unit_esc of string
 
 (* tag_or_id *)
 and tu_tag_or_id = Cu_tag_or_id_tag of ts_tag | Cu_tag_or_id_id of tr_id

@@ -829,6 +829,8 @@ and f_tu_qtn_unit_of_xml (xml : Xml.xml) : tu_qtn_unit =
       Cu_qtn_unit_wysiwyg (f_ts_qtn_unit_wysiwyg_of_xml x)
   | Xml.Element ("cu_qtn_unit_emph", [], [ x ]) ->
       Cu_qtn_unit_emph (f_ts_qtn_unit_emph_of_xml x)
+  | Xml.Element ("cu_qtn_unit_esc", [], [ x ]) ->
+      Cu_qtn_unit_esc (f_ts_qtn_unit_esc_of_xml x)
   | _ ->
       raise
         (Error
@@ -860,6 +862,16 @@ and f_ts_qtn_unit_emph_of_xml (xml : Xml.xml) : ts_qtn_unit_emph =
         (Error
            (String.concat ""
               [ "expected cs_qtn_unit_emph; got: "; string_of_xml_list [ xml ] ]))
+
+and f_ts_qtn_unit_esc_of_xml (xml : Xml.xml) : ts_qtn_unit_esc =
+  match xml with
+  | Xml.Element ("cs_qtn_unit_esc", [], pcdata_list) ->
+      Cs_qtn_unit_esc (f_string_of_pcdata_list pcdata_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_qtn_unit_esc; got: "; string_of_xml_list [ xml ] ]))
 
 (* blk_blt *)
 
