@@ -1,5 +1,5 @@
-(** A toolkit used by {!module:Compiler_of_doc} when compiling raw text, for
-    handling headers, text-decoration and line breaks. Relies on
+(** A toolkit used by {!val:Compiler_of_doc.txt_of_tr_doc} when compiling raw
+    text, for handling headers, text-decoration and line breaks. Relies on
     {{:https://ocaml.org/p/uuseg/15.0.0/doc/uuseg/Uuseg/index.html}Uuseg} for
     utf8-segmentation. *)
 

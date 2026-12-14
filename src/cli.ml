@@ -4,48 +4,54 @@ exception Error of string
 
 let usage_msg_of_command (command : string) : string =
   match command with
-  | "txt-of-nmm" -> "[OPTIONS] {NMM-FILE | -}"
-  | "html-of-nmm" -> "[OPTIONS] {NMM-FILE | -}"
-  | "exml-of-nmm" -> "[OPTIONS] {NMM-FILE | -}"
-  | "axml-of-nmm" -> "[OPTIONS] {NMM-FILE | -}"
-  | "txt-of-axml" -> "[OPTIONS] {AXML-FILE | -}"
-  | "html-of-axml" -> "[OPTIONS] {AXML-FILE | -}"
-  | "exml-of-axml" -> "[OPTIONS] {AXML-FILE | -}"
-  | "check-xml-schema" -> "DTD-FILE"
-  | "validate-xml" -> "DTD-FILE {XML-FILE | -}"
-  | "normalize-axml" -> "{AXML-FILE | -}"
-  | "test-with-nmm" -> "[OPTIONS] NMM-FILE"
-  | "test-with-axml" -> "[OPTIONS] AXML-FILE"
-  | "validate-axml" -> "{AXML-FILE | -}"
-  | "validate-exml" -> "{EXML-FILE | -}"
-  | "nmm-of-nmm" -> "[OPTIONS] {NMM-FILE | -}"
+  | "txt-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
+  | "html-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
+  | "exml-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
+  | "axml-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
+  | "nmm-of-nmm" -> "[OPTIONS] {PATH-TO-NMM-FILE | -}"
+  | "txt-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
+  | "html-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
+  | "exml-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
+  | "nmm-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
+  | "check-xml-schema" -> "PATH-TO-DTD-FILE"
+  | "validate-xml" -> "PATH-TO-DTD-FILE {PATH-TO-XML-FILE | -}"
+  | "normalize-axml" -> "{PATH-TO-AXML-FILE | -}"
+  | "test-with-nmm" -> "[OPTIONS] PATH-TO-NMM-FILE"
+  | "test-with-axml" -> "[OPTIONS] PATH-TO-AXML-FILE"
+  | "validate-axml" -> "{PATH-TO-AXML-FILE | -}"
+  | "validate-exml" -> "{PATH-TO-EXML-FILE | -}"
   | _ -> ""
 
 let usage_msg : string =
-  "nmm-ocaml [
-  | txt-of-nmm   [TXT-OPTIONS ] {NMM-FILE  | -}
-  | html-of-nmm  [HTML-OPTIONS] {NMM-FILE  | -}
-  | exml-of-nmm  [EXML-OPTIONS] {NMM-FILE  | -}
-  | axml-of-nmm  [AXML-OPTIONS] {NMM-FILE  | -}
-  | nmm-of-nmm   [NMM-OPTIONS ] {NMM-FILE  | -}
-  | txt-of-axml  [TXT-OPTIONS ] {AXML-FILE | -}
-  | html-of-axml [HTML-OPTIONS] {AXML-FILE | -}
-  | exml-of-axml [EXML-OPTIONS] {AXML-FILE | -}
-  | normalize-axml {AXML-FILE | -}
-  | validate-axml  {AXML-FILE | -}
-  | validate-exml  {EXML-FILE | -}
-  | show-axml-schema
-  | show-exml-schema
-  | check-xml-schema DTD-FILE
-  | validate-xml DTD-FILE {XML-FILE | -}
-  | show-default-css
-  | version
-  | help
-]"
+  "  nmm-ocaml [
+    | txt-of-nmm        [TXT-OPTIONS ]    {PATH-TO-NMM-FILE  | -}
+    | html-of-nmm       [HTML-OPTIONS]    {PATH-TO-NMM-FILE  | -}
+    | exml-of-nmm       [EXML-OPTIONS]    {PATH-TO-NMM-FILE  | -}
+    | nmm-of-nmm        [NMM-OPTIONS ]    {PATH-TO-NMM-FILE  | -}
+    | axml-of-nmm       [AXML-OPTIONS]    {PATH-TO-NMM-FILE  | -} 
+
+    | txt-of-axml       [TXT-OPTIONS ]    {PATH-TO-AXML-FILE | -}
+    | html-of-axml      [HTML-OPTIONS]    {PATH-TO-AXML-FILE | -}
+    | exml-of-axml      [EXML-OPTIONS]    {PATH-TO-AXML-FILE | -}
+    | nmm-of-axml       [NMM-OPTIONS ]    {PATH-TO-AXML-FILE | -}
+
+    | normalize-axml                      {PATH-TO-AXML-FILE | -}
+
+    | validate-xml      PATH-TO-DTD-FILE  {PATH-TO-XML-FILE  | -}
+    | validate-axml                       {PATH-TO-AXML-FILE | -}
+    | validate-exml                       {PATH-TO-EXML-FILE | -}
+    | check-xml-schema  PATH-TO-DTD-FILE
+
+    | show-axml-schema
+    | show-exml-schema
+    | show-default-css
+    | version
+    | help
+  ]"
 
 let stdin_msg : string =
-  "In cases where '-' may be provided instead of a path, the program
-reads from standard input."
+  "  In cases where '-' may be provided instead of a path, the program
+  reads from standard input."
 
 let axml_options : string list = [ "--tags TSV-FILE" ]
 
@@ -90,7 +96,7 @@ let html_options : string list =
         "--margin NON-NEGATIVE-INTEGER";
         "--indent NON-NEGATIVE-INTEGER";
         "--lang ISO-LANGUAGE-CODE";
-        "--internal-css CSS-FILE";
+        "--internal-css PATH-TO-CSS-FILE";
         "--external-css URI";
         "--print-only-body";
         "--print-only-css";
@@ -121,33 +127,33 @@ let options_msg_of_command (command : string) : string =
 let help_msg : string =
   String.concat ""
     [
-      "USAGE:\n";
+      "Usage:\n";
       usage_msg;
       "\n\n";
       stdin_msg;
       "\n\n";
-      "TXT-OPTIONS:\n  ";
-      String.concat "\n  " txt_options;
+      "  TXT-OPTIONS:\n    ";
+      String.concat "\n    " txt_options;
       "\n\n";
-      "HTML-OPTIONS:\n  ";
-      String.concat "\n  " html_options;
+      "  HTML-OPTIONS:\n    ";
+      String.concat "\n    " html_options;
       "\n\n";
-      "EXML-OPTIONS:";
-      "\n  ";
-      String.concat "\n  " exml_options;
+      "  EXML-OPTIONS:";
+      "\n    ";
+      String.concat "\n    " exml_options;
       "\n\n";
-      "AXML-OPTIONS:";
-      "\n  ";
-      String.concat "\n  " axml_options;
+      "  AXML-OPTIONS:";
+      "\n    ";
+      String.concat "\n    " axml_options;
       "\n\n";
-      "NMM-OPTIONS:";
-      "\n  ";
-      String.concat "\n  " nmm_options;
+      "  NMM-OPTIONS:";
+      "\n    ";
+      String.concat "\n    " nmm_options;
     ]
 
 let help_msg_of_command (command : string) : string =
   match command with
-  | "" -> "USAGE:\n" ^ usage_msg
+  | "" -> "Usage:\n" ^ usage_msg
   | _ -> (
       let usage_msg : string =
         match usage_msg_of_command command with
@@ -259,6 +265,8 @@ let nmm_of_nmm_list : t_keyspecdoc list =
       [ keyspecdoc_width; keyspecdoc_indent; keyspecdoc_quiet ];
     ]
 
+let nmm_of_axml_list : t_keyspecdoc list = nmm_of_nmm_list
+
 let exml_of_nmm_list : t_keyspecdoc list =
   List.concat
     [
@@ -302,6 +310,7 @@ let anon_arg_fun arg : unit =
   | 0 ->
       let _ : unit =
         match arg with
+        | "nmm-of-axml" -> keyspecdoc_list.contents <- nmm_of_axml_list
         | "nmm-of-nmm" -> keyspecdoc_list.contents <- nmm_of_nmm_list
         | "txt-of-axml" -> keyspecdoc_list.contents <- txt_of_axml_list
         | "test-with-axml" -> keyspecdoc_list.contents <- exml_of_axml_list
@@ -325,6 +334,7 @@ let anon_arg_fun arg : unit =
   | 1 ->
       let _ : unit =
         match cmd_name.contents with
+        | "nmm-of-axml" -> path_to_xml_file.contents <- arg
         | "nmm-of-nmm" -> path_to_nmm_file.contents <- arg
         | "txt-of-axml" -> path_to_xml_file.contents <- arg
         | "test-with-axml" | "html-of-axml" -> path_to_xml_file.contents <- arg
@@ -350,9 +360,9 @@ let anon_arg_fun arg : unit =
   | 2 ->
       let _ : unit =
         match cmd_name.contents with
-        | "nmm-of-nmm" | "txt-of-axml" | "test-with-axml" | "html-of-axml"
-        | "axml-of-nmm" | "txt-of-nmm" | "test-with-nmm" | "html-of-nmm"
-        | "check-xml-schema" ->
+        | "nmm-of-axml" | "nmm-of-nmm" | "txt-of-axml" | "test-with-axml"
+        | "html-of-axml" | "axml-of-nmm" | "txt-of-nmm" | "test-with-nmm"
+        | "html-of-nmm" | "check-xml-schema" ->
             raise (Error (String.concat " " [ "one too many arguments:"; arg ]))
         | "validate-xml" -> path_to_xml_file.contents <- arg
         | unknown ->
@@ -367,6 +377,21 @@ let _ : unit =
   if help.contents then print_endline (help_msg_of_command command)
   else
     match command with
+    | "nmm-of-axml" -> (
+        let options : Common_utils.t_nmm_options =
+          {
+            indent = indent.contents;
+            width = width.contents;
+            tags = tags.contents;
+            quiet = quiet.contents;
+          }
+        in
+        match read_from_stdin.contents with
+        | true -> print_endline (Main.nmm_of_axml options "-")
+        | false -> (
+            match path_to_xml_file.contents with
+            | "" -> raise (Error "missing PATH-TO-AXML-FILE")
+            | path -> print_endline (Main.nmm_of_axml options path)))
     | "nmm-of-nmm" -> (
         let options : Common_utils.t_nmm_options =
           {

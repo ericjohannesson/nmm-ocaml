@@ -6,7 +6,7 @@
 
 _nmm_ocaml_get_options () {
 
-  local subcommands='html-of-nmm txt-of-nmm exml-of-nmm axml-of-nmm html-of-axml txt-of-axml exml-of-axml show-exml-schema show-axml-schema show-default-css validate-xml check-xml-schema normalize-axml validate-axml validate-exml version help nmm-of-nmm'
+  local subcommands='html-of-nmm txt-of-nmm exml-of-nmm axml-of-nmm html-of-axml txt-of-axml exml-of-axml show-exml-schema show-axml-schema show-default-css validate-xml check-xml-schema normalize-axml validate-axml validate-exml version help nmm-of-nmm nmm-of-axml'
   local axml_options='--tags'
   local exml_options="$axml_options --quiet --numbering --allow-custom-numbering"
   local txt_options="$exml_options --margin --indent --width"
@@ -16,32 +16,32 @@ _nmm_ocaml_get_options () {
   local nmm_options="$axml_options --quiet --indent --width"
 
   case $1 in
-   nmm-ocaml )
+   'nmm-ocaml' )
       echo $subcommands
       ;;
-    axml-of-nmm )
+    'axml-of-nmm' )
       echo $axml_options
       ;;
-    exml-of-nmm | exml-of-axml )
+    'exml-of-nmm' | 'exml-of-axml' )
       echo $exml_options
       ;;
-    txt-of-nmm | txt-of-axml )
+    'txt-of-nmm' | 'txt-of-axml' )
       echo $txt_options
       ;;
-    nmm-of-nmm | txt-of-axml )
+    'nmm-of-nmm' | 'nmm-of-axml' )
       echo $nmm_options
       ;;
-    html-of-nmm | html-of-axml | pdf-of-nmm )
+    'html-of-nmm' | 'html-of-axml' | 'pdf-of-nmm' )
       echo $html_options
       ;;
-    --numbering )
+    '--numbering' )
       echo $numbering_options
       ;;
-    --lang )
+    '--lang' )
       echo $lang_options
       ;;
-    --margin | --indent | --width )
-      echo $(seq 0 9)  #etc
+    '--margin' | '--indent' | '--width' )
+      echo $(seq 0 9)
       ;;
     *)
       echo ''
@@ -61,23 +61,23 @@ _nmm_ocaml () {
   options=$(_nmm_ocaml_get_options $prev)
 
   case $prev in
-    nmm-ocaml )
+    'nmm-ocaml' )
       COMPREPLY=( $(compgen -W "${options}" -- ${cur}) )
       ;;
     *-of-* )
       _nmm_ocaml_chosen_subcommand=$prev
       COMPREPLY=( $(compgen -W "${options}" -- ${cur}) $(compgen -f -- ${cur}) )
       ;;
-    --lang | --numbering )
+    '--lang' | '--numbering' )
       COMPREPLY=( $(compgen -W "${options}" -- ${cur}) )
       ;;
-    --margin | --indent | --width )
+    '--margin' | '--indent' | '--width' )
       COMPREPLY=( $(compgen -W "${options}") )
       ;;
-    --tags | --internal-css | --external-css | validate-* | check-xml-schema )
+    '--tags' | '--internal-css' | '--external-css' | validate-* | 'check-xml-schema' )
       COMPREPLY=( $(compgen -f -- ${cur}) )
       ;;
-    - | show-* | version | help )
+    '-' | show-* | 'version' | 'help' )
       COMPREPLY=()
       ;;
     * )

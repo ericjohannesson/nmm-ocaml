@@ -444,4 +444,10 @@
 &nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;<span class="keyword">try</span>&nbsp;nmm_of_doc&nbsp;options&nbsp;doc<br>
 &nbsp;&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">Error</span>&nbsp;e&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;raise&nbsp;(<span class="constructor">Error</span>&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;[&nbsp;path;&nbsp;<span class="string">"-&gt;"</span>;&nbsp;e&nbsp;]))<br>
+<br>
+<span class="keyword">let</span>&nbsp;nmm_of_axml&nbsp;(options&nbsp;:&nbsp;<span class="constructor">Common_utils</span>.t_nmm_options)&nbsp;(path&nbsp;:&nbsp;string)&nbsp;:&nbsp;string<br>
+&nbsp;&nbsp;&nbsp;&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;doc&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.tr_doc&nbsp;=&nbsp;doc_of_axml&nbsp;path&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;<span class="keyword">try</span>&nbsp;nmm_of_doc&nbsp;options&nbsp;doc<br>
+&nbsp;&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">Error</span>&nbsp;e&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;raise&nbsp;(<span class="constructor">Error</span>&nbsp;(<span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;[&nbsp;path;&nbsp;<span class="string">"-&gt;"</span>;&nbsp;e&nbsp;]))<br>
 </code></body></html>

@@ -1,3 +1,6 @@
+(** A toolkit used by {!val:Compiler_of_doc.nmm_of_tr_doc} for printing
+    formatted nmm source-code. *)
+
 exception Error of string
 
 (* indentation and labels *)

@@ -415,3 +415,9 @@ let nmm_of_nmm (options : Common_utils.t_nmm_options) (path : string) : string =
   in
   try nmm_of_doc options doc
   with Error e -> raise (Error (String.concat " " [ path; "->"; e ]))
+
+let nmm_of_axml (options : Common_utils.t_nmm_options) (path : string) : string
+    =
+  let doc : Doc_types.tr_doc = doc_of_axml path in
+  try nmm_of_doc options doc
+  with Error e -> raise (Error (String.concat " " [ path; "->"; e ]))

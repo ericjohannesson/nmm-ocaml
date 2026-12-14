@@ -113,3 +113,4 @@ val validate_axml_file : string -> unit
 (* nmm_of_nmm *)
 
 val nmm_of_nmm : Common_utils.t_nmm_options -> string -> string
+val nmm_of_axml : Common_utils.t_nmm_options -> string -> string
