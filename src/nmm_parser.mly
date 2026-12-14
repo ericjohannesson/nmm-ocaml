@@ -154,6 +154,8 @@ let date_of_string (s : string) : tu_date =
   match s with
   | "auto" -> Cu_date_auto Cs_date_auto
   | _ -> Cu_date_custom (Cs_date_custom s)
+
+
 %}
 
 %token                          STAR LBR RBR COLON PILCROW SECTION EOF
@@ -423,8 +425,14 @@ txt_unit0:
 ;
 
 txt_unit_emph0:
-  |STAR emph_txt0 STAR                            { Cs_txt_unit_emph $2 : ts_txt_unit_emph }
+  |STAR emph_units0 STAR                          { Cs_txt_unit_emph (Cs_emph_units $2) : ts_txt_unit_emph }
 ;
+
+emph_units0:
+  |emph_unit                                      { $1::[] : tu_emph_unit list }
+  |emph_unit emph_units0                          { $1::$2 : tu_emph_unit list }
+  |emph_unit lb0 emph_units0                      { ($1::(Cu_emph_unit_std (Cs_emph_unit_std " "))::$3) : tu_emph_unit list }
+ ;
 
 txt_unit_nte_inline0:
   |nte_inline0                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
@@ -439,10 +447,6 @@ nte_inline_long0:
   |NTE_LBR lb1 blks1 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
 ;
 
-emph_txt0:
-  |emph_txt                                       { $1:string }
-  |emph_txt lb0 emph_txt0                         { ($1 ^ " " ^ $3):string }
- ;
 
 
 blk_blt0:
@@ -526,13 +530,15 @@ qtn_unit0:
 ;
 
 qtn_unit_emph0:
-  |STAR qtn_emph_txt0 STAR                        { Cs_qtn_unit_emph $2:ts_qtn_unit_emph }
+  |STAR emph_units_qtn0 STAR                      { Cs_qtn_unit_emph (Cs_emph_units $2) : ts_qtn_unit_emph }
 ;
 
-qtn_emph_txt0:
-  |emph_txt                                       { $1 : string }
-  |emph_txt NL TAB qtn_emph_txt0                  { $1 ^ " " ^ $4 : string }
-;
+emph_units_qtn0:
+  |emph_unit                                      { $1::[] : tu_emph_unit list }
+  |emph_unit emph_units_qtn0                      { ($1::$2) : tu_emph_unit list }
+  |NL tab1 emph_units_qtn0                        { (Cu_emph_unit_std (Cs_emph_unit_std " "))::$3 : tu_emph_unit list }
+ ;
+
 
 blk_nte0:
   |star_tab_id lb1 blks1                          { { fld_blk_nte_id=$1; fld_blk_nte_main=Cs_blks $3} : tr_blk_nte }
@@ -781,8 +787,14 @@ txt_unit1:
 ;
 
 txt_unit_emph1:
-  |STAR emph_txt1 STAR                            { Cs_txt_unit_emph $2 : ts_txt_unit_emph }
+  |STAR emph_units1 STAR                          { Cs_txt_unit_emph (Cs_emph_units $2) : ts_txt_unit_emph }
 ;
+
+emph_units1:
+  |emph_unit                                      { $1::[] : tu_emph_unit list }
+  |emph_unit emph_units1                          { $1::$2 : tu_emph_unit list }
+  |emph_unit lb1 emph_units1                      { ($1::(Cu_emph_unit_std (Cs_emph_unit_std " "))::$3) : tu_emph_unit list }
+ ;
 
 txt_unit_nte_inline1:
   |nte_inline1                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
@@ -797,10 +809,6 @@ nte_inline_long1:
   |NTE_LBR lb2 blks2 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
 ;
 
-emph_txt1:
-  |emph_txt                                       { $1:string }
-  |emph_txt lb1 emph_txt1                         { ($1 ^ " " ^ $3):string }
-;
 
 blk_blt1:
   |dash_tab blks2                                 { (Cs_blk_blt (Cs_blks $2)):ts_blk_blt }
@@ -885,13 +893,14 @@ qtn_unit1:
 ;
 
 qtn_unit_emph1:
-  |STAR qtn_emph_txt1 STAR                        { Cs_qtn_unit_emph $2:ts_qtn_unit_emph }
+  |STAR emph_units_qtn1 STAR                      { Cs_qtn_unit_emph (Cs_emph_units $2) : ts_qtn_unit_emph }
 ;
 
-qtn_emph_txt1:
-  |emph_txt                                       { $1 : string }
-  |emph_txt NL tab1 TAB qtn_emph_txt1             { $1 ^ " " ^ $5 : string }
-;
+emph_units_qtn1:
+  |emph_unit                                      { $1::[] : tu_emph_unit list }
+  |emph_unit emph_units_qtn1                      { ($1::$2) : tu_emph_unit list }
+  |NL tab2 emph_units_qtn1                        { (Cu_emph_unit_std (Cs_emph_unit_std " "))::$3 : tu_emph_unit list }
+ ;
 
 tab1:
   |TAB                                            { }
@@ -968,8 +977,14 @@ txt_unit2:
 ;
 
 txt_unit_emph2:
-  |STAR emph_txt2 STAR                            { Cs_txt_unit_emph $2 : ts_txt_unit_emph }
+  |STAR emph_units2 STAR                          { Cs_txt_unit_emph (Cs_emph_units $2) : ts_txt_unit_emph }
 ;
+
+emph_units2:
+  |emph_unit                                      { $1::[] : tu_emph_unit list }
+  |emph_unit emph_units2                          { $1::$2 : tu_emph_unit list }
+  |emph_unit lb2 emph_units2                      { ($1::(Cu_emph_unit_std (Cs_emph_unit_std " "))::$3) : tu_emph_unit list }
+ ;
 
 txt_unit_nte_inline2:
   |nte_inline2                                    { Cs_txt_unit_nte_inline $1 : ts_txt_unit_nte_inline }
@@ -982,11 +997,6 @@ nte_inline2:
 
 nte_inline_long2:
   |NTE_LBR lb3 blks3 RBR                          { Cs_nte_inline (Cs_blks $3, Cs_int $1) : ts_nte_inline}
-;
-
-emph_txt2:
-  |emph_txt                                       { $1:string }
-  |emph_txt lb2 emph_txt2                         { ($1 ^ " " ^ $3):string }
 ;
 
 blk_blt2:
@@ -1072,13 +1082,14 @@ qtn_unit2:
 ;
 
 qtn_unit_emph2:
-  |STAR qtn_emph_txt2 STAR                        { Cs_qtn_unit_emph $2:ts_qtn_unit_emph }
+  |STAR emph_units_qtn2 STAR                      { Cs_qtn_unit_emph (Cs_emph_units $2) : ts_qtn_unit_emph }
 ;
 
-qtn_emph_txt2:
-  |emph_txt                                       { $1 : string }
-  |emph_txt NL tab2 TAB qtn_emph_txt2             { $1 ^ " " ^ $5 : string }
-;
+emph_units_qtn2:
+  |emph_unit                                      { $1::[] : tu_emph_unit list }
+  |emph_unit emph_units_qtn2                      { ($1::$2) : tu_emph_unit list }
+  |NL tab3 emph_units_qtn2                        { (Cu_emph_unit_std (Cs_emph_unit_std " "))::$3 : tu_emph_unit list }
+ ;
 
 tab2:
   |tab1 TAB                                       { }
@@ -1137,13 +1148,14 @@ txt_unit3:
 ;
 
 txt_unit_emph3:
-  |STAR emph_txt3 STAR                            { Cs_txt_unit_emph $2 : ts_txt_unit_emph }
+  |STAR emph_units3 STAR                          { Cs_txt_unit_emph (Cs_emph_units $2) : ts_txt_unit_emph }
 ;
 
-emph_txt3:
-  |emph_txt                                       { $1:string }
-  |emph_txt lb3 emph_txt3                         { ($1 ^ " " ^ $3):string }
-;
+emph_units3:
+  |emph_unit                                      { $1::[] : tu_emph_unit list }
+  |emph_unit emph_units3                          { $1::$2 : tu_emph_unit list }
+  |emph_unit lb3 emph_units3                      { ($1::(Cu_emph_unit_std (Cs_emph_unit_std " "))::$3) : tu_emph_unit list }
+ ;
 
 blk_vrb3:
   |START_VRB vrb_lines3 end_vrb3                  { (Cs_blk_vrb (Cs_vrb_lines $2)):ts_blk_vrb }
@@ -1198,16 +1210,21 @@ qtn_unit3:
 ;
 
 qtn_unit_emph3:
-  |STAR qtn_emph_txt3 STAR                        { Cs_qtn_unit_emph $2:ts_qtn_unit_emph }
+  |STAR emph_units_qtn3 STAR                      { Cs_qtn_unit_emph (Cs_emph_units $2) : ts_qtn_unit_emph }
 ;
 
-qtn_emph_txt3:
-  |emph_txt                                       { $1 : string }
-  |emph_txt NL tab3 TAB qtn_emph_txt3             { $1 ^ " " ^ $5 : string }
-;
+emph_units_qtn3:
+  |emph_unit                                      { $1::[] : tu_emph_unit list }
+  |emph_unit emph_units_qtn3                      { ($1::$2) : tu_emph_unit list }
+  |NL tab4 emph_units_qtn3                        { ((Cu_emph_unit_std (Cs_emph_unit_std " "))::$3) : tu_emph_unit list }
+ ;
 
 tab3:
   |tab2 TAB                                       { }
+;
+
+tab4:
+  |tab3 TAB                                       { }
 ;
 
 end_qtn3:
@@ -1247,7 +1264,12 @@ txt_unit_wysiwyg:
 ;
 
 txt_unit_emph:
-  |STAR emph_txt STAR                             { Cs_txt_unit_emph $2 : ts_txt_unit_emph }
+  |STAR emph_units STAR                             { Cs_txt_unit_emph (Cs_emph_units $2) : ts_txt_unit_emph }
+;
+
+emph_units:
+  |emph_unit                                     { ($1 :: []) : tu_emph_unit list } 
+  |emph_unit emph_units                          { ($1 :: $2) : tu_emph_unit list } 
 ;
 
 txt_unit_c_ref:
@@ -1290,17 +1312,13 @@ txt_units_nte:
 
 txt_unit_nte:
   |txt_unit_wysiwyg_nte                           { Cu_txt_unit_wysiwyg $1 : tu_txt_unit }
-  |txt_unit_emph_nte                              { Cu_txt_unit_emph $1 : tu_txt_unit }
+  |txt_unit_emph                                  { Cu_txt_unit_emph $1 : tu_txt_unit }
   |txt_unit_c_ref                                 { parser_env.c_ref_tag_patch (Cu_txt_unit_c_ref $1) : tu_txt_unit }
   |txt_unit_esc                                   { Cu_txt_unit_esc $1 : tu_txt_unit }
 ;
 
 txt_unit_wysiwyg_nte:
   |txt_nte                                        { Cs_txt_unit_wysiwyg $1 : ts_txt_unit_wysiwyg }
-;
-
-txt_unit_emph_nte:
-  |STAR emph_txt_nte STAR                         { Cs_txt_unit_emph $2 : ts_txt_unit_emph }
 ;
 
 txt:
@@ -1316,15 +1334,19 @@ txt_nte:
   |SECTION                                        { "§":string }
 ;
 
-emph_txt:
-  |txt                                            { $1:string }
-  |txt emph_txt                                   { ($1 ^ $2):string }
+emph_unit:
+  |emph_unit_std                                  { Cu_emph_unit_std $1 : tu_emph_unit }
+  |emph_unit_esc                                  { Cu_emph_unit_esc $1 : tu_emph_unit }
 ;
 
-emph_txt_nte:
-  |txt_nte                                        { $1:string }
-  |txt_nte emph_txt_nte                           { ($1 ^ $2):string }
+emph_unit_std:
+  |txt                                            { Cs_emph_unit_std $1 : ts_emph_unit_std }
 ;
+
+emph_unit_esc:
+  |ESC_CHAR                                       { Cs_emph_unit_esc $1 : ts_emph_unit_esc }
+;
+
 
 qtn_unit_wysiwyg:
   |txt                                            { (Cs_qtn_unit_wysiwyg $1):ts_qtn_unit_wysiwyg }

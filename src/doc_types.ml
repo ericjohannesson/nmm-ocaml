@@ -107,11 +107,17 @@ and tu_txt_unit =
   | Cu_txt_unit_esc of ts_txt_unit_esc
 
 and ts_txt_unit_wysiwyg = Cs_txt_unit_wysiwyg of string
-and ts_txt_unit_emph = Cs_txt_unit_emph of string
+and ts_txt_unit_emph = Cs_txt_unit_emph of ts_emph_units
 and ts_txt_unit_c_ref = Cs_txt_unit_c_ref of ts_c_ref
 and ts_txt_unit_nte_ref = Cs_txt_unit_nte_ref of ts_nte_ref
 and ts_txt_unit_nte_inline = Cs_txt_unit_nte_inline of ts_nte_inline
 and ts_txt_unit_esc = Cs_txt_unit_esc of string
+
+and ts_emph_units = Cs_emph_units of (tu_emph_unit list)
+and tu_emph_unit = Cu_emph_unit_std of ts_emph_unit_std | Cu_emph_unit_esc of ts_emph_unit_esc
+
+and ts_emph_unit_std = Cs_emph_unit_std of string
+and ts_emph_unit_esc = Cs_emph_unit_esc of string
 
 (* blk_dsp *)
 and ts_blk_dsp = Cs_blk_dsp of ts_dsp_lines
@@ -159,7 +165,7 @@ and tu_qtn_unit =
   | Cu_qtn_unit_esc of ts_qtn_unit_esc
 
 and ts_qtn_unit_wysiwyg = Cs_qtn_unit_wysiwyg of string
-and ts_qtn_unit_emph = Cs_qtn_unit_emph of string
+and ts_qtn_unit_emph = Cs_qtn_unit_emph of ts_emph_units
 and ts_qtn_unit_esc = Cs_qtn_unit_esc of string
 
 (* tag_or_id *)

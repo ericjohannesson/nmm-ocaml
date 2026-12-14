@@ -670,13 +670,51 @@ and f_ts_txt_unit_wysiwyg_of_xml (xml : Xml.xml) : ts_txt_unit_wysiwyg =
 
 and f_ts_txt_unit_emph_of_xml (xml : Xml.xml) : ts_txt_unit_emph =
   match xml with
-  | Xml.Element ("cs_txt_unit_emph", [], pcdata_list) ->
-      Cs_txt_unit_emph (f_string_of_pcdata_list pcdata_list)
+  | Xml.Element ("cs_txt_unit_emph", [], [ x ] ) ->
+      Cs_txt_unit_emph (f_ts_emph_units_of_xml x)
   | _ ->
       raise
         (Error
            (String.concat ""
               [ "expected cs_txt_unit_emph; got: "; string_of_xml_list [ xml ] ]))
+
+and f_ts_emph_units_of_xml (xml : Xml.xml) : ts_emph_units =
+  match xml with
+  |Xml.Element ("cs_emph_units",[], xml_list) ->
+    Cs_emph_units (List.map f_tu_emph_unit_of_xml xml_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_emph_units; got: "; string_of_xml_list [ xml ] ]))
+
+and f_tu_emph_unit_of_xml (xml : Xml.xml) : tu_emph_unit =
+  match xml with
+  |Xml.Element ("cu_emph_unit_std", [], [ x ]) -> Cu_emph_unit_std (f_ts_emph_unit_std_of_xml x)
+  |Xml.Element ("cu_emph_unit_esc", [], [ x ]) -> Cu_emph_unit_esc (f_ts_emph_unit_esc_of_xml x)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cu_emph_unit_std or cu_emph_unit_esc; got: "; string_of_xml_list [ xml ] ]))
+
+and f_ts_emph_unit_std_of_xml (xml : Xml.xml) : ts_emph_unit_std =
+  match xml with
+  |Xml.Element ("cs_emph_unit_std", [], pcdata_list) -> Cs_emph_unit_std (f_string_of_pcdata_list pcdata_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_emph_unit_std; got: "; string_of_xml_list [ xml ] ]))
+
+and f_ts_emph_unit_esc_of_xml (xml : Xml.xml) : ts_emph_unit_esc =
+  match xml with
+  |Xml.Element ("cs_emph_unit_esc", [], pcdata_list) -> Cs_emph_unit_esc (f_string_of_pcdata_list pcdata_list)
+  | _ ->
+      raise
+        (Error
+           (String.concat ""
+              [ "expected cs_emph_unit_esc; got: "; string_of_xml_list [ xml ] ]))
 
 and f_ts_txt_unit_c_ref_of_xml (xml : Xml.xml) : ts_txt_unit_c_ref =
   match xml with
@@ -855,8 +893,8 @@ and f_ts_qtn_unit_wysiwyg_of_xml (xml : Xml.xml) : ts_qtn_unit_wysiwyg =
 
 and f_ts_qtn_unit_emph_of_xml (xml : Xml.xml) : ts_qtn_unit_emph =
   match xml with
-  | Xml.Element ("cs_qtn_unit_emph", [], pcdata_list) ->
-      Cs_qtn_unit_emph (f_string_of_pcdata_list pcdata_list)
+  | Xml.Element ("cs_qtn_unit_emph", [], [x]) ->
+      Cs_qtn_unit_emph (f_ts_emph_units_of_xml x)
   | _ ->
       raise
         (Error

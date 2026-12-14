@@ -277,12 +277,22 @@ let underline (s : string) : string =
 
 let emph (a : string) : string = underline a
 
+let string_of_tu_emph_unit (emph_unit : tu_emph_unit) : string =
+  match emph_unit with
+  |Cu_emph_unit_std (Cs_emph_unit_std s) -> s
+  |Cu_emph_unit_esc (Cs_emph_unit_esc s) -> s
+
+let string_of_ts_emph_units (emph_units : ts_emph_units) : string =
+  match emph_units with
+  |Cs_emph_units emph_unit_list ->
+    emph (String.concat "" (List.map string_of_tu_emph_unit emph_unit_list))
+
 let string_of_tu_txt_unit (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (a : tu_txt_unit) : string =
   match a with
   | Cu_txt_unit_wysiwyg (Cs_txt_unit_wysiwyg (b : string)) -> b
-  | Cu_txt_unit_emph (Cs_txt_unit_emph (b : string)) -> emph b
+  | Cu_txt_unit_emph (Cs_txt_unit_emph (b : ts_emph_units)) -> string_of_ts_emph_units b
   | Cu_txt_unit_c_ref (Cs_txt_unit_c_ref (b : ts_c_ref)) ->
       string_of_ts_c_ref doc_settings cref_table path b
   | Cu_txt_unit_nte_ref (Cs_txt_unit_nte_ref (b : ts_nte_ref)) ->
@@ -587,7 +597,7 @@ let txt_lines_of_tr_dsp_line (doc_settings : t_doc_settings)
 (* blk_qtn *)
 
 let string_of_ts_qtn_unit_emph (qtn_unit_emph : ts_qtn_unit_emph) : string =
-  match qtn_unit_emph with Cs_qtn_unit_emph s -> emph s
+  match qtn_unit_emph with Cs_qtn_unit_emph s -> string_of_ts_emph_units s
 
 let string_of_ts_qtn_unit_wysiwyg (qtn_unit_wysiwyg : ts_qtn_unit_wysiwyg) :
     string =

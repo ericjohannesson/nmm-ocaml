@@ -302,8 +302,8 @@ and xml_of_ts_txt_unit_wysiwyg (a : ts_txt_unit_wysiwyg) : Xml.xml =
 
 and xml_of_ts_txt_unit_emph (a : ts_txt_unit_emph) : Xml.xml =
   match a with
-  | Cs_txt_unit_emph (b : string) ->
-      Xml.Element ("cs_txt_unit_emph", [], [ xml_of_string b ])
+  | Cs_txt_unit_emph (emph_units : ts_emph_units) ->
+      Xml.Element ("cs_txt_unit_emph", [], [ xml_of_ts_emph_units emph_units ])
 
 and xml_of_ts_txt_unit_c_ref (a : ts_txt_unit_c_ref) : Xml.xml =
   match a with
@@ -324,6 +324,24 @@ and xml_of_ts_txt_unit_esc (a : ts_txt_unit_esc) : Xml.xml =
   match a with
   | Cs_txt_unit_esc (b : string) ->
       Xml.Element ("cs_txt_unit_esc", [], [ xml_of_string b ])
+
+and xml_of_ts_emph_units (emph_units : ts_emph_units) : Xml.xml =
+  match emph_units with
+  |Cs_emph_units emph_unit_list ->
+    Xml.Element ("cs_emph_units", [], List.map xml_of_tu_emph_unit emph_unit_list)
+
+and xml_of_tu_emph_unit (emph_unit : tu_emph_unit) : Xml.xml =
+  match emph_unit with
+  |Cu_emph_unit_std emph_unit_std -> Xml.Element ("cu_emph_unit_std", [], [ xml_of_ts_emph_unit_std emph_unit_std ])
+  |Cu_emph_unit_esc emph_unit_esc -> Xml.Element ("cu_emph_unit_esc", [], [ xml_of_ts_emph_unit_esc emph_unit_esc ])
+
+and xml_of_ts_emph_unit_std (std : ts_emph_unit_std) : Xml.xml =
+  match std with
+  |Cs_emph_unit_std s -> Xml.Element ("cs_emph_unit_std", [], [xml_of_string s])
+
+and xml_of_ts_emph_unit_esc (esc : ts_emph_unit_esc) : Xml.xml =
+  match esc with
+  |Cs_emph_unit_esc s -> Xml.Element ("cs_emph_unit_esc", [], [xml_of_string s])
 
 (* blk_qtn *)
 
@@ -376,8 +394,8 @@ and xml_of_ts_qtn_unit_wysiwyg (a : ts_qtn_unit_wysiwyg) : Xml.xml =
 
 and xml_of_ts_qtn_unit_emph (a : ts_qtn_unit_emph) : Xml.xml =
   match a with
-  | Cs_qtn_unit_emph (b : string) ->
-      Xml.Element ("cs_qtn_unit_emph", [], [ xml_of_string b ])
+  | Cs_qtn_unit_emph (emph_units : ts_emph_units) ->
+      Xml.Element ("cs_qtn_unit_emph", [], [ xml_of_ts_emph_units emph_units ])
 
 and xml_of_ts_qtn_unit_esc (a : ts_qtn_unit_esc) : Xml.xml =
   match a with
@@ -730,18 +748,24 @@ let axml_schema () : string =
 <!ELEMENT cu_txt_unit_esc (cs_txt_unit_esc)>
 
 <!ELEMENT cs_txt_unit_wysiwyg (#PCDATA)>
-<!ELEMENT cs_txt_unit_emph (#PCDATA)>
+<!ELEMENT cs_txt_unit_emph (cs_emph_units)>
 <!ELEMENT cs_txt_unit_c_ref (cs_c_ref)>
 <!ELEMENT cs_txt_unit_nte_ref (cs_nte_ref)>
 <!ELEMENT cs_txt_unit_nte_inline (cs_blks)>
 <!ELEMENT cs_txt_unit_esc (#PCDATA)>
+
+<!ELEMENT cs_emph_units (cu_emph_unit_std | cu_emph_unit_esc)+>
+<!ELEMENT cu_emph_unit_std (cs_emph_unit_std)>
+<!ELEMENT cu_emph_unit_esc (cs_emph_unit_esc)>
+<!ELEMENT cs_emph_unit_std (#PCDATA)>
+<!ELEMENT cs_emph_unit_esc (#PCDATA)>
 
 <!ELEMENT cu_qtn_unit_wysiwyg (cs_qtn_unit_wysiwyg)>
 <!ELEMENT cu_qtn_unit_emph (cs_qtn_unit_emph)>
 <!ELEMENT cu_qtn_unit_esc (cs_qtn_unit_esc)>
 
 <!ELEMENT cs_qtn_unit_wysiwyg (#PCDATA)>
-<!ELEMENT cs_qtn_unit_emph (#PCDATA)>
+<!ELEMENT cs_qtn_unit_emph (cs_emph_units)>
 <!ELEMENT cs_qtn_unit_esc (#PCDATA)>
 
 <!ELEMENT cs_c_ref (cr_id)>

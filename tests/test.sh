@@ -65,7 +65,7 @@ make_txt_output () {
 	mkdir -p $output_dir
 	for file in $(ls ${input_dir}/*.nmm)
 	do
-		../bin/nmm-ocaml txt-of-nmm $@ $file > ${output_dir}/$(basename $file).txt
+		../bin/nmm-ocaml txt-of-nmm $@ $file &> ${output_dir}/$(basename $file).txt
 		curr_code=$?
 		if [ $curr_code -gt 0 ]
 		then
@@ -83,7 +83,7 @@ make_html_output () {
 	mkdir -p $output_dir
 	for file in $(ls ${input_dir}/*.nmm)
 	do
-		../bin/nmm-ocaml html-of-nmm $@ $file > ${output_dir}/$(basename $file).html
+		../bin/nmm-ocaml html-of-nmm $@ $file &> ${output_dir}/$(basename $file).html
 		curr_code=$?
 		if [ $curr_code -gt 0 ]
 		then
@@ -102,7 +102,7 @@ make_xml_output () {
 	mkdir -p $output_dir
 	for file in $(ls ${input_dir}/*.nmm)
 	do
-		../bin/nmm-ocaml axml-of-nmm $@ $file > ${output_dir}/$(basename $file).xml
+		../bin/nmm-ocaml axml-of-nmm $@ $file &> ${output_dir}/$(basename $file).xml
 		curr_code=$?
 		if [ $curr_code -gt 0 ]
 		then
@@ -127,6 +127,8 @@ show_txt_diff () {
 		then
 			exit_code=$curr_code
 			echo $expected_output_file ≠ $output_file 1>&2
+		else
+			rm -f $output_file
 		fi
 	done
 	return $exit_code
@@ -147,6 +149,8 @@ show_txt_diff_margin () {
 		then
 			exit_code=$curr_code
 			echo $expected_output_file ≠ $output_file 1>&2
+		else
+			rm -f $output_file
 		fi
 	done
 	return $exit_code
@@ -167,6 +171,8 @@ show_html_diff () {
 		then
 			exit_code=$curr_code
 			echo $expected_output_file ≠ $output_file 1>&2
+		else
+			rm -f $output_file
 		fi
 	done
 	return $exit_code
@@ -187,6 +193,8 @@ show_xml_diff () {
 		then
 			exit_code=$curr_code
 			echo $expected_output_file ≠ $output_file 1>&2
+		else
+			rm -f $output_file
 		fi
 	done
 	return $exit_code
