@@ -331,6 +331,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | section -> SECTION
       | pilcrow -> PILCROW
       | txt -> TXT (lexeme lexbuf)
+      | esc_char -> ESC_CHAR (get_esc_char (lexeme lexbuf))
       | _ ->
           raise
             (ERROR

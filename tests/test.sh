@@ -398,12 +398,12 @@ make_tests () {
 		exit_code=$curr_code
 	fi
 
-#	test_nmm_of_nmm
-#	curr_code=$?
-#	if [ $curr_code -gt 0 ]
-#	then
-#		exit_code=$curr_code
-#	fi
+	test_nmm_of_nmm
+	curr_code=$?
+	if [ $curr_code -gt 0 ]
+	then
+		exit_code=$curr_code
+	fi
 
 
 	if [ $exit_code -gt 0 ]
