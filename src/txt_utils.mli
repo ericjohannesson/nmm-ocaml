@@ -10,33 +10,51 @@ val line_break : int -> string -> string list
 
 (* indentation and labels *)
 
-val indent_of_path : Common_utils.t_doc_settings -> Common_utils.t_path -> int
-val pos_of_label : Common_utils.t_doc_settings -> Common_utils.t_path -> int
+val indent_of_path :
+  Common_utils.t_doc_settings ->
+  Common_utils.t_path ->
+  int
+
+val pos_of_label :
+  Common_utils.t_doc_settings ->
+  Common_utils.t_path ->
+  int
 
 val insert_label :
-  Common_utils.t_doc_settings -> Common_utils.t_path -> string -> string
+  Common_utils.t_doc_settings ->
+  Common_utils.t_path ->
+  string ->
+  string
 
 (* title *)
 
 val make_string : int -> string -> string
 
 val txt_lines_of_ts_title_opt :
-  Common_utils.t_doc_settings -> Doc_types.ts_title option -> string list
+  Common_utils.t_doc_settings ->
+  Doc_types.ts_title option ->
+  string list
 
 (* authors *)
 
 val txt_lines_of_ts_authors_opt :
-  Common_utils.t_doc_settings -> Doc_types.ts_authors option -> string list
+  Common_utils.t_doc_settings ->
+  Doc_types.ts_authors option ->
+  string list
 
 (* date *)
 
 val txt_lines_of_tu_date_opt :
-  Common_utils.t_doc_settings -> Doc_types.tu_date option -> string list
+  Common_utils.t_doc_settings ->
+  Doc_types.tu_date option ->
+  string list
 
 (* abstract *)
 
 val txt_lines_of_abstract_hdr :
-  Common_utils.t_doc_settings -> Common_utils.t_doc_class -> string list
+  Common_utils.t_doc_settings ->
+  Common_utils.t_doc_class ->
+  string list
 
 (* hdr *)
 
@@ -51,17 +69,23 @@ val txt_lines_of_ts_hdr_opt :
 (* par_hdr *)
 
 val copy_hdr_to_main :
-  Common_utils.t_doc_settings -> Doc_types.tr_par_std -> Doc_types.tr_par_std
+  Common_utils.t_doc_settings ->
+  Doc_types.tr_par_std ->
+  Doc_types.tr_par_std
 
 (* refs_hdr *)
 
 val txt_lines_of_refs_hdr :
-  Common_utils.t_doc_settings -> Common_utils.t_doc_class -> string list
+  Common_utils.t_doc_settings ->
+  Common_utils.t_doc_class ->
+  string list
 
 (* endnotes_hdr *)
 
 val txt_lines_of_endnotes_hdr :
-  Common_utils.t_doc_settings -> Common_utils.t_path -> string list
+  Common_utils.t_doc_settings ->
+  Common_utils.t_path ->
+  string list
 
 (* blk_txt *)
 
