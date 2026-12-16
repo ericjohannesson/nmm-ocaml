@@ -793,8 +793,8 @@ let acc_of_tr_par_std (doc_settings : t_doc_settings)
       in
       let lines_main : string list =
         match
-          acc_of_par_main doc_settings [] [] path_origin (NMM_LINES [])
-            par_std.fld_par_main
+          acc_of_par_main doc_settings cref_table nte_table path_origin
+            (NMM_LINES []) par_std.fld_par_main
         with
         | NMM_LINES lines -> lines
         | _ -> raise (Error "accumulator type")
@@ -1000,7 +1000,7 @@ let acc_of_tr_sec (doc_settings : t_doc_settings) (cref_table : t_cref_table)
       in
       let lines_main : string list =
         match
-          acc_of_sec_main doc_settings [] [] path (NMM_LINES [])
+          acc_of_sec_main doc_settings cref_table nte_table path (NMM_LINES [])
             sec.fld_sec_main
         with
         | NMM_LINES lines -> lines
@@ -1171,7 +1171,8 @@ let acc_of_tr_ch (doc_settings : t_doc_settings) (cref_table : t_cref_table)
       in
       let lines_main : string list =
         match
-          acc_of_ch_main doc_settings [] [] path (NMM_LINES []) ch.fld_ch_main
+          acc_of_ch_main doc_settings cref_table nte_table path (NMM_LINES [])
+            ch.fld_ch_main
         with
         | NMM_LINES lines -> lines
         | _ -> raise (Error "accumulator type")
@@ -1269,7 +1270,9 @@ let acc_of_ts_abstract (doc_settings : t_doc_settings)
             | DOC_SECS -> [ ""; ""; "" ]
             | DOC_CHS -> [ ""; ""; ""; "" ]
           in
-          match acc_of_ts_blks doc_settings [] [] path acc blks with
+          match
+            acc_of_ts_blks doc_settings cref_table nte_table path acc blks
+          with
           | NMM_LINES lines ->
               NMM_LINES
                 (List.concat [ acc_lines; [ "ABSTRACT:" ]; lines; padding ])
@@ -1338,7 +1341,9 @@ let acc_of_ts_refs (doc_settings : t_doc_settings) (cref_table : t_cref_table)
             | DOC_SECS -> [ ""; ""; "" ]
             | DOC_CHS -> [ ""; ""; ""; "" ]
           in
-          match acc_of_ts_blks doc_settings [] [] path acc blks with
+          match
+            acc_of_ts_blks doc_settings cref_table nte_table path acc blks
+          with
           | NMM_LINES lines ->
               NMM_LINES
                 (List.concat [ acc_lines; padding; [ "§ REFS"; "" ]; lines ])
@@ -1582,7 +1587,7 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
         | None -> []
         | Some (abstract : ts_abstract) -> (
             match
-              acc_of_ts_abstract doc_settings [] [] doc_class
+              acc_of_ts_abstract doc_settings cref_table nte_table doc_class
                 (ABSTRACT_NODE :: path) acc abstract
             with
             | NMM_LINES lines -> lines
@@ -1593,15 +1598,16 @@ let acc_of_tr_doc (doc_settings : t_doc_settings) (cref_table : t_cref_table)
         | None -> []
         | Some (refs : ts_refs) -> (
             match
-              acc_of_ts_refs doc_settings [] [] doc_class (REFS_NODE :: path)
-                acc refs
+              acc_of_ts_refs doc_settings cref_table nte_table doc_class
+                (REFS_NODE :: path) acc refs
             with
             | NMM_LINES lines -> lines
             | _ -> raise (Error "accumulator type"))
       in
       let lines_main : string list =
         match
-          acc_of_tu_doc_main doc_settings [] [] path acc doc.fld_doc_main
+          acc_of_tu_doc_main doc_settings cref_table nte_table path acc
+            doc.fld_doc_main
         with
         | NMM_LINES lines -> lines
         | _ -> raise (Error "accumulator type")
