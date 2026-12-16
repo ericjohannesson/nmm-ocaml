@@ -3,7 +3,7 @@ pkgs.stdenv.mkDerivation {
 
   pname = "nmm-ocaml";
 
-  version = "14";
+  version = "15";
 
   src = ./.;
 

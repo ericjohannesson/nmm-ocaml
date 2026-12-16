@@ -279,8 +279,8 @@ test_nmm_of_nmm () {
 
   local input_dir="nmm_input"
   local expected_output_dir="expected_html_output"
-  local output_dir_nmm="nmm-of-nmm_output"
-  local output_dir="html-of-nmm-of-nmm_output"
+  local output_dir_nmm="nmm_output"
+  local output_dir="html-of-nmm_output"
   mkdir -p $output_dir $output_dir_nmm
 
   for file in $(ls $input_dir/*.nmm); do
@@ -299,13 +299,46 @@ test_nmm_of_nmm () {
       exit_code=$curr_code
       echo "differs from expected output: $file" 1>&2
     else
-      rm "$file" "$output_dir_nmm/$(basename -s .html $file)"
+      rm "$file" "$expected_output_dir/$(basename $file)"
     fi
   done
 
   return $exit_code
-
 }
+
+test_nmm_of_nmm_monotonicity () {
+  local exit_code=0
+  local curr_code=0
+
+  local input_dir="nmm_input"
+  local expected_output_dir="nmm_output1"
+  local output_dir="nmm-of-nmm_output1"
+  mkdir -p $expected_output_dir $output_dir
+
+  for file in $(ls $input_dir/*.nmm); do
+    ../bin/nmm-ocaml nmm-of-nmm --quiet "$file" \
+      &> "$expected_output_dir/$(basename $file)"
+  done
+
+  for file in $(ls $expected_output_dir/*.nmm); do
+    ../bin/nmm-ocaml nmm-of-nmm --quiet "$file" \
+      &> "$output_dir/$(basename $file)"
+  done
+
+  for file in $(ls $output_dir/*.nmm); do
+    diff "$expected_output_dir/$(basename $file)" "$file" > /dev/null
+    curr_code=$?
+    if [ $curr_code -gt 0 ]; then
+      exit_code=$curr_code
+      echo "differs from expected output: $file" 1>&2
+    else
+      rm "$file" "$expected_output_dir/$(basename $file)"
+    fi
+  done
+
+  return $exit_code
+}
+
 
 make_tests () {
   local exit_code=0
@@ -411,6 +444,13 @@ make_tests () {
   fi
 
   test_nmm_of_nmm
+  curr_code=$?
+  if [ $curr_code -gt 0 ]
+  then
+    exit_code=$curr_code
+  fi
+
+  test_nmm_of_nmm_monotonicity
   curr_code=$?
   if [ $curr_code -gt 0 ]
   then
