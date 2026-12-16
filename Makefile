@@ -61,7 +61,7 @@ bin/nmm-ocaml: native
 		-package unix \
 		nmm_ocaml.cmxa cli.ml
 	cd -
-	mv native/nmm-ocaml bin/
+	cp native/nmm-ocaml bin/
 
 docs: bin/nmm-ocaml format clean-docs
 	bin/nmm-ocaml show-axml-schema > docs/specs/axml.dtd.txt
