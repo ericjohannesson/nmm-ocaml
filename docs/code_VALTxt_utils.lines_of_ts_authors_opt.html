@@ -24,12 +24,11 @@
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.txt_lines_of_abstract_hdr</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.lines_of_ts_authors_opt</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> txt_lines_of_abstract_hdr (doc_settings : t_doc_settings)
-    (doc_class : t_doc_class) : string list =
-  <span class="keyword">match</span> doc_settings.abstract_hdr <span class="keyword">with</span>
+<code class="code"><span class="keyword">let</span> lines_of_ts_authors_opt (doc_settings : t_doc_settings)
+    (authors_opt : ts_authors option) : string list =
+  <span class="keyword">match</span> authors_opt <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> []
-  <span class="keywordsign">|</span> <span class="constructor">Some</span> (hdr, _) <span class="keywordsign">-&gt;</span>
-      lines_of_string doc_settings.doc_width doc_settings.abstract_indent hdr</code></body></html>
+  <span class="keywordsign">|</span> <span class="constructor">Some</span> authors <span class="keywordsign">-&gt;</span> lines_of_ts_authors doc_settings authors</code></body></html>

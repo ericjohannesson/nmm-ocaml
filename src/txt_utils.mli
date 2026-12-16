@@ -30,35 +30,35 @@ val insert_label :
 
 val make_string : int -> string -> string
 
-val txt_lines_of_ts_title_opt :
+val lines_of_ts_title_opt :
   Common_utils.t_doc_settings ->
   Doc_types.ts_title option ->
   string list
 
 (* authors *)
 
-val txt_lines_of_ts_authors_opt :
+val lines_of_ts_authors_opt :
   Common_utils.t_doc_settings ->
   Doc_types.ts_authors option ->
   string list
 
 (* date *)
 
-val txt_lines_of_tu_date_opt :
+val lines_of_tu_date_opt :
   Common_utils.t_doc_settings ->
   Doc_types.tu_date option ->
   string list
 
 (* abstract *)
 
-val txt_lines_of_abstract_hdr :
+val lines_of_abstract_hdr :
   Common_utils.t_doc_settings ->
   Common_utils.t_doc_class ->
   string list
 
 (* hdr *)
 
-val txt_lines_of_ts_hdr_opt :
+val lines_of_ts_hdr_opt :
   Common_utils.t_doc_settings ->
   Common_utils.t_cref_table ->
   Common_utils.t_nte_table ->
@@ -75,21 +75,21 @@ val copy_hdr_to_main :
 
 (* refs_hdr *)
 
-val txt_lines_of_refs_hdr :
+val lines_of_refs_hdr :
   Common_utils.t_doc_settings ->
   Common_utils.t_doc_class ->
   string list
 
 (* endnotes_hdr *)
 
-val txt_lines_of_endnotes_hdr :
+val lines_of_endnotes_hdr :
   Common_utils.t_doc_settings ->
   Common_utils.t_path ->
   string list
 
 (* blk_txt *)
 
-val txt_lines_of_ts_blk_txt :
+val lines_of_ts_blk_txt :
   Common_utils.t_doc_settings ->
   Common_utils.t_cref_table ->
   Common_utils.t_nte_table ->
@@ -99,7 +99,7 @@ val txt_lines_of_ts_blk_txt :
 
 (* dsp_line *)
 
-val txt_lines_of_tr_dsp_line :
+val lines_of_tr_dsp_line :
   Common_utils.t_doc_settings ->
   Common_utils.t_cref_table ->
   Common_utils.t_nte_table ->
@@ -109,7 +109,7 @@ val txt_lines_of_tr_dsp_line :
 
 (* blk_qtn *)
 
-val txt_lines_of_ts_blk_qtn :
+val lines_of_ts_blk_qtn :
   Common_utils.t_doc_settings ->
   Common_utils.t_path ->
   Doc_types.ts_blk_qtn ->
@@ -117,7 +117,7 @@ val txt_lines_of_ts_blk_qtn :
 
 (* blk_vrb *)
 
-val txt_lines_of_ts_blk_vrb :
+val lines_of_ts_blk_vrb :
   Common_utils.t_doc_settings ->
   Common_utils.t_path ->
   Doc_types.ts_blk_vrb ->

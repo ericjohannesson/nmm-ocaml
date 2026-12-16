@@ -24,11 +24,11 @@
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.txt_lines_of_ts_blk_vrb</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.lines_of_tu_date_opt</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> txt_lines_of_ts_blk_vrb (doc_settings : t_doc_settings) (path : t_path)
-    (blk_vrb : ts_blk_vrb) : string list =
-  <span class="keyword">match</span> blk_vrb <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Cs_blk_vrb</span> (vrb_lines : ts_vrb_lines) <span class="keywordsign">-&gt;</span>
-      lines_of_ts_vrb_lines doc_settings path vrb_lines</code></body></html>
+<code class="code"><span class="keyword">let</span> lines_of_tu_date_opt (doc_settings : t_doc_settings)
+    (date_opt : tu_date option) : string list =
+  <span class="keyword">match</span> date_opt <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> []
+  <span class="keywordsign">|</span> <span class="constructor">Some</span> date <span class="keywordsign">-&gt;</span> lines_of_tu_date doc_settings date</code></body></html>

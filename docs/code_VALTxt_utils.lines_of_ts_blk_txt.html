@@ -24,10 +24,13 @@
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.txt_lines_of_ts_blk_qtn</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.lines_of_ts_blk_txt</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> txt_lines_of_ts_blk_qtn (doc_settings : t_doc_settings) (path : t_path)
-    (blk_qtn : ts_blk_qtn) : string list =
-  <span class="keyword">match</span> blk_qtn <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Cs_blk_qtn</span> qtn_lines <span class="keywordsign">-&gt;</span> lines_of_ts_qtn_lines doc_settings path qtn_lines</code></body></html>
+<code class="code"><span class="keyword">let</span> lines_of_ts_blk_txt (doc_settings : t_doc_settings)
+    (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
+    (blk_txt : ts_blk_txt) : string list =
+  <span class="keyword">match</span> blk_txt <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Cs_blk_txt</span> (txt_lines : ts_txt_lines) <span class="keywordsign">-&gt;</span>
+      lines_of_ts_txt_units doc_settings cref_table nte_table path
+        (<span class="constructor">Cs_txt_units</span> (<span class="constructor">Common_utils</span>.txt_units_of_ts_txt_lines txt_lines))</code></body></html>

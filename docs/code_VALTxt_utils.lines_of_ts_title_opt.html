@@ -24,14 +24,11 @@
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.txt_lines_of_endnotes_hdr</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.lines_of_ts_title_opt</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> txt_lines_of_endnotes_hdr (doc_settings : t_doc_settings) (path : t_path) :
-    string list =
-  <span class="keyword">match</span> doc_settings.endnotes_hdr <span class="keyword">with</span>
+<code class="code"><span class="keyword">let</span> lines_of_ts_title_opt (doc_settings : t_doc_settings)
+    (title_opt : ts_title option) : string list =
+  <span class="keyword">match</span> title_opt <span class="keyword">with</span>
   <span class="keywordsign">|</span> <span class="constructor">None</span> <span class="keywordsign">-&gt;</span> []
-  <span class="keywordsign">|</span> <span class="constructor">Some</span> hdr <span class="keywordsign">-&gt;</span>
-      lines_of_string doc_settings.doc_width
-        (indent_of_path doc_settings path)
-        hdr</code></body></html>
+  <span class="keywordsign">|</span> <span class="constructor">Some</span> title <span class="keywordsign">-&gt;</span> lines_of_ts_title doc_settings title</code></body></html>

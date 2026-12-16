@@ -188,7 +188,7 @@ let lines_of_ts_title (doc_settings : t_doc_settings) (title : ts_title) :
           [ indent ^ underline; "" ];
         ]
 
-let txt_lines_of_ts_title_opt (doc_settings : t_doc_settings)
+let lines_of_ts_title_opt (doc_settings : t_doc_settings)
     (title_opt : ts_title option) : string list =
   match title_opt with
   | None -> []
@@ -213,7 +213,7 @@ let lines_of_ts_authors (doc_settings : t_doc_settings) (authors : ts_authors) :
       List.concat
         [ List.concat (List.map (lines_of_ts_author doc_settings) author_list) ]
 
-let txt_lines_of_ts_authors_opt (doc_settings : t_doc_settings)
+let lines_of_ts_authors_opt (doc_settings : t_doc_settings)
     (authors_opt : ts_authors option) : string list =
   match authors_opt with
   | None -> []
@@ -260,7 +260,7 @@ let lines_of_tu_date (doc_settings : t_doc_settings) (date : tu_date) :
   | Cu_date_auto d -> lines_of_ts_date_auto doc_settings d
   | Cu_date_custom d -> lines_of_ts_date_custom doc_settings d
 
-let txt_lines_of_tu_date_opt (doc_settings : t_doc_settings)
+let lines_of_tu_date_opt (doc_settings : t_doc_settings)
     (date_opt : tu_date option) : string list =
   match date_opt with
   | None -> []
@@ -335,7 +335,7 @@ let string_of_ts_txt_lines (doc_settings : t_doc_settings)
 
 (* abstract *)
 
-let txt_lines_of_abstract_hdr (doc_settings : t_doc_settings)
+let lines_of_abstract_hdr (doc_settings : t_doc_settings)
     (doc_class : t_doc_class) : string list =
   match doc_settings.abstract_hdr with
   | None -> []
@@ -389,7 +389,7 @@ let lines_of_ts_hdr (doc_settings : t_doc_settings) (cref_table : t_cref_table)
           | _ -> [])
       | [] -> [])
 
-let txt_lines_of_ts_hdr_opt (doc_settings : t_doc_settings)
+let lines_of_ts_hdr_opt (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (hdr_opt : ts_hdr option) : string list =
   match hdr_opt with
@@ -540,8 +540,8 @@ let copy_hdr_to_main (doc_settings : t_doc_settings) (par : tr_par_std) :
 
 (* refs_hdr *)
 
-let txt_lines_of_refs_hdr (doc_settings : t_doc_settings)
-    (doc_class : t_doc_class) : string list =
+let lines_of_refs_hdr (doc_settings : t_doc_settings) (doc_class : t_doc_class)
+    : string list =
   match doc_settings.refs_hdr with
   | None -> []
   | Some (hdr, _) ->
@@ -562,7 +562,7 @@ let txt_lines_of_refs_hdr (doc_settings : t_doc_settings)
 
 (* endnotes_hdr *)
 
-let txt_lines_of_endnotes_hdr (doc_settings : t_doc_settings) (path : t_path) :
+let lines_of_endnotes_hdr (doc_settings : t_doc_settings) (path : t_path) :
     string list =
   match doc_settings.endnotes_hdr with
   | None -> []
@@ -573,7 +573,7 @@ let txt_lines_of_endnotes_hdr (doc_settings : t_doc_settings) (path : t_path) :
 
 (* blk_txt *)
 
-let txt_lines_of_ts_blk_txt (doc_settings : t_doc_settings)
+let lines_of_ts_blk_txt (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (blk_txt : ts_blk_txt) : string list =
   match blk_txt with
@@ -583,7 +583,7 @@ let txt_lines_of_ts_blk_txt (doc_settings : t_doc_settings)
 
 (* dsp_line *)
 
-let txt_lines_of_tr_dsp_line (doc_settings : t_doc_settings)
+let lines_of_tr_dsp_line (doc_settings : t_doc_settings)
     (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
     (a : tr_dsp_line) : string list =
   match
@@ -658,7 +658,7 @@ let lines_of_ts_qtn_lines (doc_settings : t_doc_settings) (path : t_path)
   | Cs_qtn_lines qtn_line_list ->
       lines_of_tu_qtn_line_list doc_settings path qtn_line_list
 
-let txt_lines_of_ts_blk_qtn (doc_settings : t_doc_settings) (path : t_path)
+let lines_of_ts_blk_qtn (doc_settings : t_doc_settings) (path : t_path)
     (blk_qtn : ts_blk_qtn) : string list =
   match blk_qtn with
   | Cs_blk_qtn qtn_lines -> lines_of_ts_qtn_lines doc_settings path qtn_lines
@@ -680,7 +680,7 @@ let lines_of_ts_vrb_lines (doc_settings : t_doc_settings) (path : t_path)
   | Cs_vrb_lines (vrb_line_list : ts_vrb_line list) ->
       List.map (line_of_vrb_line doc_settings path) vrb_line_list
 
-let txt_lines_of_ts_blk_vrb (doc_settings : t_doc_settings) (path : t_path)
+let lines_of_ts_blk_vrb (doc_settings : t_doc_settings) (path : t_path)
     (blk_vrb : ts_blk_vrb) : string list =
   match blk_vrb with
   | Cs_blk_vrb (vrb_lines : ts_vrb_lines) ->

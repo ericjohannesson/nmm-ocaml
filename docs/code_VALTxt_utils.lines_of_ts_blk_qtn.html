@@ -24,17 +24,10 @@
 <link title="Doc_of_axml" rel="Chapter" href="Doc_of_axml.html">
 <link title="Html_utils" rel="Chapter" href="Html_utils.html">
 <link title="Main" rel="Chapter" href="Main.html">
-<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.txt_lines_of_tr_dsp_line</title>
+<link title="Test" rel="Chapter" href="Test.html"><title>Nmm_ocaml : Txt_utils.lines_of_ts_blk_qtn</title>
 </head>
 <body>
-<code class="code"><span class="keyword">let</span> txt_lines_of_tr_dsp_line (doc_settings : t_doc_settings)
-    (cref_table : t_cref_table) (nte_table : t_nte_table) (path : t_path)
-    (a : tr_dsp_line) : string list =
-  <span class="keyword">match</span>
-    ( a.fld_dsp_line_lbl,
-      lines_of_ts_txt_units doc_settings cref_table nte_table path
-        a.fld_dsp_line_units )
-  <span class="keyword">with</span>
-  <span class="keywordsign">|</span> <span class="constructor">Some</span> _, hd :: tl <span class="keywordsign">-&gt;</span> insert_label doc_settings path hd :: tl
-  <span class="keywordsign">|</span> <span class="constructor">None</span>, lines <span class="keywordsign">-&gt;</span> lines
-  <span class="keywordsign">|</span> _, [] <span class="keywordsign">-&gt;</span> raise (<span class="constructor">Error</span> <span class="string">"dps_line cannot be empty"</span>)</code></body></html>
+<code class="code"><span class="keyword">let</span> lines_of_ts_blk_qtn (doc_settings : t_doc_settings) (path : t_path)
+    (blk_qtn : ts_blk_qtn) : string list =
+  <span class="keyword">match</span> blk_qtn <span class="keyword">with</span>
+  <span class="keywordsign">|</span> <span class="constructor">Cs_blk_qtn</span> qtn_lines <span class="keywordsign">-&gt;</span> lines_of_ts_qtn_lines doc_settings path qtn_lines</code></body></html>
