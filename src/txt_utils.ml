@@ -58,7 +58,7 @@ let insert_string (label : string) (pos : int) (s : string) : string =
   let string_len : int = String.length s in
   let label_len : int = utf_8_length label in
   match string_len < pos + label_len with
-  | true -> String.concat "\n" [ label; s ]
+  | true -> String.concat "" [ String.make pos ' ';label;"\n"; s ]
   | false ->
       let actual_target : string = String.sub s pos label_len in
       let ideal_target : string = String.make label_len ' ' in

@@ -11,7 +11,6 @@ val line_break : int -> string -> string list
 (* indentation and labels *)
 
 val indent_of_path : Common_utils.t_doc_settings -> Common_utils.t_path -> int
-val insert_string : string -> int -> string -> string
 val pos_of_label : Common_utils.t_doc_settings -> Common_utils.t_path -> int
 
 val insert_label :
