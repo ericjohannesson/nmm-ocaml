@@ -126,7 +126,7 @@ let html_of_doc (options : Common_utils.t_html_options) (doc : Doc_types.tr_doc)
         "<head>";
         "<meta charset=\"UTF-8\">";
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">";
-        "<meta name=\"generator\" content=\"nmm-ocaml v." ^ (version ()) ^ "\">";
+        "<meta name=\"generator\" content=\"nmm-ocaml v." ^ version () ^ "\">";
         title;
         authors;
         internal_css;

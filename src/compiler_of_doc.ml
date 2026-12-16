@@ -286,9 +286,12 @@ and acc_of_tr_blk_nte (doc_settings : t_doc_settings)
 
 and nmm_lines_of_tr_blk_nte (doc_settings : t_doc_settings) (path : t_path)
     (blk_nte : tr_blk_nte) : string list =
+  let tabs : string =
+    String.make (Nmm_utils.nmm_indent_of_path doc_settings path) '\t'
+  in
   let line_head : string =
     Nmm_utils.nmm_insert_label doc_settings path
-      (string_of_tr_id blk_nte.fld_blk_nte_id)
+      (tabs ^ string_of_tr_id blk_nte.fld_blk_nte_id)
   in
   match
     acc_of_ts_blks doc_settings [] [] path (NMM_LINES [])
@@ -611,9 +614,12 @@ and acc_of_tr_blk_itm (doc_settings : t_doc_settings)
             | hd :: tl -> (hd, tl)
             | [] -> raise (Error "empty blk_itm"))
         | Some tag_or_id -> (
+            let tabs : string =
+              String.make (Nmm_utils.nmm_indent_of_path doc_settings path) '\t'
+            in
             match tag_or_id with
-            | Cu_tag_or_id_id id -> (string_of_tr_id id, main)
-            | Cu_tag_or_id_tag tag -> (string_of_ts_tag tag, "" :: main))
+            | Cu_tag_or_id_id id -> (tabs ^ string_of_tr_id id, main)
+            | Cu_tag_or_id_tag tag -> (tabs ^ string_of_ts_tag tag, "" :: main))
       in
       let newhead : string =
         Nmm_utils.nmm_insert_label doc_settings path head

@@ -63,7 +63,7 @@ bin/nmm-ocaml: native
 	cd -
 	mv native/nmm-ocaml bin/
 
-docs: bin/nmm-ocaml
+docs: bin/nmm-ocaml format clean-docs
 	bin/nmm-ocaml show-axml-schema > docs/specs/axml.dtd.txt
 	bin/nmm-ocaml show-exml-schema > docs/specs/exml.dtd.txt
 	cp src/xml_right_lexer.mll docs/specs/xml_right_lexer.mll.txt

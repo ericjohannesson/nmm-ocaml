@@ -43,6 +43,18 @@ let nmm_label_of_path_opt (doc_settings : t_doc_settings) (path : t_path) :
     string option =
   match path with [] -> None | hd :: _ -> nmm_label_of_node_opt hd
 
+let nmm_insert_string (label : string) (pos : int) (s : string) : string =
+  let string_list : string list = String.split_on_char '\t' s in
+  let rec aux (left : string list) (count : int) (right : string list) :
+      string list =
+    match (right, pos = count) with
+    | "" :: tl, true -> List.concat [ List.rev left; [ label ]; tl ]
+    | "" :: tl, false -> aux ("" :: left) (count + 1) tl
+    | hd :: tl, _ -> aux (hd :: left) count tl
+    | [], _ -> List.rev left
+  in
+  String.concat "\t" (aux [] 0 string_list)
+
 let nmm_insert_label (doc_settings : t_doc_settings) (path : t_path)
     (s : string) : string =
   let lbl : string =
@@ -51,13 +63,7 @@ let nmm_insert_label (doc_settings : t_doc_settings) (path : t_path)
     | Some (l : string) -> l
   in
   let pos : int = nmm_pos_of_label doc_settings path in
-  String.concat ""
-    [
-      String.make pos '\t';
-      lbl;
-      "\t";
-      String.concat "" (String.split_on_char '\t' s);
-    ]
+  nmm_insert_string lbl pos s
 
 (* line breaks *)
 
@@ -74,7 +80,7 @@ let nmm_lines_of_string (doc_settings : t_doc_settings) (indent : int)
       let add_ind (t : string) : string = ind ^ t in
       List.map add_ind lines
 
-(* preamble TODO*)
+(* preamble *)
 
 let nmm_line_of_ts_preamble_line (doc_settings : t_doc_settings)
     (preamble_line : ts_preamble_line) : string =
@@ -273,7 +279,13 @@ let nmm_lines_of_ts_blk_txt (doc_settings : t_doc_settings) (path : t_path)
 
 let nmm_lines_of_tr_dsp_line (doc_settings : t_doc_settings) (path : t_path)
     (a : tr_dsp_line) : string list =
-  let string_main : string = nmm_string_of_ts_txt_units a.fld_dsp_line_units in
+  let string_main : string =
+    String.concat ""
+      [
+        String.make (nmm_indent_of_path doc_settings path) '\t';
+        nmm_string_of_ts_txt_units a.fld_dsp_line_units;
+      ]
+  in
   let line_main : string = nmm_insert_label doc_settings path string_main in
   match a.fld_dsp_line_id with
   | None -> [ line_main ]
