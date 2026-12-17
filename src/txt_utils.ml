@@ -159,12 +159,14 @@ let lines_of_string (doc_settings : t_doc_settings) (indent : int) (s : string)
     : string list =
   match s with
   | "" -> [ "" ]
-  | _ ->
+  | _ -> (
       let line_width : int = doc_settings.doc_width - indent in
       let lines : string list = line_break line_width s in
       let ind : string = String.make indent ' ' in
       let add_ind (t : string) : string = ind ^ t in
-      List.map add_ind lines
+      match doc_settings.trim_lines with
+      | true -> List.map add_ind (List.map String.trim lines)
+      | false -> List.map add_ind lines)
 
 (* title *)
 
@@ -759,4 +761,5 @@ let doc_settings_of_options (doc_settings : t_doc_settings) (margin_auto : int)
     expand_tag;
     auto_numbering;
     allow_custom_numbering;
+    trim_lines = txt_options.trim;
   }
