@@ -273,6 +273,7 @@ type t_nmm_options = {
   width : int option;
   tags : string option;
   quiet : bool;
+  trim : bool;
 }
 
 type t_txt_options = {

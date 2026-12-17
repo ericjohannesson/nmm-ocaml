@@ -74,14 +74,16 @@ let nmm_lines_of_string (doc_settings : t_doc_settings) (indent : int)
     (s : string) : string list =
   match s with
   | "" -> [ "" ]
-  | _ ->
+  | _ -> (
       let line_width : int =
         doc_settings.doc_width - (indent * doc_settings.tab_length)
       in
       let lines : string list = nmm_line_break line_width s in
       let ind : string = String.make indent '\t' in
       let add_ind (t : string) : string = ind ^ t in
-      List.map add_ind lines
+      match doc_settings.trim_lines with
+      | true -> List.map add_ind (List.map String.trim lines)
+      | false -> List.map add_ind lines)
 
 (* preamble *)
 
@@ -432,4 +434,5 @@ let doc_settings_of_nmm_options (options : t_nmm_options) : t_doc_settings =
     author_indent = options_tab_length;
     date_indent = options_tab_length;
     abstract_indent = options_tab_length;
+    trim_lines = options.trim;
   }

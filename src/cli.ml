@@ -63,6 +63,7 @@ let nmm_options : string list =
         "--indent NON-NEGATIVE-INTEGER";
         "--width NON-NEGATIVE-INTEGER";
         "--quiet";
+        "--trim";
       ];
     ]
 
@@ -265,7 +266,7 @@ let nmm_of_nmm_list : t_keyspecdoc list =
   List.concat
     [
       axml_of_nmm_list;
-      [ keyspecdoc_width; keyspecdoc_indent; keyspecdoc_quiet ];
+      [ keyspecdoc_width; keyspecdoc_indent; keyspecdoc_quiet; keyspecdoc_trim ];
     ]
 
 let nmm_of_axml_list : t_keyspecdoc list = nmm_of_nmm_list
@@ -389,6 +390,7 @@ let _ : unit =
             width = width.contents;
             tags = tags.contents;
             quiet = quiet.contents;
+            trim = trim.contents;
           }
         in
         match read_from_stdin.contents with
@@ -404,6 +406,7 @@ let _ : unit =
             width = width.contents;
             tags = tags.contents;
             quiet = quiet.contents;
+            trim = trim.contents;
           }
         in
         match read_from_stdin.contents with

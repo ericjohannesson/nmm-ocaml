@@ -1648,6 +1648,7 @@ type t_nmm_options = {
   width : int option;
   tags : string option;
   quiet : bool;
+  trim : bool;
 }
 
 type t_txt_options = {
@@ -1708,7 +1709,7 @@ let axml_options_of_nmm_options (nmm_options : t_nmm_options) : t_axml_options =
 (* default options *)
 
 let nmm_options_default () : t_nmm_options =
-  { indent = None; width = None; tags = None; quiet = false }
+  { indent = None; width = None; tags = None; quiet = false; trim = false }
 
 let txt_options_default () : t_txt_options =
   {
