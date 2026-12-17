@@ -6,9 +6,23 @@
 (* line breaks *)
 
 val utf_8_length : string -> int
-val line_break_gen : string list -> int -> string -> string list
-val line_break : int -> string -> string list
 
+val line_break_gen : string list -> int -> string -> string list
+(**
+
+Ideally, if [String.concat " " (String.split_on_char '\n' s)] evaluates to [t],
+then [String.concat " " (line_break_gen [ " " ] line_length t)]
+should also evaluate to [t].
+
+*)
+
+val line_break : int -> string -> string list
+(**
+
+[line_break line_length s] evaluates to
+[line_break_gen [ " "; " \u{0332}" ] line_length s]
+
+*)
 (* indentation and labels *)
 
 val indent_of_path :

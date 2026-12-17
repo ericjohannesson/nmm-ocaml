@@ -103,14 +103,16 @@
 &nbsp;&nbsp;&nbsp;&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;s&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="string">""</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;[&nbsp;<span class="string">""</span>&nbsp;]<br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;line_width&nbsp;:&nbsp;int&nbsp;=<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;doc_settings.doc_width&nbsp;-&nbsp;(indent&nbsp;*&nbsp;doc_settings.tab_length)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;lines&nbsp;:&nbsp;string&nbsp;list&nbsp;=&nbsp;nmm_line_break&nbsp;line_width&nbsp;s&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;ind&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.make&nbsp;indent&nbsp;<span class="string">'\t'</span>&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;add_ind&nbsp;(t&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=&nbsp;ind&nbsp;^&nbsp;t&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;lines<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;doc_settings.trim_lines&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">true</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;(<span class="constructor">List</span>.map&nbsp;<span class="constructor">String</span>.trim&nbsp;lines)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="keyword">false</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">List</span>.map&nbsp;add_ind&nbsp;lines)<br>
 <br>
 <span class="comment">(*&nbsp;preamble&nbsp;*)</span><br>
 <br>
@@ -461,5 +463,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;author_indent&nbsp;=&nbsp;options_tab_length;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;date_indent&nbsp;=&nbsp;options_tab_length;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;abstract_indent&nbsp;=&nbsp;options_tab_length;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;trim_lines&nbsp;=&nbsp;options.trim;<br>
 &nbsp;&nbsp;}<br>
 </code></body></html>

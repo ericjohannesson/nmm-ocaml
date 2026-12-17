@@ -1677,6 +1677,7 @@
 &nbsp;&nbsp;width&nbsp;:&nbsp;int&nbsp;option;<br>
 &nbsp;&nbsp;tags&nbsp;:&nbsp;string&nbsp;option;<br>
 &nbsp;&nbsp;quiet&nbsp;:&nbsp;bool;<br>
+&nbsp;&nbsp;trim&nbsp;:&nbsp;bool;<br>
 }<br>
 <br>
 <span class="keyword">type</span>&nbsp;t_txt_options&nbsp;=&nbsp;{<br>
@@ -1737,7 +1738,7 @@
 <span class="comment">(*&nbsp;default&nbsp;options&nbsp;*)</span><br>
 <br>
 <span class="keyword">let</span>&nbsp;nmm_options_default&nbsp;()&nbsp;:&nbsp;t_nmm_options&nbsp;=<br>
-&nbsp;&nbsp;{&nbsp;indent&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;width&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;tags&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;quiet&nbsp;=&nbsp;<span class="keyword">false</span>&nbsp;}<br>
+&nbsp;&nbsp;{&nbsp;indent&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;width&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;tags&nbsp;=&nbsp;<span class="constructor">None</span>;&nbsp;quiet&nbsp;=&nbsp;<span class="keyword">false</span>;&nbsp;trim&nbsp;=&nbsp;<span class="keyword">false</span>&nbsp;}<br>
 <br>
 <span class="keyword">let</span>&nbsp;txt_options_default&nbsp;()&nbsp;:&nbsp;t_txt_options&nbsp;=<br>
 &nbsp;&nbsp;{<br>

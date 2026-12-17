@@ -242,9 +242,18 @@ If <code class="code">axml</code> is an object of the
 <tr><td><a href="Nmm_lexer.html#VALlexer_env">lexer_env</a> [<a href="Nmm_lexer.html">Nmm_lexer</a>]</td>
 <td></td></tr>
 <tr><td><a href="Txt_utils.html#VALline_break">line_break</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
+<td><div class="info">
+<code class="code">line_break&nbsp;line_length&nbsp;s</code> evaluates to
+<code class="code">line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>;&nbsp;<span class="string">"&nbsp;\u{0332}"</span>&nbsp;]&nbsp;line_length&nbsp;s</code>
+</div>
+</td></tr>
 <tr><td><a href="Txt_utils.html#VALline_break_gen">line_break_gen</a> [<a href="Txt_utils.html">Txt_utils</a>]</td>
-<td></td></tr>
+<td><div class="info">
+Ideally, if <code class="code"><span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;(<span class="constructor">String</span>.split_on_char&nbsp;<span class="string">'\n'</span>&nbsp;s)</code> evaluates to <code class="code">t</code>,
+then <code class="code"><span class="constructor">String</span>.concat&nbsp;<span class="string">"&nbsp;"</span>&nbsp;(line_break_gen&nbsp;[&nbsp;<span class="string">"&nbsp;"</span>&nbsp;]&nbsp;line_length&nbsp;t)</code>
+should also evaluate to <code class="code">t</code>.
+</div>
+</td></tr>
 <tr><td><a href="Nmm_lexer.html#VALline_of_lexbuf">line_of_lexbuf</a> [<a href="Nmm_lexer.html">Nmm_lexer</a>]</td>
 <td></td></tr>
 <tr><td><a href="Xml_right_lexer.html#VALline_of_lexbuf">line_of_lexbuf</a> [<a href="Xml_right_lexer.html">Xml_right_lexer</a>]</td>

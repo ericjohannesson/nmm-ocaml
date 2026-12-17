@@ -24,7 +24,7 @@ val nmm_of_tr_doc : Common_utils.t_nmm_options -> Doc_types.tr_doc -> string
 (** [nmm_of_tr_doc options doc] evaluates to string representing nmm
     source-code, formatted according to [options].
 
-    Ideally,
+    Ideally, provided that [options.trim_lines] evaluate to [false],
 
     [txt_of_tr_doc txt_options (]{!val:Doc_of_nmm.doc_of_nmm_string}
     [  false (nmm_of_tr_doc options doc))]
