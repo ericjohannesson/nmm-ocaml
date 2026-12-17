@@ -42,7 +42,6 @@ let test_line_break_with_file (width : int) (path : string) : unit =
   | false ->
       raise (Error (String.concat " " [ path; "->"; "line_break test failed" ]))
 
-
 let test_with_nmm_file (options : Common_utils.t_exml_options) (path : string) :
     unit =
   try
@@ -107,5 +106,3 @@ let test_with_axml_file (options : Common_utils.t_exml_options) (path : string)
         (Error (String.concat " " [ path; "->"; "Compiler_of_doc.Error:"; e ]))
   | Doc_of_axml.Error e ->
       raise (Error (String.concat " " [ path; "->"; "Doc_of_axml.Error:"; e ]))
-
-
