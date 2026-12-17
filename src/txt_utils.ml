@@ -137,7 +137,7 @@ let line_break (line_width : int) (s : string) : string list =
                 | _ -> aux tl acc_line (Some (hd, 1)) acc)
             | false -> (
                 match hd with
-                | " " | " \u{0332}" -> aux tl None acc_word (l :: acc)
+                | " " | " \u{0332}" -> aux tl (Some ("",hd,1)) acc_word (l :: acc)
                 | _ -> aux tl None (Some (hd, 1)) (l :: acc)))
         | Some (l, s, i), Some (w, j) -> (
             match i + j < line_width with
