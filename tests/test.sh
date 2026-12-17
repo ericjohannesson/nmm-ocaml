@@ -221,16 +221,16 @@ test_normalize_axml () {
   for file in $(ls ${input_dir}/*.nmm)
   do
     ../bin/nmm-ocaml txt-of-nmm $@ $file \
-      > ${temp_dir_txt_of_nmm}/$(basename -s .nmm $file).txt
+      > $temp_dir_txt_of_nmm/$(basename -s .nmm $file).txt
     ../bin/nmm-ocaml axml-of-nmm $file \
-      > ${temp_dir_xml_of_nmm}/$(basename -s .nmm $file).xml
+      > $temp_dir_xml_of_nmm/$(basename -s .nmm $file).xml
   done
 
 
   for file in $(ls ${temp_dir_xml_of_nmm}/*.xml)
   do
     ../bin/nmm-ocaml txt-of-axml $@ $file \
-      > ${temp_dir_txt_of_xml}/$(basename -s .xml $file).txt
+      > $temp_dir_txt_of_xml/$(basename -s .xml $file).txt
   done
 
   local output_dir=$temp_dir_txt_of_xml
@@ -239,7 +239,7 @@ test_normalize_axml () {
   for file in $(ls ${output_dir}/*.txt)
   do
     diff ${expected_output_dir}/$(basename $file) \
-      ${output_dir}/$(basename $file) > /dev/null
+      $output_dir/$(basename $file) > /dev/null
     curr_code=$?
     if [ $curr_code -gt 0 ]
     then
@@ -284,22 +284,22 @@ test_nmm_of_nmm () {
   mkdir -p $output_dir $output_dir_nmm
 
   for file in $(ls $input_dir/*.nmm); do
-    ../bin/nmm-ocaml nmm-of-nmm --quiet --width 80 "$file" \
-      &> "$output_dir_nmm/$(basename $file)"
+    ../bin/nmm-ocaml nmm-of-nmm --quiet $file \
+      &> $output_dir_nmm/$(basename $file)
     ../bin/nmm-ocaml html-of-nmm --quiet --allow-custom-numbering \
-      "$output_dir_nmm/$(basename $file)" \
-      &> "$output_dir/$(basename $file).html"
+      $output_dir_nmm/$(basename $file) \
+      &> $output_dir/$(basename $file).html
   done
 
 
   for file in $(ls $output_dir/*.html); do
-    diff "$expected_output_dir/$(basename $file)" "$file" > /dev/null
+    diff $expected_output_dir/$(basename $file) $file > /dev/null
     curr_code=$?
     if [ $curr_code -gt 0 ]; then
       exit_code=$curr_code
-      echo "differs from expected output: $file" 1>&2
+      echo $expected_output_dir/$(basename $file) ≠ $file 1>&2
     else
-      rm "$file" "$expected_output_dir/$(basename $file)"
+      rm $file $output_dir_nmm/$(basename -s .html $file)
     fi
   done
 
@@ -311,28 +311,28 @@ test_nmm_of_nmm_monotonicity () {
   local curr_code=0
 
   local input_dir="nmm_input"
-  local expected_output_dir="nmm_output1"
-  local output_dir="nmm-of-nmm_output1"
+  local expected_output_dir="nmm_output_monotonicity"
+  local output_dir="nmm-of-nmm_output_monotonicity"
   mkdir -p $expected_output_dir $output_dir
 
   for file in $(ls $input_dir/*.nmm); do
-    ../bin/nmm-ocaml nmm-of-nmm --quiet "$file" \
-      &> "$expected_output_dir/$(basename $file)"
+    ../bin/nmm-ocaml nmm-of-nmm --quiet $file \
+      &> $expected_output_dir/$(basename $file)
   done
 
   for file in $(ls $expected_output_dir/*.nmm); do
-    ../bin/nmm-ocaml nmm-of-nmm --quiet "$file" \
-      &> "$output_dir/$(basename $file)"
+    ../bin/nmm-ocaml nmm-of-nmm --quiet $file \
+      &> $output_dir/$(basename $file)
   done
 
   for file in $(ls $output_dir/*.nmm); do
-    diff "$expected_output_dir/$(basename $file)" "$file" > /dev/null
+    diff $expected_output_dir/$(basename $file) $file > /dev/null
     curr_code=$?
     if [ $curr_code -gt 0 ]; then
       exit_code=$curr_code
-      echo "differs from expected output: $file" 1>&2
+      echo $expected_output_dir/$(basename $file) ≠ $file 1>&2
     else
-      rm "$file" "$expected_output_dir/$(basename $file)"
+      rm $file $expected_output_dir/$(basename $file)
     fi
   done
 
