@@ -67,6 +67,9 @@ let nmm_insert_label (doc_settings : t_doc_settings) (path : t_path)
 
 (* line breaks *)
 
+let nmm_line_break (line_width : int) (s : string) : string list =
+  Txt_utils.line_break_gen [ " " ] line_width s
+
 let nmm_lines_of_string (doc_settings : t_doc_settings) (indent : int)
     (s : string) : string list =
   match s with
@@ -75,7 +78,7 @@ let nmm_lines_of_string (doc_settings : t_doc_settings) (indent : int)
       let line_width : int =
         doc_settings.doc_width - (indent * doc_settings.tab_length)
       in
-      let lines : string list = Txt_utils.line_break line_width s in
+      let lines : string list = nmm_line_break line_width s in
       let ind : string = String.make indent '\t' in
       let add_ind (t : string) : string = ind ^ t in
       List.map add_ind lines
