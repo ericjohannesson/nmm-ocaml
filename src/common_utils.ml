@@ -42,6 +42,7 @@ type t_doc_settings = {
   auto_numbering : int -> int -> string;
   allow_custom_numbering : bool;
   nte_numbering : int -> string;
+  trim_lines : bool;
 }
 
 let lower_case_latin_letters : string array =
@@ -249,6 +250,7 @@ let doc_settings_default () : t_doc_settings =
     auto_numbering = auto_numbering_default;
     allow_custom_numbering = false;
     nte_numbering = nte_numbering_default;
+    trim_lines = false;
   }
 
 let doc_settings_of_ts_blks (doc_settings : t_doc_settings) (lvl : int)
