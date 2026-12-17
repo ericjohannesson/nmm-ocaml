@@ -6,6 +6,7 @@
 (* line breaks *)
 
 val utf_8_length : string -> int
+val line_break_gen : string list -> int -> string -> string list
 val line_break : int -> string -> string list
 
 (* indentation and labels *)
