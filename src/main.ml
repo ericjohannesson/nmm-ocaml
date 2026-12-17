@@ -2,7 +2,7 @@ exception Error of string
 
 (* version *)
 
-let version () : string = "15"
+let version () : string = "16"
 
 (* parsing nmm *)
 

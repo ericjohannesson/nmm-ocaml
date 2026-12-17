@@ -15,7 +15,6 @@ and the XML-validation relies on [Xml-light](https://github.com/ncannasse/xml-li
 ## Command-line interface
 
 ```
-Usage:
   nmm-ocaml [
     | txt-of-nmm        [ TXT-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
     | html-of-nmm       [ HTML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
@@ -53,6 +52,7 @@ Usage:
     --margin NON-NEGATIVE-INTEGER
     --indent NON-NEGATIVE-INTEGER
     --width NON-NEGATIVE-INTEGER
+    --trim
 
   HTML-OPTIONS:
     --tags PATH-TO-TSV-FILE
@@ -81,6 +81,7 @@ Usage:
     --indent NON-NEGATIVE-INTEGER
     --width NON-NEGATIVE-INTEGER
     --quiet
+    --trim
 ```
 
 ## Install pre-built binary on debian-based linux with apt
