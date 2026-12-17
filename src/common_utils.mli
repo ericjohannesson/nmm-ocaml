@@ -282,6 +282,7 @@ type t_txt_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  trim : bool;
 }
 
 type t_html_options = {

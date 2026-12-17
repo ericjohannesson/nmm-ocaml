@@ -85,6 +85,7 @@ let txt_options : string list =
         "--margin NON-NEGATIVE-INTEGER";
         "--indent NON-NEGATIVE-INTEGER";
         "--width NON-NEGATIVE-INTEGER";
+        "--trim";
       ];
     ]
 
@@ -185,6 +186,8 @@ let tags : string option ref = ref None
 let help : bool ref = ref false
 let only_body : bool ref = ref false
 let only_css : bool ref = ref false
+let trim : bool ref = ref false
+
 let keyspecdoc_help1 : t_keyspecdoc = ("-help", Arg.Set help, "")
 let keyspecdoc_help2 : t_keyspecdoc = ("--help", Arg.Set help, "")
 let keyspecdoc_help3 : t_keyspecdoc = ("-h", Arg.Set help, "")
@@ -253,6 +256,10 @@ let keyspecdoc_only_body : t_keyspecdoc =
 let keyspecdoc_only_css : t_keyspecdoc =
   ("--print-only-css", Arg.Set only_css, "")
 
+let keyspecdoc_trim : t_keyspecdoc =
+  ("--trim", Arg.Set trim, "")
+
+
 let normalize_axml_list : t_keyspecdoc list = keyspecdoc_stdin :: help_list
 
 let axml_of_nmm_list : t_keyspecdoc list =
@@ -282,7 +289,7 @@ let txt_of_nmm_list : t_keyspecdoc list =
   List.concat
     [
       exml_of_nmm_list;
-      [ keyspecdoc_margin; keyspecdoc_indent; keyspecdoc_width ];
+      [ keyspecdoc_margin; keyspecdoc_indent; keyspecdoc_width; keyspecdoc_trim];
     ]
 
 let txt_of_axml_list : t_keyspecdoc list = txt_of_nmm_list
@@ -417,6 +424,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            trim = trim.contents;
           }
         in
         match read_from_stdin.contents with
@@ -472,6 +480,7 @@ let _ : unit =
             numbering = numbering.contents;
             allow_custom_numbering = allow_custom_numbering.contents;
             tags = tags.contents;
+            trim = trim.contents;
           }
         in
         match read_from_stdin.contents with

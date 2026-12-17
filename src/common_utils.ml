@@ -1656,6 +1656,7 @@ type t_txt_options = {
   numbering : string option;
   allow_custom_numbering : bool option;
   tags : string option;
+  trim : bool;
 }
 
 type t_html_options = {
@@ -1716,6 +1717,7 @@ let txt_options_default () : t_txt_options =
     numbering = None;
     allow_custom_numbering = None;
     tags = None;
+    trim = false;
   }
 
 let html_options_default () : t_html_options =
