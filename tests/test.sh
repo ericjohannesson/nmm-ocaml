@@ -153,6 +153,28 @@ show_txt_diff_margin () {
   return $exit_code
 }
 
+show_txt_diff_trim () {
+  local exit_code=0
+  local curr_code=0
+  local output_dir="txt_output_trim"
+  local expected_output_dir="expected_txt_output_trim"
+  for file in $(ls ${output_dir}/*.txt)
+  do
+    local expected_output_file="${expected_output_dir}/$(basename $file)"
+    local output_file="${output_dir}/$(basename $file)"
+    diff $expected_output_file $output_file > /dev/null
+    curr_code=$?
+    if [ $curr_code -gt 0 ]
+    then
+      exit_code=$curr_code
+      echo $expected_output_file ≠ $output_file 1>&2
+    else
+      rm -f $output_file
+    fi
+  done
+  return $exit_code
+}
+
 show_html_diff () {
   local exit_code=0
   local curr_code=0
@@ -260,6 +282,24 @@ make_txt_output_margin () {
   local curr_code=0
   local input_dir="nmm_input"
   local output_dir="txt_output_margin"
+  mkdir -p $output_dir
+  for file in $(ls ${input_dir}/*.nmm)
+  do
+    ../bin/nmm-ocaml txt-of-nmm $@ $file > ${output_dir}/$(basename $file).txt
+    curr_code=$?
+    if [ $curr_code -gt 0 ]
+    then
+      exit_code=$curr_code
+    fi
+  done
+  return $exit_code
+}
+
+make_txt_output_trim () {
+  local exit_code=0
+  local curr_code=0
+  local input_dir="nmm_input"
+  local output_dir="txt_output_trim"
   mkdir -p $output_dir
   for file in $(ls ${input_dir}/*.nmm)
   do
@@ -442,6 +482,21 @@ make_tests () {
   then
     exit_code=$curr_code
   fi
+
+  make_txt_output_trim --quiet --trim
+  curr_code=$?
+  if [ $curr_code -gt 0 ]
+  then
+    exit_code=$curr_code
+  fi
+
+  show_txt_diff_trim
+  curr_code=$?
+  if [ $curr_code -gt 0 ]
+  then
+    exit_code=$curr_code
+  fi
+
 
   test_nmm_of_nmm
   curr_code=$?

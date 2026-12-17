@@ -4,6 +4,7 @@ axml_output
 css_output
 dtd_output
 txt_output_margin
+txt_output_trim
 
 nmm_output
 html-of-nmm_output
