@@ -1124,6 +1124,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">":"</span>&nbsp;[&nbsp;tag;&nbsp;name;&nbsp;string_of_tu_scope&nbsp;scope&nbsp;]<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Cs_tag</span>&nbsp;tag,&nbsp;<span class="constructor">Cs_name</span>&nbsp;name,&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">String</span>.concat&nbsp;<span class="string">":"</span>&nbsp;[&nbsp;tag;&nbsp;name&nbsp;]<br>
 <br>
+<span class="keyword">let</span>&nbsp;string_of_tr_id_opt&nbsp;(id_opt&nbsp;:&nbsp;<span class="constructor">Doc_types</span>.tr_id&nbsp;option)&nbsp;:&nbsp;string&nbsp;=<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;id_opt&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">""</span>&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;id&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;string_of_tr_id&nbsp;id<br>
+<br>
 <span class="keyword">let</span>&nbsp;string_of_ts_tag&nbsp;(tag&nbsp;:&nbsp;ts_tag)&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="keyword">match</span>&nbsp;tag&nbsp;<span class="keyword">with</span>&nbsp;<span class="constructor">Cs_tag</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;s<br>
 <br>
 <span class="keyword">let</span>&nbsp;string_of_tu_tag_or_id&nbsp;(tag_or_id&nbsp;:&nbsp;tu_tag_or_id)&nbsp;:&nbsp;string&nbsp;=<br>

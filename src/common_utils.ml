@@ -1095,6 +1095,9 @@ let string_of_tr_id (id : Doc_types.tr_id) : string =
       String.concat ":" [ tag; name; string_of_tu_scope scope ]
   | Cs_tag tag, Cs_name name, None -> String.concat ":" [ tag; name ]
 
+let string_of_tr_id_opt (id_opt : Doc_types.tr_id option) : string =
+  match id_opt with None -> "" | Some id -> string_of_tr_id id
+
 let string_of_ts_tag (tag : ts_tag) : string = match tag with Cs_tag s -> s
 
 let string_of_tu_tag_or_id (tag_or_id : tu_tag_or_id) : string =

@@ -165,6 +165,7 @@ val path_to_par_node : t_path -> t_path
 val lvl_of_path : t_path -> int
 val string_of_ts_tag : Doc_types.ts_tag -> string
 val string_of_tr_id : Doc_types.tr_id -> string
+val string_of_tr_id_opt : Doc_types.tr_id option -> string
 val string_of_tu_tag_or_id : Doc_types.tu_tag_or_id -> string
 val string_of_path : t_doc_settings -> t_path -> string
 

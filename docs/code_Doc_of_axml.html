@@ -986,9 +986,9 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <span class="keyword">and</span>&nbsp;f_tr_blk_nte_of_xml&nbsp;(xml&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml)&nbsp;:&nbsp;tr_blk_nte&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;xml&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cr_blk_nte"</span>,&nbsp;[],&nbsp;xml_list)&nbsp;<span class="keywordsign">-&gt;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;id,&nbsp;id_tl&nbsp;=&nbsp;f_nte_id_of_xml_list&nbsp;xml_list&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;blks,&nbsp;_&nbsp;=&nbsp;f_ts_blks_of_xml_list&nbsp;0&nbsp;id_tl&nbsp;<span class="keyword">in</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;fld_blk_nte_id&nbsp;=&nbsp;id;&nbsp;fld_blk_nte_main&nbsp;=&nbsp;blks&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;id_opt,&nbsp;id_opt_tl&nbsp;=&nbsp;f_nte_id_opt_of_xml_list&nbsp;xml_list&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;blks,&nbsp;_&nbsp;=&nbsp;f_ts_blks_of_xml_list&nbsp;0&nbsp;id_opt_tl&nbsp;<span class="keyword">in</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;fld_blk_nte_id&nbsp;=&nbsp;id_opt;&nbsp;fld_blk_nte_main&nbsp;=&nbsp;blks&nbsp;}<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">Error</span><br>
@@ -1168,10 +1168,14 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <br>
 <span class="comment">(*&nbsp;id&nbsp;*)</span><br>
 <br>
-<span class="keyword">and</span>&nbsp;f_nte_id_of_xml_list&nbsp;(xml_list&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list)&nbsp;:&nbsp;tr_id&nbsp;*&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list&nbsp;=<br>
+<span class="keyword">and</span>&nbsp;f_nte_id_opt_of_xml_list&nbsp;(xml_list&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list)&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tr_id&nbsp;option&nbsp;*&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list&nbsp;=<br>
 &nbsp;&nbsp;<span class="keyword">match</span>&nbsp;xml_list&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(f_tr_id_of_xml&nbsp;hd,&nbsp;tl)<br>
-&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;raise&nbsp;(<span class="constructor">Error</span>&nbsp;<span class="string">"blk_nte&nbsp;cannot&nbsp;be&nbsp;empty"</span>)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;[]&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<span class="constructor">None</span>,&nbsp;xml_list)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;hd&nbsp;::&nbsp;tl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;hd&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cr_id"</span>,&nbsp;_,&nbsp;_)&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<span class="constructor">Some</span>&nbsp;(f_tr_id_of_xml&nbsp;hd),&nbsp;tl)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<span class="constructor">None</span>,&nbsp;xml_list))<br>
 <br>
 <span class="keyword">and</span>&nbsp;f_dsp_id_opt_of_xml_list&nbsp;(xml_list&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;tr_id&nbsp;option&nbsp;*&nbsp;<span class="constructor">Xml</span>.xml&nbsp;list&nbsp;=<br>

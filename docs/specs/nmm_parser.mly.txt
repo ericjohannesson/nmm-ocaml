@@ -165,6 +165,7 @@ let date_of_string (s : string) : tu_date =
 %token                          START_QTN END_QTN BR_TAB TAB_END_QTN TAB_TAB_END_QTN TAB_TAB_TAB_END_QTN
 %token                          START_PREAMBLE END_PREAMBLE
 %token                          TITLE_COLON_NL_TAB AUTHOR_COLON_NL_TAB DATE_COLON_NL_TAB ABSTRACT_COLON_NL_TAB
+%token                          STAR_TAB
 %token <string>                 VRB_LINE PREAMBLE_LINE
 %token <string>                 ESC_CHAR
 %token <string>                 TXT C_REF
@@ -525,6 +526,7 @@ emph_units_qtn0:
 
 blk_nte0:
   |star_tab_id lb1 blks1                          { { fld_blk_nte_id=$1; fld_blk_nte_main=Cs_blks $3} : tr_blk_nte }
+  |star_tab blks1                                 { { fld_blk_nte_id=$1; fld_blk_nte_main=Cs_blks $2} : tr_blk_nte }
 ;
 
 lb0:
@@ -744,6 +746,7 @@ end_qtn1:
 
 blk_nte1:
   |star_tab_id lb2 blks2                          { { fld_blk_nte_id=$1; fld_blk_nte_main=Cs_blks $3} : tr_blk_nte }
+  |star_tab blks2                                 { { fld_blk_nte_id=$1; fld_blk_nte_main=Cs_blks $2} : tr_blk_nte }
 ;
 
 
@@ -966,6 +969,7 @@ end_qtn2:
 
 blk_nte2:
   |star_tab_id lb3 blks3                          { { fld_blk_nte_id=$1; fld_blk_nte_main=Cs_blks $3} : tr_blk_nte }
+  |star_tab blks3                                 { { fld_blk_nte_id=$1; fld_blk_nte_main=Cs_blks $2} : tr_blk_nte }
 ;
 
 lb2:
@@ -1321,8 +1325,13 @@ dash_tab:
 ;
 
 star_tab_id:
-  |STAR_TAB_ID                                    { id_of_string (get_id_string $1) : tr_id }
+  |STAR_TAB_ID                                    { Some (id_of_string (get_id_string $1)) : tr_id option}
 ;
+
+star_tab:
+  |STAR_TAB                                       { None : tr_id option}
+;
+
 
 tabs:
   |TAB                                            { }

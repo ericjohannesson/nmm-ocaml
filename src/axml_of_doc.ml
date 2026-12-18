@@ -431,13 +431,14 @@ and xml_of_tr_blk_itm (blk_itm : tr_blk_itm) : Xml.xml =
 (* blk_nte *)
 
 and xml_of_tr_blk_nte (blk_nte : tr_blk_nte) : Xml.xml =
-  Xml.Element
-    ( "cr_blk_nte",
-      [],
-      [
-        xml_of_tr_id blk_nte.fld_blk_nte_id;
-        xml_of_ts_blks blk_nte.fld_blk_nte_main;
-      ] )
+  match blk_nte.fld_blk_nte_id with
+  | Some id ->
+      Xml.Element
+        ( "cr_blk_nte",
+          [],
+          [ xml_of_tr_id id; xml_of_ts_blks blk_nte.fld_blk_nte_main ] )
+  | None ->
+      Xml.Element ("cr_blk_nte", [], [ xml_of_ts_blks blk_nte.fld_blk_nte_main ])
 
 (* blk_dsp *)
 
@@ -723,7 +724,7 @@ let axml_schema () : string =
 <!ELEMENT cr_blk_itm ((cu_lbl_auto | cu_lbl_custom), (cu_tag_or_id_tag | cu_tag_or_id_id)?, cs_blks)>
 <!ELEMENT cs_blk_dsp (cs_dsp_lines)>
 <!ELEMENT cs_blk_vrb (cs_vrb_lines)>
-<!ELEMENT cr_blk_nte (cr_id, cs_blks)>
+<!ELEMENT cr_blk_nte (cr_id?, cs_blks)>
 <!ELEMENT cs_blk_qtn (cs_qtn_lines)>
 
 <!ELEMENT cs_txt_lines (cs_txt_line+)>

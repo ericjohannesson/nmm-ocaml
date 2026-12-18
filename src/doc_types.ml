@@ -147,7 +147,7 @@ and ts_vrb_lines = Cs_vrb_lines of ts_vrb_line list
 and ts_vrb_line = Cs_vrb_line of string
 
 (* blk_nte *)
-and tr_blk_nte = { fld_blk_nte_id : tr_id; fld_blk_nte_main : ts_blks }
+and tr_blk_nte = { fld_blk_nte_id : tr_id option; fld_blk_nte_main : ts_blks }
 
 (* blk_qtn *)
 and ts_blk_qtn = Cs_blk_qtn of ts_qtn_lines

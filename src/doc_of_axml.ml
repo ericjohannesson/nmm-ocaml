@@ -957,9 +957,9 @@ and f_tr_blk_itm_of_xml (nte_count : int) (xml : Xml.xml) : tr_blk_itm * int =
 and f_tr_blk_nte_of_xml (xml : Xml.xml) : tr_blk_nte =
   match xml with
   | Xml.Element ("cr_blk_nte", [], xml_list) ->
-      let id, id_tl = f_nte_id_of_xml_list xml_list in
-      let blks, _ = f_ts_blks_of_xml_list 0 id_tl in
-      { fld_blk_nte_id = id; fld_blk_nte_main = blks }
+      let id_opt, id_opt_tl = f_nte_id_opt_of_xml_list xml_list in
+      let blks, _ = f_ts_blks_of_xml_list 0 id_opt_tl in
+      { fld_blk_nte_id = id_opt; fld_blk_nte_main = blks }
   | _ ->
       raise
         (Error
@@ -1139,10 +1139,14 @@ and f_itm_tag_or_id_opt_of_xml_list (xml_list : Xml.xml list) :
 
 (* id *)
 
-and f_nte_id_of_xml_list (xml_list : Xml.xml list) : tr_id * Xml.xml list =
+and f_nte_id_opt_of_xml_list (xml_list : Xml.xml list) :
+    tr_id option * Xml.xml list =
   match xml_list with
-  | hd :: tl -> (f_tr_id_of_xml hd, tl)
-  | _ -> raise (Error "blk_nte cannot be empty")
+  | [] -> (None, xml_list)
+  | hd :: tl -> (
+      match hd with
+      | Xml.Element ("cr_id", _, _) -> (Some (f_tr_id_of_xml hd), tl)
+      | _ -> (None, xml_list))
 
 and f_dsp_id_opt_of_xml_list (xml_list : Xml.xml list) :
     tr_id option * Xml.xml list =

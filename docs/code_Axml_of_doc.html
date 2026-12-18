@@ -460,13 +460,14 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 <span class="comment">(*&nbsp;blk_nte&nbsp;*)</span><br>
 <br>
 <span class="keyword">and</span>&nbsp;xml_of_tr_blk_nte&nbsp;(blk_nte&nbsp;:&nbsp;tr_blk_nte)&nbsp;:&nbsp;<span class="constructor">Xml</span>.xml&nbsp;=<br>
-&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cr_blk_nte"</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_tr_id&nbsp;blk_nte.fld_blk_nte_id;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xml_of_ts_blks&nbsp;blk_nte.fld_blk_nte_main;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;)<br>
+&nbsp;&nbsp;<span class="keyword">match</span>&nbsp;blk_nte.fld_blk_nte_id&nbsp;<span class="keyword">with</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">Some</span>&nbsp;id&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;<span class="string">"cr_blk_nte"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;xml_of_tr_id&nbsp;id;&nbsp;xml_of_ts_blks&nbsp;blk_nte.fld_blk_nte_main&nbsp;]&nbsp;)<br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">None</span>&nbsp;<span class="keywordsign">-&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Xml</span>.<span class="constructor">Element</span>&nbsp;(<span class="string">"cr_blk_nte"</span>,&nbsp;[],&nbsp;[&nbsp;xml_of_ts_blks&nbsp;blk_nte.fld_blk_nte_main&nbsp;])<br>
 <br>
 <span class="comment">(*&nbsp;blk_dsp&nbsp;*)</span><br>
 <br>
@@ -752,7 +753,7 @@ type&nbsp;xml&nbsp;=&nbsp;Xml_light_types.xml&nbsp;=<br>
 &lt;!ELEMENT&nbsp;cr_blk_itm&nbsp;((cu_lbl_auto&nbsp;|&nbsp;cu_lbl_custom),&nbsp;(cu_tag_or_id_tag&nbsp;|&nbsp;cu_tag_or_id_id)?,&nbsp;cs_blks)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_blk_dsp&nbsp;(cs_dsp_lines)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_blk_vrb&nbsp;(cs_vrb_lines)&gt;<br>
-&lt;!ELEMENT&nbsp;cr_blk_nte&nbsp;(cr_id,&nbsp;cs_blks)&gt;<br>
+&lt;!ELEMENT&nbsp;cr_blk_nte&nbsp;(cr_id?,&nbsp;cs_blks)&gt;<br>
 &lt;!ELEMENT&nbsp;cs_blk_qtn&nbsp;(cs_qtn_lines)&gt;<br>
 <br>
 &lt;!ELEMENT&nbsp;cs_txt_lines&nbsp;(cs_txt_line+)&gt;<br>

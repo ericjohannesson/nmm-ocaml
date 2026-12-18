@@ -279,9 +279,10 @@ and acc_of_tr_blk_nte (doc_settings : t_doc_settings)
         nmm_lines_of_tr_blk_nte doc_settings path blk_nte
       in
       NMM_LINES (List.concat [ acc_lines; lines ])
-  | CREF_TABLE table ->
-      CREF_TABLE
-        ((blk_nte.fld_blk_nte_id, path, Cref_element_blk_nte blk_nte) :: table)
+  | CREF_TABLE table -> (
+      match blk_nte.fld_blk_nte_id with
+      | Some id -> CREF_TABLE ((id, path, Cref_element_blk_nte blk_nte) :: table)
+      | None -> acc)
   | MARGIN_LABELS _ | TXT_LINES _ | EXML_LIST _ | NTE_TABLE _ -> acc
 
 and nmm_lines_of_tr_blk_nte (doc_settings : t_doc_settings) (path : t_path)
@@ -291,7 +292,7 @@ and nmm_lines_of_tr_blk_nte (doc_settings : t_doc_settings) (path : t_path)
   in
   let line_head : string =
     Nmm_utils.nmm_insert_label doc_settings path
-      (tabs ^ string_of_tr_id blk_nte.fld_blk_nte_id)
+      (tabs ^ string_of_tr_id_opt blk_nte.fld_blk_nte_id)
   in
   match
     acc_of_ts_blks doc_settings [] [] path (NMM_LINES [])
@@ -432,11 +433,12 @@ and xml_of_blk_nte_ref (doc_settings : t_doc_settings)
     match nte_ref with Cs_nte_ref (id, Cs_int i) -> string_of_int i
   in
   let attr_list : (string * string) list =
-    match
-      Exml_utils.attr_list_of_tr_id doc_settings path blk_nte.fld_blk_nte_id
-    with
-    | [ ("id", s) ] -> [ ("id", s ^ "_" ^ addendum) ]
-    | _ -> []
+    match blk_nte.fld_blk_nte_id with
+    | None -> []
+    | Some id -> (
+        match Exml_utils.attr_list_of_tr_id doc_settings path id with
+        | [ ("id", s) ] -> [ ("id", s ^ "_" ^ addendum) ]
+        | _ -> [])
   in
   let xml_list_lbl : Xml.xml list =
     [ Exml_utils.xml_of_string (label_of_path doc_settings path) ]

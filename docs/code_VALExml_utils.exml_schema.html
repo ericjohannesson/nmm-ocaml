@@ -159,11 +159,11 @@
 
 &lt;!ELEMENT blk_nte (blk_nte_lbl, blk_nte_main)&gt;
 &lt;!ATTLIST blk_nte
-    id CDATA #REQUIRED
+    id CDATA #IMPLIED
 &gt;
 &lt;!ELEMENT blk_nte_lbl (#PCDATA)&gt;
 &lt;!ATTLIST blk_nte_lbl
-    href CDATA #REQUIRED
+    href CDATA #IMPLIED
 &gt;
 
 &lt;!ELEMENT blk_nte_main (blk_txt | blk_blt | blk_itm | blk_dsp | blk_vrb | blk_qtn)+&gt;
