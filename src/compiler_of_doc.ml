@@ -290,15 +290,22 @@ and nmm_lines_of_tr_blk_nte (doc_settings : t_doc_settings) (path : t_path)
   let tabs : string =
     String.make (Nmm_utils.nmm_indent_of_path doc_settings path) '\t'
   in
-  let line_head : string =
-    Nmm_utils.nmm_insert_label doc_settings path
-      (tabs ^ string_of_tr_id_opt blk_nte.fld_blk_nte_id)
-  in
   match
     acc_of_ts_blks doc_settings [] [] path (NMM_LINES [])
       blk_nte.fld_blk_nte_main
   with
-  | NMM_LINES lines -> line_head :: lines
+  | NMM_LINES (hd :: tl) ->
+      let head_lines : string list =
+        match blk_nte.fld_blk_nte_id with
+        | None -> [ Nmm_utils.nmm_insert_label doc_settings path hd ]
+        | Some id ->
+            [
+              Nmm_utils.nmm_insert_label doc_settings path
+                (tabs ^ string_of_tr_id id);
+              hd;
+            ]
+      in
+      List.concat [ head_lines; tl ]
   | _ -> raise (Error "accumulator type")
 
 and txt_lines_of_nte_blks (doc_settings : t_doc_settings)
