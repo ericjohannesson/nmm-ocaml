@@ -106,3 +106,41 @@ let test_with_axml_file (options : Common_utils.t_exml_options) (path : string)
         (Error (String.concat " " [ path; "->"; "Compiler_of_doc.Error:"; e ]))
   | Doc_of_axml.Error e ->
       raise (Error (String.concat " " [ path; "->"; "Doc_of_axml.Error:"; e ]))
+
+let test_with_legacy_axml_file (options : Common_utils.t_exml_options)
+    (path : string) : unit =
+  try
+    let legacy_axml : Xml.xml = Xml_right.parse_file false path in
+    let axml : Xml.xml = Axml_of_doc.axml_of_legacy_axml legacy_axml in
+    let doc : Doc_types.tr_doc = Doc_of_axml.f_tr_doc_of_axml axml in
+    let axml_of_doc : Xml.xml = Axml_of_doc.axml_of_tr_doc doc in
+    let legacy_axml_of_doc : Xml.xml =
+      Axml_of_doc.legacy_axml_of_axml axml_of_doc
+    in
+    let exml : Xml.xml = Compiler_of_doc.exml_of_tr_doc options doc in
+    let _ : unit =
+      match legacy_axml_of_doc = legacy_axml with
+      | true -> ()
+      | false ->
+          raise
+            (Error
+               "legacy_axml_of_doc (doc_of_legacy_axml legacy_axml) != legacy_axml")
+    in
+    let _ : unit = xml_right_test "axml" legacy_axml in
+    let _ : unit = xml_right_test "exml" exml in
+    let _ : unit = xml_right_test_fmt "axml" legacy_axml in
+    let _ : unit = xml_right_test_fmt "exml" exml in
+    let _ : unit = Main.validate_legacy_axml legacy_axml in
+    let _ : unit = Main.validate_exml exml in
+    print_endline (path ^ " -> All tests PASSED")
+  with
+  | Error e -> raise (Error (String.concat " " [ path; "->"; "Error:"; e ]))
+  | Xml_right.Error e ->
+      raise (Error (String.concat " " [ path; "->"; "Xml_right.Error:"; e ]))
+  | Main.Error e ->
+      raise (Error (String.concat " " [ path; "->"; "Main.Error:"; e ]))
+  | Compiler_of_doc.Error e ->
+      raise
+        (Error (String.concat " " [ path; "->"; "Compiler_of_doc.Error:"; e ]))
+  | Doc_of_axml.Error e ->
+      raise (Error (String.concat " " [ path; "->"; "Doc_of_axml.Error:"; e ]))

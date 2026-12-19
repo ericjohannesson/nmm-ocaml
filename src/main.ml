@@ -422,3 +422,90 @@ let nmm_of_axml (options : Common_utils.t_nmm_options) (path : string) : string
   let doc : Doc_types.tr_doc = doc_of_axml path in
   try nmm_of_doc options doc
   with Error e -> raise (Error (String.concat " " [ path; "->"; e ]))
+
+(* legacy axml *)
+
+let legacy_axml_schema_string () : string = Axml_of_doc.legacy_axml_schema ()
+
+let legacy_axml_dtd_checked () : Dtd.checked =
+  try Dtd.check (Dtd.parse_string (legacy_axml_schema_string ())) with
+  | Xml_light_errors.Dtd_check_error e ->
+      raise
+        (Error
+           (String.concat " "
+              [ "Xml_light_errors.Dtd_check_error:"; Dtd.check_error e ]))
+  | Xml_light_errors.Dtd_parse_error e ->
+      raise
+        (Error
+           (String.concat " "
+              [ "Xml_light_errors.Dtd_parse_error:"; Dtd.parse_error e ]))
+
+let validate_legacy_axml (axml : Xml.xml) : unit =
+  try
+    let _ = Dtd.prove (legacy_axml_dtd_checked ()) "cr_doc" axml in
+    ()
+  with Dtd.Prove_error e ->
+    raise
+      (Error (String.concat " " [ "axml Ddt.prove_error:"; Dtd.prove_error e ]))
+
+let validate_legacy_axml_file (path : string) : unit =
+  try
+    let xml : Xml.xml =
+      match path with
+      | "-" -> Xml_right.parse_stdin false
+      | _ -> Xml_right.parse_file false path
+    in
+    validate_legacy_axml xml
+  with Xml_right.Error e ->
+    raise (Error (String.concat " " [ path; "->"; "Xml_right.Error:"; e ]))
+
+let doc_of_legacy_axml (path : string) : Doc_types.tr_doc =
+  try
+    let legacy_axml : Xml.xml =
+      match path with
+      | "-" -> Xml_right.parse_stdin false
+      | _ -> Xml_right.parse_file false path
+    in
+    let axml : Xml.xml = Axml_of_doc.axml_of_legacy_axml legacy_axml in
+    Doc_of_axml.f_tr_doc_of_axml axml
+  with
+  | Xml_right.Error e ->
+      raise (Error (String.concat " " [ path; "->"; "Xml_right.Error:"; e ]))
+  | Axml_of_doc.Error e ->
+      raise (Error (String.concat " " [ path; "->"; "Axml_of_doc.Error:"; e ]))
+  | Doc_of_axml.Error e ->
+      raise (Error (String.concat " " [ path; "->"; "Doc_of_axml.Error:"; e ]))
+
+let txt_of_legacy_axml (options : Common_utils.t_txt_options) (path : string) :
+    string =
+  txt_of_doc options (doc_of_legacy_axml path)
+
+let html_of_legacy_axml (options : Common_utils.t_html_options) (path : string)
+    : string =
+  html_of_doc options (doc_of_legacy_axml path)
+
+let html_body_of_legacy_axml (options : Common_utils.t_html_options)
+    (path : string) : string =
+  html_body_of_doc options (doc_of_legacy_axml path)
+
+let internal_css_of_legacy_axml (options : Common_utils.t_html_options)
+    (path : string) : string =
+  internal_css_of_doc options (doc_of_legacy_axml path)
+
+let exml_of_legacy_axml (options : Common_utils.t_exml_options) (path : string)
+    : string =
+  exml_of_doc options (doc_of_legacy_axml path)
+
+let legacy_axml_of_doc (doc : Doc_types.tr_doc) : string =
+  let axml : Xml.xml = Axml_of_doc.axml_of_tr_doc doc in
+  let legacy_axml : Xml.xml = Axml_of_doc.legacy_axml_of_axml axml in
+  String.concat "\n"
+    [
+      "<?xml version=\"1.0\"?>";
+      Xml_right.to_string_fmt (Axml_of_doc.normalize_axml legacy_axml);
+    ]
+
+let legacy_axml_of_nmm (options : Common_utils.t_axml_options) (path : string) :
+    string =
+  let doc : Doc_types.tr_doc = doc_of_nmm options path in
+  legacy_axml_of_doc doc

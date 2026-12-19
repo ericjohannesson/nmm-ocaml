@@ -19,3 +19,13 @@ val normalize_axml : Xml.xml -> Xml.xml
 val axml_schema : unit -> string
 (** [axml_schema ()] evaluates to a string-representation of
     {{:specs/axml.dtd.txt}axml.dtd}. *)
+
+(* legacy axml *)
+
+exception Error of string
+
+val legacy_axml_of_axml : Xml.xml -> Xml.xml
+
+val axml_of_legacy_axml : Xml.xml -> Xml.xml
+
+val legacy_axml_schema : unit -> string

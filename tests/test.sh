@@ -11,7 +11,8 @@ check_xml_schemas () {
   local curr_code=0
   mkdir -p dtd_output
   ../bin/nmm-ocaml show-exml-schema > dtd_output/exml.dtd
-  ../bin/nmm-ocaml show-axml-schema > dtd_output/axml.dtd
+  ../bin/nmm-ocaml show-axml-schema > dtd_output/legacy_axml.dtd
+  ../bin/nmm-ocaml show-new-axml-schema > dtd_output/axml.dtd
   for file in $(ls dtd_output/*.dtd)
   do
     ../bin/nmm-ocaml check-xml-schema $file > /dev/null
@@ -38,13 +39,29 @@ test_with_nmm () {
 }
 
 
-test_with_xml () {
+test_with_legacy_axml () {
+  local exit_code=0
+  local curr_code=0
+  local input_dir="expected_legacy_axml_output"
+  for file in $(ls ${input_dir}/*.xml)
+  do
+    ../bin/nmm-ocaml test-with-axml $@ $file > /dev/null
+    curr_code=$?
+    if [ $curr_code -gt 0 ]
+    then
+      exit_code=$curr_code
+    fi
+  done
+  return $exit_code
+}
+
+test_with_axml () {
   local exit_code=0
   local curr_code=0
   local input_dir="expected_axml_output"
   for file in $(ls ${input_dir}/*.xml)
   do
-    ../bin/nmm-ocaml test-with-axml $@ $file > /dev/null
+    ../bin/nmm-ocaml test-with-new-axml $@ $file > /dev/null
     curr_code=$?
     if [ $curr_code -gt 0 ]
     then
@@ -91,7 +108,7 @@ make_html_output () {
 }
 
 
-make_xml_output () {
+make_axml_output () {
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -99,7 +116,7 @@ make_xml_output () {
   mkdir -p $output_dir
   for file in $(ls ${input_dir}/*.nmm)
   do
-    ../bin/nmm-ocaml axml-of-nmm $@ $file &> ${output_dir}/$(basename $file).xml
+    ../bin/nmm-ocaml new-axml-of-nmm $@ $file &> ${output_dir}/$(basename $file).xml
     curr_code=$?
     if [ $curr_code -gt 0 ]
     then
@@ -108,6 +125,26 @@ make_xml_output () {
   done
   return $exit_code
 }
+
+make_legacy_axml_output () {
+  local exit_code=0
+  local curr_code=0
+  local input_dir="nmm_input"
+  local output_dir="legacy_axml_output"
+  mkdir -p $output_dir
+  for file in $(ls ${input_dir}/*.nmm)
+  do
+    ../bin/nmm-ocaml axml-of-nmm $@ $file \
+      &> ${output_dir}/$(basename $file).xml
+    curr_code=$?
+    if [ $curr_code -gt 0 ]
+    then
+      exit_code=$curr_code
+    fi
+  done
+  return $exit_code
+}
+
 
 show_txt_diff () {
   local exit_code=0
@@ -197,7 +234,7 @@ show_html_diff () {
   return $exit_code
 }
 
-show_xml_diff () {
+show_axml_diff () {
   local exit_code=0
   local curr_code=0
   local output_dir="axml_output"
@@ -219,6 +256,29 @@ show_xml_diff () {
   return $exit_code
 }
 
+show_legacy_axml_diff () {
+  local exit_code=0
+  local curr_code=0
+  local output_dir="legacy_axml_output"
+  local expected_output_dir="expected_legacy_axml_output"
+  for file in $(ls ${output_dir}/*.xml)
+  do
+    local expected_output_file="${expected_output_dir}/$(basename $file)"
+    local output_file="${output_dir}/$(basename $file)"
+    diff $expected_output_file $output_file > /dev/null
+    curr_code=$?
+    if [ $curr_code -gt 0 ]
+    then
+      exit_code=$curr_code
+      echo $expected_output_file ≠ $output_file 1>&2
+    else
+      rm -f $output_file
+    fi
+  done
+  return $exit_code
+}
+
+
 test_auto_date () {
   local sys_date=$(date +'%Y-%m-%d %H:%M UTC%:::z')
   local doc_date=$(../bin/nmm-ocaml txt-of-nmm nmm_input/date_auto/date_auto.nmm | head -n 1)
@@ -231,7 +291,7 @@ test_auto_date () {
   fi
 }
 
-test_normalize_axml () {
+test_normalize_legacy_axml () {
   local exit_code=0
   local curr_code=0
 
@@ -405,7 +465,14 @@ make_tests () {
     exit_code=$curr_code
   fi
 
-  test_with_xml --quiet
+  test_with_axml --quiet
+  curr_code=$?
+  if [ $curr_code -gt 0 ]
+  then
+    exit_code=$curr_code
+  fi
+
+  test_with_legacy_axml --quiet
   curr_code=$?
   if [ $curr_code -gt 0 ]
   then
@@ -426,7 +493,14 @@ make_tests () {
     exit_code=$curr_code
   fi
 
-  make_xml_output --tags tags/tags.tsv
+  make_axml_output --tags tags/tags.tsv
+  curr_code=$?
+  if [ $curr_code -gt 0 ]
+  then
+    exit_code=$curr_code
+  fi
+
+  make_legacy_axml_output --tags tags/tags.tsv
   curr_code=$?
   if [ $curr_code -gt 0 ]
   then
@@ -447,13 +521,19 @@ make_tests () {
     exit_code=$curr_code
   fi
 
-  show_xml_diff
+  show_axml_diff
   curr_code=$?
   if [ $curr_code -gt 0 ]
   then
     exit_code=$curr_code
   fi
 
+  show_legacy_axml_diff
+  curr_code=$?
+  if [ $curr_code -gt 0 ]
+  then
+    exit_code=$curr_code
+  fi
 
   test_auto_date
   curr_code=$?
@@ -462,7 +542,7 @@ make_tests () {
     exit_code=$curr_code
   fi
 
-  test_normalize_axml --quiet
+  test_normalize_legacy_axml --quiet
   curr_code=$?
   if [ $curr_code -gt 0 ]
   then

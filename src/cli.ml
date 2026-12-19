@@ -4,21 +4,17 @@ exception Error of string
 
 let usage_msg_of_command (command : string) : string =
   match command with
-  | "txt-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
-  | "html-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
-  | "exml-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
-  | "axml-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
-  | "nmm-of-nmm" -> "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
-  | "txt-of-axml" -> "[ OPTIONS ] { PATH-TO-AXML-FILE | - }"
-  | "html-of-axml" -> "[ OPTIONS ] { PATH-TO-AXML-FILE | - }"
-  | "exml-of-axml" -> "[ OPTIONS ] { PATH-TO-AXML-FILE | - }"
-  | "nmm-of-axml" -> "[OPTIONS] {PATH-TO-AXML-FILE | -}"
+  | "txt-of-nmm" | "html-of-nmm" | "exml-of-nmm" | "axml-of-nmm"
+  | "new-axml-of-nmm" | "nmm-of-nmm" ->
+      "[ OPTIONS ] { PATH-TO-NMM-FILE | - }"
+  | "txt-of-axml" | "html-of-axml" | "exml-of-axml" ->
+      "[ OPTIONS ] { PATH-TO-AXML-FILE | - }"
   | "check-xml-schema" -> "PATH-TO-DTD-FILE"
   | "validate-xml" -> "PATH-TO-DTD-FILE { PATH-TO-XML-FILE | - }"
   | "normalize-axml" -> "{ PATH-TO-AXML-FILE | - }"
   | "test-with-nmm" -> "[ OPTIONS ] PATH-TO-NMM-FILE"
-  | "test-with-axml" -> "[ OPTIONS ] PATH-TO-AXML-FILE"
-  | "validate-axml" -> "{ PATH-TO-AXML-FILE | - }"
+  | "test-with-axml" | "test-with-new-axml" -> "[ OPTIONS ] PATH-TO-AXML-FILE"
+  | "validate-axml" | "validate-new-axml" -> "{ PATH-TO-AXML-FILE | - }"
   | "validate-exml" -> "{ PATH-TO-EXML-FILE | - }"
   | _ -> ""
 
@@ -27,13 +23,12 @@ let usage_msg : string =
     | txt-of-nmm        [ TXT-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
     | html-of-nmm       [ HTML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
     | exml-of-nmm       [ EXML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
-    | nmm-of-nmm        [ NMM-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
     | axml-of-nmm       [ AXML-OPTIONS ]    { PATH-TO-NMM-FILE  | - } 
+    | nmm-of-nmm        [ NMM-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
 
     | txt-of-axml       [ TXT-OPTIONS  ]    { PATH-TO-AXML-FILE | - }
     | html-of-axml      [ HTML-OPTIONS ]    { PATH-TO-AXML-FILE | - }
     | exml-of-axml      [ EXML-OPTIONS ]    { PATH-TO-AXML-FILE | - }
-    | nmm-of-axml       [ NMM-OPTIONS  ]    { PATH-TO-AXML-FILE | - }
 
     | normalize-axml                        { PATH-TO-AXML-FILE | - }
 
@@ -110,8 +105,8 @@ let options_of_command (command : string) : string list =
   | "txt-of-nmm" | "txt-of-axml" -> txt_options
   | "html-of-nmm" | "html-of-axml" -> html_options
   | "exml-of-nmm" | "exml-of-axml" -> exml_options
-  | "axml-of-nmm" -> axml_options
-  | "test-with-nmm" | "test-with-axml" -> exml_options
+  | "axml-of-nmm" | "new-axml-of-nmm" -> axml_options
+  | "test-with-nmm" | "test-with-axml" | "test-with-new-axml" -> exml_options
   | "nmm-of-nmm" -> nmm_options
   | _ -> []
 
@@ -316,21 +311,24 @@ let anon_arg_fun arg : unit =
   | 0 ->
       let _ : unit =
         match arg with
-        | "nmm-of-axml" -> keyspecdoc_list.contents <- nmm_of_axml_list
         | "nmm-of-nmm" -> keyspecdoc_list.contents <- nmm_of_nmm_list
         | "txt-of-axml" -> keyspecdoc_list.contents <- txt_of_axml_list
-        | "test-with-axml" -> keyspecdoc_list.contents <- exml_of_axml_list
+        | "test-with-axml" | "test-with-new-axml" ->
+            keyspecdoc_list.contents <- exml_of_axml_list
         | "html-of-axml" -> keyspecdoc_list.contents <- html_of_axml_list
-        | "axml-of-nmm" -> keyspecdoc_list.contents <- axml_of_nmm_list
+        | "axml-of-nmm" | "new-axml-of-nmm" ->
+            keyspecdoc_list.contents <- axml_of_nmm_list
         | "txt-of-nmm" -> keyspecdoc_list.contents <- txt_of_nmm_list
         | "test-with-nmm" -> keyspecdoc_list.contents <- exml_of_nmm_list
         | "html-of-nmm" -> keyspecdoc_list.contents <- html_of_nmm_list
         | "check-xml-schema" | "validate-xml" | "show-axml-schema"
-        | "show-exml-schema" | "show-default-css" | "version" | "help" ->
+        | "show-new-axml-schema" | "show-exml-schema" | "show-default-css"
+        | "version" | "help" ->
             ()
         | "exml-of-nmm" -> keyspecdoc_list.contents <- exml_of_nmm_list
         | "exml-of-axml" -> keyspecdoc_list.contents <- exml_of_axml_list
-        | "normalize-axml" | "validate-axml" | "validate-exml" ->
+        | "normalize-axml" | "validate-axml" | "validate-new-axml"
+        | "validate-exml" ->
             keyspecdoc_list.contents <- normalize_axml_list
         | unknown ->
             raise (Error (String.concat " " [ "unknown command:"; unknown ]))
@@ -340,11 +338,11 @@ let anon_arg_fun arg : unit =
   | 1 ->
       let _ : unit =
         match cmd_name.contents with
-        | "nmm-of-axml" -> path_to_xml_file.contents <- arg
         | "nmm-of-nmm" -> path_to_nmm_file.contents <- arg
         | "txt-of-axml" -> path_to_xml_file.contents <- arg
-        | "test-with-axml" | "html-of-axml" -> path_to_xml_file.contents <- arg
-        | "axml-of-nmm" -> path_to_nmm_file.contents <- arg
+        | "test-with-axml" | "test-with-new-axml" | "html-of-axml" ->
+            path_to_xml_file.contents <- arg
+        | "axml-of-nmm" | "new-axml-of-nmm" -> path_to_nmm_file.contents <- arg
         | "txt-of-nmm" -> path_to_nmm_file.contents <- arg
         | "test-with-nmm" | "html-of-nmm" -> path_to_nmm_file.contents <- arg
         | "check-xml-schema" -> path_to_dtd_file.contents <- arg
@@ -352,12 +350,13 @@ let anon_arg_fun arg : unit =
             let _ : unit = path_to_dtd_file.contents <- arg in
             keyspecdoc_list.contents <-
               keyspecdoc_stdin :: keyspecdoc_list.contents
-        | "show-axml-schema" | "show-exml-schema" | "show-default-css"
-        | "version" | "help" ->
+        | "show-axml-schema" | "show-new-axml-schema" | "show-exml-schema"
+        | "show-default-css" | "version" | "help" ->
             raise (Error (String.concat " " [ "one too many arguments:"; arg ]))
         | "exml-of-nmm" -> path_to_nmm_file.contents <- arg
         | "exml-of-axml" -> path_to_xml_file.contents <- arg
-        | "normalize-axml" | "validate-axml" | "validate-exml" ->
+        | "normalize-axml" | "validate-axml" | "validate-new-axml"
+        | "validate-exml" ->
             path_to_xml_file.contents <- arg
         | unknown ->
             raise (Error (String.concat " " [ "unknown command:"; unknown ]))
@@ -366,9 +365,9 @@ let anon_arg_fun arg : unit =
   | 2 ->
       let _ : unit =
         match cmd_name.contents with
-        | "nmm-of-axml" | "nmm-of-nmm" | "txt-of-axml" | "test-with-axml"
-        | "html-of-axml" | "axml-of-nmm" | "txt-of-nmm" | "test-with-nmm"
-        | "html-of-nmm" | "check-xml-schema" ->
+        | "nmm-of-nmm" | "txt-of-axml" | "test-with-axml" | "html-of-axml"
+        | "axml-of-nmm" | "new-axml-of-nmm" | "txt-of-nmm" | "test-with-nmm"
+        | "html-of-nmm" | "check-xml-schema" | "test-with-new-axml" ->
             raise (Error (String.concat " " [ "one too many arguments:"; arg ]))
         | "validate-xml" -> path_to_xml_file.contents <- arg
         | unknown ->
@@ -383,22 +382,6 @@ let _ : unit =
   if help.contents then print_endline (help_msg_of_command command)
   else
     match command with
-    | "nmm-of-axml" -> (
-        let options : Common_utils.t_nmm_options =
-          {
-            indent = indent.contents;
-            width = width.contents;
-            tags = tags.contents;
-            quiet = quiet.contents;
-            trim = trim.contents;
-          }
-        in
-        match read_from_stdin.contents with
-        | true -> print_endline (Main.nmm_of_axml options "-")
-        | false -> (
-            match path_to_xml_file.contents with
-            | "" -> raise (Error "missing PATH-TO-AXML-FILE")
-            | path -> print_endline (Main.nmm_of_axml options path)))
     | "nmm-of-nmm" -> (
         let options : Common_utils.t_nmm_options =
           {
@@ -429,11 +412,11 @@ let _ : unit =
           }
         in
         match read_from_stdin.contents with
-        | true -> print_endline (Main.txt_of_axml options "-")
+        | true -> print_endline (Main.txt_of_legacy_axml options "-")
         | false -> (
             match path_to_xml_file.contents with
             | "" -> raise (Error "missing PATH-TO-AXML-FILE")
-            | path -> print_endline (Main.txt_of_axml options path)))
+            | path -> print_endline (Main.txt_of_legacy_axml options path)))
     | "html-of-axml" -> (
         let options : Common_utils.t_html_options =
           {
@@ -455,15 +438,25 @@ let _ : unit =
           | false, p -> p
         in
         match (only_body.contents, only_css.contents) with
-        | true, false -> print_endline (Main.html_body_of_axml options path)
-        | false, true -> print_endline (Main.internal_css_of_axml options path)
-        | false, false -> print_endline (Main.html_of_axml options path)
+        | true, false ->
+            print_endline (Main.html_body_of_legacy_axml options path)
+        | false, true ->
+            print_endline (Main.internal_css_of_legacy_axml options path)
+        | false, false -> print_endline (Main.html_of_legacy_axml options path)
         | true, true ->
             raise
               (Error
                  "\'--print-only-body\' and \'--print-only-css\' are mutually exclusive")
         )
     | "axml-of-nmm" -> (
+        let options : Common_utils.t_axml_options = { tags = tags.contents } in
+        match read_from_stdin.contents with
+        | true -> print_endline (Main.legacy_axml_of_nmm options "-")
+        | false -> (
+            match path_to_nmm_file.contents with
+            | "" -> raise (Error "missing PATH-TO-NMM-FILE")
+            | path -> print_endline (Main.legacy_axml_of_nmm options path)))
+    | "new-axml-of-nmm" -> (
         let options : Common_utils.t_axml_options = { tags = tags.contents } in
         match read_from_stdin.contents with
         | true -> print_endline (Main.axml_of_nmm options "-")
@@ -532,10 +525,23 @@ let _ : unit =
             | "", _ -> raise (Error "missing PATH-TO-DTD-FILE")
             | _, "" -> raise (Error "missing PATH-TO-XML-FILE")
             | dtd, xml -> print_endline (Main.validate_xml dtd xml)))
-    | "show-axml-schema" -> print_endline (Main.axml_schema_string ())
+    | "show-axml-schema" -> print_endline (Main.legacy_axml_schema_string ())
+    | "show-new-axml-schema" -> print_endline (Main.axml_schema_string ())
     | "show-exml-schema" -> print_endline (Main.exml_schema_string ())
     | "show-default-css" -> print_endline (Main.default_css ())
     | "test-with-axml" -> (
+        let options : Common_utils.t_exml_options =
+          {
+            quiet = quiet.contents;
+            numbering = numbering.contents;
+            allow_custom_numbering = allow_custom_numbering.contents;
+            tags = tags.contents;
+          }
+        in
+        match path_to_xml_file.contents with
+        | "" -> raise (Error "missing PATH-TO-AXML-FILE")
+        | path -> Test.test_with_legacy_axml_file options path)
+    | "test-with-new-axml" -> (
         let options : Common_utils.t_exml_options =
           {
             quiet = quiet.contents;
@@ -584,11 +590,11 @@ let _ : unit =
           }
         in
         match read_from_stdin.contents with
-        | true -> print_endline (Main.exml_of_axml options "-")
+        | true -> print_endline (Main.exml_of_legacy_axml options "-")
         | false -> (
             match path_to_xml_file.contents with
             | "" -> raise (Error "missing PATH-TO-AXML-FILE")
-            | path -> print_endline (Main.exml_of_axml options path)))
+            | path -> print_endline (Main.exml_of_legacy_axml options path)))
     | "normalize-axml" -> (
         match read_from_stdin.contents with
         | true -> print_endline (Main.normalize_axml_file "-")
@@ -597,6 +603,13 @@ let _ : unit =
             | "" -> raise (Error "missing PATH-TO-AXML-FILE")
             | path -> print_endline (Main.normalize_axml_file path)))
     | "validate-axml" -> (
+        match read_from_stdin.contents with
+        | true -> Main.validate_legacy_axml_file "-"
+        | false -> (
+            match path_to_xml_file.contents with
+            | "" -> raise (Error "missing PATH-TO-AXML-FILE")
+            | path -> Main.validate_legacy_axml_file path))
+    | "validate-new-axml" -> (
         match read_from_stdin.contents with
         | true -> Main.validate_axml_file "-"
         | false -> (

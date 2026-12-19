@@ -48,8 +48,8 @@ val html_body_of_nmm : Common_utils.t_html_options -> string -> string
 
 val doc_of_axml : string -> Doc_types.tr_doc
 (** [doc_of_axml "path/to/file"] evaluates to
-    {!val:Doc_of_axml.f_tr_doc_of_axml}[ (]{!val:Xml_right.parse_file}[ false
-                                                                       "path/to/file")].
+    {!val:Doc_of_axml.f_tr_doc_of_axml}[ (]{!val:Xml_right.parse_file}
+    [ false "path/to/file")].
 
     [doc_of_axml "-"] evaluates to
     {!val:Doc_of_axml.f_tr_doc_of_axml}[ (]{!val:Xml_right.parse_stdin}[ false)].
@@ -119,3 +119,22 @@ val nmm_of_nmm : Common_utils.t_nmm_options -> string -> string
     It calls {!val:Compiler_of_doc.nmm_of_tr_doc}. *)
 
 val nmm_of_axml : Common_utils.t_nmm_options -> string -> string
+
+(* legacy axml *)
+
+val legacy_axml_schema_string : unit -> string
+(** [axml_schema_string ()] evaluates to {!val:Axml_of_doc.legacy_axml_schema}[ ()]. *)
+
+val validate_legacy_axml : Xml.xml -> unit
+val validate_legacy_axml_file : string -> unit
+
+val legacy_axml_of_nmm : Common_utils.t_axml_options -> string -> string
+
+val txt_of_legacy_axml : Common_utils.t_txt_options -> string -> string
+
+val html_of_legacy_axml : Common_utils.t_html_options -> string -> string
+val internal_css_of_legacy_axml : Common_utils.t_html_options -> string -> string
+val html_body_of_legacy_axml : Common_utils.t_html_options -> string -> string
+
+val exml_of_legacy_axml : Common_utils.t_exml_options -> string -> string
+
