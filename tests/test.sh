@@ -436,6 +436,7 @@ test_nmm_of_nmm_monotonicity () {
     fi
   done
 
+  rmdir $expected_output_dir $output_dir
   return $exit_code
 }
 
