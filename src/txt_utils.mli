@@ -14,6 +14,8 @@ Ideally, if [String.concat " " (String.split_on_char '\n' s)] evaluates to [t],
 then [String.concat " " (line_break_gen [ " " ] line_length t)]
 should also evaluate to [t].
 
+Test of this property is included in {!val:Test.test_with_nmm_file}.
+
 *)
 
 val line_break : int -> string -> string list

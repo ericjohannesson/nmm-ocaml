@@ -1,5 +1,7 @@
 (** For testing various properties of {!module:Xml_right},
-    {!module:Axml_of_doc}, and {!module:Doc_of_axml}. *)
+    {!module:Axml_of_doc}, {!module:Doc_of_axml}, and
+    {!val:Txt_utils.line_break_gen}
+*)
 
 exception Error of string
 
