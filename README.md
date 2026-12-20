@@ -19,13 +19,12 @@ and the XML-validation relies on [Xml-light](https://github.com/ncannasse/xml-li
     | txt-of-nmm        [ TXT-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
     | html-of-nmm       [ HTML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
     | exml-of-nmm       [ EXML-OPTIONS ]    { PATH-TO-NMM-FILE  | - }
-    | nmm-of-nmm        [ NMM-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
     | axml-of-nmm       [ AXML-OPTIONS ]    { PATH-TO-NMM-FILE  | - } 
+    | nmm-of-nmm        [ NMM-OPTIONS  ]    { PATH-TO-NMM-FILE  | - }
 
     | txt-of-axml       [ TXT-OPTIONS  ]    { PATH-TO-AXML-FILE | - }
     | html-of-axml      [ HTML-OPTIONS ]    { PATH-TO-AXML-FILE | - }
     | exml-of-axml      [ EXML-OPTIONS ]    { PATH-TO-AXML-FILE | - }
-    | nmm-of-axml       [ NMM-OPTIONS  ]    { PATH-TO-AXML-FILE | - }
 
     | normalize-axml                        { PATH-TO-AXML-FILE | - }
 
