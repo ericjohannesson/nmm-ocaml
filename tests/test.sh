@@ -1,8 +1,15 @@
 #! /usr/bin/env bash
 
-show_default_css () {
+test_default_css () {
   mkdir -p css_output
   ../bin/nmm-ocaml show-default-css > css_output/default.css
+  diff --brief expected_css_output/default.css css_output/default.css
+  if [ $? -gt 0 ]; then
+    return $?
+  else
+   rm css_output/default.css
+  fi
+  rmdir css_output
 }
 
 
@@ -19,8 +26,11 @@ check_xml_schemas () {
     curr_code=$?
     if [ $curr_code -gt 0 ]; then
       exit_code=$curr_code
+    else
+      rm $file
     fi
   done
+  rmdir dtd_output
   return $exit_code
 }
 
@@ -165,6 +175,7 @@ show_txt_diff () {
       rm -f $output_file
     fi
   done
+  rmdir $output_dir
   return $exit_code
 }
 
@@ -187,6 +198,7 @@ show_txt_diff_margin () {
       rm -f $output_file
     fi
   done
+  rmdir $output_dir
   return $exit_code
 }
 
@@ -209,6 +221,7 @@ show_txt_diff_trim () {
       rm -f $output_file
     fi
   done
+  rmdir $output_dir
   return $exit_code
 }
 
@@ -231,6 +244,7 @@ show_html_diff () {
       rm -f $output_file
     fi
   done
+  rmdir $output_dir
   return $exit_code
 }
 
@@ -253,6 +267,7 @@ show_axml_diff () {
       rm -f $output_file
     fi
   done
+  rmdir $output_dir
   return $exit_code
 }
 
@@ -275,6 +290,7 @@ show_legacy_axml_diff () {
       rm -f $output_file
     fi
   done
+  rmdir $output_dir
   return $exit_code
 }
 
@@ -403,6 +419,7 @@ test_nmm_of_nmm () {
     fi
   done
 
+  rmdir $output_dir $output_dir_nmm
   return $exit_code
 }
 
@@ -452,7 +469,7 @@ make_tests () {
     exit_code=$curr_code
   fi
 
-  show_default_css
+  test_default_css
   curr_code=$?
   if [ $curr_code -gt 0 ]
   then
