@@ -6,7 +6,7 @@
 
 _nmm_ocaml_get_options () {
 
-  local subcommands='html-of-nmm txt-of-nmm exml-of-nmm axml-of-nmm html-of-axml txt-of-axml exml-of-axml show-exml-schema show-axml-schema show-default-css validate-xml check-xml-schema normalize-axml validate-axml validate-exml version help nmm-of-nmm nmm-of-axml'
+  local subcommands='html-of-nmm txt-of-nmm exml-of-nmm axml-of-nmm html-of-axml txt-of-axml exml-of-axml show-exml-schema show-axml-schema show-default-css validate-xml check-xml-schema normalize-axml validate-axml validate-exml version help nmm-of-nmm'
   local axml_options='--tags'
   local exml_options="$axml_options --quiet --numbering --allow-custom-numbering"
   local txt_options="$exml_options --margin --indent --width --trim"
@@ -28,7 +28,7 @@ _nmm_ocaml_get_options () {
     'txt-of-nmm' | 'txt-of-axml' )
       echo $txt_options
       ;;
-    'nmm-of-nmm' | 'nmm-of-axml' )
+    'nmm-of-nmm' )
       echo $nmm_options
       ;;
     'html-of-nmm' | 'html-of-axml' | 'pdf-of-nmm' )
