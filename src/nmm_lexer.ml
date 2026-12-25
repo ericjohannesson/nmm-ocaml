@@ -264,7 +264,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | colon -> COLON
       | section -> SECTION
       | pilcrow -> PILCROW
-      | nte_lbr -> NTE_LBR (increase_nte_count_and_return_previous ())
+      | nte_lbr -> BACKSLASH_NTE_LBR (increase_nte_count_and_return_previous ())
       | txt -> TXT (lexeme lexbuf)
       | start_vrb -> set_verbatim_and_return_token START_VRB
       | eof ->
@@ -302,7 +302,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | nte_ref ->
           NTE_REF (lexeme lexbuf, increase_nte_count_and_return_previous ())
       | c_ref -> C_REF (lexeme lexbuf)
-      | nte_lbr -> NTE_LBR (increase_nte_count_and_return_previous ())
+      | nte_lbr -> BACKSLASH_NTE_LBR (increase_nte_count_and_return_previous ())
       | txt -> TXT (lexeme lexbuf)
       | tab -> TAB
       | dsp_id -> DSP_ID (lexeme lexbuf)

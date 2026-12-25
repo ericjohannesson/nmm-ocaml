@@ -293,7 +293,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;colon&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">COLON</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;section&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">SECTION</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;pilcrow&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">PILCROW</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nte_lbr&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">NTE_LBR</span>&nbsp;(increase_nte_count_and_return_previous&nbsp;())<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nte_lbr&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">BACKSLASH_NTE_LBR</span>&nbsp;(increase_nte_count_and_return_previous&nbsp;())<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;txt&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">TXT</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;start_vrb&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_verbatim_and_return_token&nbsp;<span class="constructor">START_VRB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;eof&nbsp;<span class="keywordsign">-&gt;</span><br>
@@ -331,7 +331,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nte_ref&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">NTE_REF</span>&nbsp;(lexeme&nbsp;lexbuf,&nbsp;increase_nte_count_and_return_previous&nbsp;())<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;c_ref&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">C_REF</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nte_lbr&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">NTE_LBR</span>&nbsp;(increase_nte_count_and_return_previous&nbsp;())<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nte_lbr&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">BACKSLASH_NTE_LBR</span>&nbsp;(increase_nte_count_and_return_previous&nbsp;())<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;txt&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">TXT</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">TAB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;dsp_id&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">DSP_ID</span>&nbsp;(lexeme&nbsp;lexbuf)<br>

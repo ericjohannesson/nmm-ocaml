@@ -64,7 +64,7 @@ type token =
   | ITM_CUSTOM_TAB_ID of string
   | STAR_TAB_ID of string
   | NTE_REF of (string * int)
-  | NTE_LBR of int
+  | BACKSLASH_NTE_LBR of int
 
 val main :
   (Stdlib.Lexing.lexbuf -> token) -> Stdlib.Lexing.lexbuf -> Doc_types.tr_doc
