@@ -4,8 +4,10 @@ test_default_css () {
   mkdir -p css_output
   ../bin/nmm-ocaml show-default-css > css_output/default.css
   diff --brief expected_css_output/default.css css_output/default.css
-  if [ $? -gt 0 ]; then
-    return $?
+  local exit_code=$?
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_default_css failed" 1>&2
+    return $exit_code
   else
    rm css_output/default.css
   fi
@@ -13,7 +15,7 @@ test_default_css () {
 }
 
 
-check_xml_schemas () {
+test_xml_schemas () {
   local exit_code=0
   local curr_code=0
   mkdir -p dtd_output
@@ -31,6 +33,11 @@ check_xml_schemas () {
     fi
   done
   rmdir dtd_output
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_xml_schemas failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -45,6 +52,11 @@ test_with_nmm () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_with_nmm failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -62,6 +74,11 @@ test_with_legacy_axml () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_with_legacy_axml failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -78,6 +95,11 @@ test_with_axml () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_with_axml failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -96,6 +118,11 @@ make_txt_output () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_txt_output failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -114,6 +141,11 @@ make_html_output () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_html_output failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -133,6 +165,11 @@ make_axml_output () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_axml_output failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -152,6 +189,11 @@ make_legacy_axml_output () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_legacy_axml_output failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -176,6 +218,11 @@ show_txt_diff () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_txt_diff failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -199,6 +246,11 @@ show_txt_diff_margin () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_txt_diff_margin failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -222,6 +274,11 @@ show_txt_diff_trim () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_txt_diff_trim failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -245,6 +302,11 @@ show_html_diff () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_html_diff failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -268,6 +330,11 @@ show_axml_diff () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_axml_diff failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -291,6 +358,11 @@ show_legacy_axml_diff () {
     fi
   done
   rmdir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# show_legacy_axml_diff failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -302,8 +374,8 @@ test_auto_date () {
   then
     return 0
   else
-    echo "test_auto_date FAILED: document date $doc_date ≠ system date $sys_date" 1>&2
-    return 2
+    echo "# test_auto_date FAILED: document date $doc_date ≠ system date $sys_date" 1>&2
+    return 1
   fi
 }
 
@@ -350,6 +422,10 @@ test_normalize_legacy_axml () {
   rm -rf $temp_dir_xml_of_nmm
   rm -rf $temp_dir_txt_of_xml
 
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_normalize_legacy_axml failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -368,6 +444,11 @@ make_txt_output_margin () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_txt_output_margin failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -386,6 +467,11 @@ make_txt_output_trim () {
       exit_code=$curr_code
     fi
   done
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# make_txt_output_trim failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -420,6 +506,11 @@ test_nmm_of_nmm () {
   done
 
   rmdir $output_dir $output_dir_nmm
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_nmm_of_nmm failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -454,6 +545,11 @@ test_nmm_of_nmm_monotonicity () {
   done
 
   rmdir $expected_output_dir $output_dir
+
+  if [ $exit_code -gt 0 ]; then
+    echo "# test_nmm_of_nmm_monotonicity failed" 1>&2
+  fi
+
   return $exit_code
 }
 
@@ -462,7 +558,7 @@ make_tests () {
   local exit_code=0
   local curr_code=0
 
-  check_xml_schemas
+  test_xml_schemas
   curr_code=$?
   if [ $curr_code -gt 0 ]
   then
@@ -610,20 +706,19 @@ make_tests () {
     exit_code=$curr_code
   fi
 
-
-  if [ $exit_code -gt 0 ]
-  then
-    printf '\e[1;31m%-6s\e[m\n' "*** nmm-ocaml: Some tests FAILED ***"
-  else
-    printf '\e[1;32m%-6s\e[m\n' "*** nmm-ocaml: All tests PASSED ***"
-  fi
-
   return $exit_code
 }
 
 make_tests 2> test.log
 
-if [ $? -gt 0 ]; then
-  echo "run 'cat test.log' for more info"
+exit_code=$?
+
+if [ $exit_code -gt 0 ]; then
+  printf '\e[1;31m%-6s\e[m\n' "nmm-ocaml: some tests FAILED ***" 1>&2
+  printf '\e[1;31m%-6s\e[m\n' "nmm-ocaml: run 'cat tests/test.log' for more info" 1>&2
+  exit $exit_code
+else
+  printf '\e[1;32m%-6s\e[m\n' "nmm-ocaml: all tests PASSED"
 fi
+
 
