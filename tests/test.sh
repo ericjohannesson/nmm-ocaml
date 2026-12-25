@@ -1,6 +1,7 @@
 #! /usr/bin/env bash
 
 test_default_css () {
+  echo 'test_default_css'
   mkdir -p css_output
   ../bin/nmm-ocaml show-default-css > css_output/default.css
   diff --brief expected_css_output/default.css css_output/default.css
@@ -16,6 +17,7 @@ test_default_css () {
 
 
 test_xml_schemas () {
+  echo 'test_xml_schemas'
   local exit_code=0
   local curr_code=0
   mkdir -p dtd_output
@@ -42,6 +44,7 @@ test_xml_schemas () {
 }
 
 test_with_nmm () {
+  echo 'test_with_nmm'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -62,6 +65,7 @@ test_with_nmm () {
 
 
 test_with_legacy_axml () {
+  echo 'test_with_legacy_axml'
   local exit_code=0
   local curr_code=0
   local input_dir="expected_legacy_axml_output"
@@ -83,6 +87,7 @@ test_with_legacy_axml () {
 }
 
 test_with_axml () {
+  echo 'test_with_axml'
   local exit_code=0
   local curr_code=0
   local input_dir="expected_axml_output"
@@ -104,6 +109,7 @@ test_with_axml () {
 }
 
 make_txt_output () {
+  echo 'make_txt_output'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -127,6 +133,7 @@ make_txt_output () {
 }
 
 make_html_output () {
+  echo 'make_html_output'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -151,6 +158,7 @@ make_html_output () {
 
 
 make_axml_output () {
+  echo 'make_axml_output'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -174,6 +182,7 @@ make_axml_output () {
 }
 
 make_legacy_axml_output () {
+  echo 'make_legacy_axml_output'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -199,6 +208,7 @@ make_legacy_axml_output () {
 
 
 show_txt_diff () {
+  echo 'show_txt_diff'
   local exit_code=0
   local curr_code=0
   local output_dir="txt_output"
@@ -227,6 +237,7 @@ show_txt_diff () {
 }
 
 show_txt_diff_margin () {
+  echo 'show_txt_diff_margin'
   local exit_code=0
   local curr_code=0
   local output_dir="txt_output_margin"
@@ -255,6 +266,7 @@ show_txt_diff_margin () {
 }
 
 show_txt_diff_trim () {
+  echo 'show_txt_diff_trim'
   local exit_code=0
   local curr_code=0
   local output_dir="txt_output_trim"
@@ -283,6 +295,7 @@ show_txt_diff_trim () {
 }
 
 show_html_diff () {
+  echo 'show_html_diff'
   local exit_code=0
   local curr_code=0
   local output_dir="html_output"
@@ -311,6 +324,7 @@ show_html_diff () {
 }
 
 show_axml_diff () {
+  echo 'show_axml_diff'
   local exit_code=0
   local curr_code=0
   local output_dir="axml_output"
@@ -339,6 +353,7 @@ show_axml_diff () {
 }
 
 show_legacy_axml_diff () {
+  echo 'show_legacy_axml_diff'
   local exit_code=0
   local curr_code=0
   local output_dir="legacy_axml_output"
@@ -368,6 +383,7 @@ show_legacy_axml_diff () {
 
 
 test_auto_date () {
+  echo 'test_auto_date'
   local sys_date=$(date +'%Y-%m-%d %H:%M UTC%:::z')
   local doc_date=$(../bin/nmm-ocaml txt-of-nmm nmm_input/date_auto/date_auto.nmm | head -n 1)
   if [ "$doc_date" = "$sys_date" ]
@@ -380,6 +396,7 @@ test_auto_date () {
 }
 
 test_normalize_legacy_axml () {
+  echo 'test_normalize_legacy_axml'
   local exit_code=0
   local curr_code=0
 
@@ -430,6 +447,7 @@ test_normalize_legacy_axml () {
 }
 
 make_txt_output_margin () {
+  echo 'make_txt_output_margin'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -453,6 +471,7 @@ make_txt_output_margin () {
 }
 
 make_txt_output_trim () {
+  echo 'make_txt_output_trim'
   local exit_code=0
   local curr_code=0
   local input_dir="nmm_input"
@@ -476,6 +495,7 @@ make_txt_output_trim () {
 }
 
 test_nmm_of_nmm () {
+  echo 'test_nmm_of_nmm'
   local exit_code=0
   local curr_code=0
 
@@ -515,6 +535,7 @@ test_nmm_of_nmm () {
 }
 
 test_nmm_of_nmm_monotonicity () {
+  echo 'test_nmm_of_nmm_monotonicity'
   local exit_code=0
   local curr_code=0
 
@@ -558,153 +579,38 @@ make_tests () {
   local exit_code=0
   local curr_code=0
 
-  test_xml_schemas
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+  local tests=$( \
+    echo 'test_xml_schemas'; \
+    echo 'test_default_css'; \
+    echo 'test_with_nmm --quiet'; \
+    echo 'test_with_axml --quiet'; \
+    echo 'test_with_legacy_axml --quiet'; \
+    echo 'make_txt_output --quiet --allow-custom-numbering'; \
+    echo 'show_txt_diff'; \
+    echo 'make_txt_output_margin --quiet --allow-custom-numbering --margin 10'; \
+    echo 'show_txt_diff_margin'; \
+    echo 'make_txt_output_trim --quiet --trim'; \
+    echo 'show_txt_diff_trim'; \
+    echo 'make_html_output --quiet --allow-custom-numbering'; \
+    echo 'show_html_diff'; \
+    echo 'make_axml_output --tags tags/tags.tsv'; \
+    echo 'show_axml_diff'; \
+    echo 'make_legacy_axml_output --tags tags/tags.tsv'; \
+    echo 'show_legacy_axml_diff'; \
+    echo 'test_auto_date'; \
+    echo 'test_normalize_legacy_axml --quiet'; \
+    echo 'test_nmm_of_nmm'; \
+    echo 'test_nmm_of_nmm_monotonicity'; \
+  )
 
-  test_default_css
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  test_with_nmm --quiet
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  test_with_axml --quiet
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  test_with_legacy_axml --quiet
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_txt_output --quiet --allow-custom-numbering
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_html_output --quiet --allow-custom-numbering
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_axml_output --tags tags/tags.tsv
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_legacy_axml_output --tags tags/tags.tsv
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_txt_diff
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_html_diff
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_axml_diff
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_legacy_axml_diff
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  test_auto_date
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  test_normalize_legacy_axml --quiet
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_txt_output_margin --quiet --allow-custom-numbering --margin 10
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_txt_diff_margin
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  make_txt_output_trim --quiet --trim
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  show_txt_diff_trim
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-
-  test_nmm_of_nmm
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
-
-  test_nmm_of_nmm_monotonicity
-  curr_code=$?
-  if [ $curr_code -gt 0 ]
-  then
-    exit_code=$curr_code
-  fi
+  for t in "$tests"; do
+    eval "$t"
+    curr_code=$?
+    if [ $curr_code -gt 0 ]
+    then
+      exit_code=$curr_code
+    fi
+  done
 
   return $exit_code
 }
@@ -718,6 +624,7 @@ if [ $exit_code -gt 0 ]; then
   printf '\e[1;31m%-6s\e[m\n' "nmm-ocaml: run 'cat tests/test.log' for more info" 1>&2
   exit $exit_code
 else
+  rm -f test.log
   printf '\e[1;32m%-6s\e[m\n' "nmm-ocaml: all tests PASSED"
 fi
 
