@@ -621,11 +621,9 @@ make_tests () {
   return $exit_code
 }
 
-if [ "$1" = "verbose" ]; then
-  make_tests
-else
-  make_tests 2> /dev/null
-  if [ $? -gt 0 ]; then
-    echo "run 'make test-verbose' for more info"
-  fi
+make_tests 2> test.log
+
+if [ $? -gt 0 ]; then
+  echo "run 'cat test.log' for more info"
 fi
+
