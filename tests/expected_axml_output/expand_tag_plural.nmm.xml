@@ -240,7 +240,13 @@
 <cs_txt_unit_esc>[ITM:2+]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos; is rendered nicely, like this: </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos; is rendered nicely, like this</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -287,7 +293,13 @@
 <cs_txt_unit_esc>[ITM:2a]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>&apos; is rendered nicely, like this: </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>&apos; is rendered nicely, like this</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>:</cs_txt_unit_wysiwyg>
+</cu_txt_unit_wysiwyg>
+<cu_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg> </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
