@@ -106,7 +106,7 @@ let backslash_string =
   [%sedlex.regexp?
     ( backslash,
       ( ch_tag_or_id | section | pilcrow | star | backslash | itm_id | c_ref
-      | nte_ref | nte_id ) )]
+      | nte_ref | nte_id | rbr ) )]
 
 (* helper functions *)
 
