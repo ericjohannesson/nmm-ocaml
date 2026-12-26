@@ -64,6 +64,7 @@ let string_of_token (t : Nmm_parser.token) : string =
   | START_PREAMBLE -> "START_PREAMBLE"
   | END_PREAMBLE -> "END_PREAMBLE"
   | PREAMBLE_LINE s -> "PREAMBLE_LINE " ^ "\"" ^ s ^ "\""
+  | BACKSLASH -> "BACKSLASH"
 
 let sedlexer (print_tokens : bool) (b : Sedlexing.lexbuf) :
     Nmm_parser.token * Lexing.position * Lexing.position =

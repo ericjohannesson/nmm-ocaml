@@ -271,6 +271,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | section -> SECTION
       | pilcrow -> PILCROW
       | nte_lbr -> BACKSLASH_NTE_LBR (increase_nte_count_and_return_previous ())
+      | backslash -> BACKSLASH
       | txt -> TXT (lexeme lexbuf)
       | start_vrb -> set_verbatim_and_return_token START_VRB
       | eof ->
@@ -291,6 +292,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | vrb_line -> VRB_LINE (remove_nls (lexeme lexbuf))
       | nl -> VRB_LINE_EMPTY
       | tab -> TAB
+      | backslash -> BACKSLASH
       | _ ->
           raise
             (ERROR
@@ -316,6 +318,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | nl_tab -> reset_display_and_return_token NL_TAB
       | nl_tab_tab -> reset_display_and_return_token NL_TAB_TAB
       | nl_tab_tab_tab -> reset_display_and_return_token NL_TAB_TAB_TAB
+      | backslash -> BACKSLASH
       | _ ->
           raise
             (ERROR
@@ -339,6 +342,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | pilcrow -> PILCROW
       | txt -> TXT (lexeme lexbuf)
       | backslash_string -> BACKSLASH_STRING (get_esc_string (lexeme lexbuf))
+      | backslash -> BACKSLASH
       | _ ->
           raise
             (ERROR

@@ -165,7 +165,7 @@ let date_of_string (s : string) : tu_date =
 %token                          START_QTN END_QTN BR_TAB TAB_END_QTN TAB_TAB_END_QTN TAB_TAB_TAB_END_QTN
 %token                          START_PREAMBLE END_PREAMBLE
 %token                          TITLE_COLON_NL_TAB AUTHOR_COLON_NL_TAB DATE_COLON_NL_TAB ABSTRACT_COLON_NL_TAB
-%token                          STAR_TAB
+%token                          STAR_TAB BACKSLASH
 %token <string>                 VRB_LINE PREAMBLE_LINE
 %token <string>                 BACKSLASH_STRING
 %token <string>                 TXT C_REF
@@ -1221,6 +1221,7 @@ txt_nte:
   |LBR                                            { "[":string }
   |PILCROW                                        { "¶":string }
   |SECTION                                        { "§":string }
+  |BACKSLASH                                      { "\\": string }
 ;
 
 emph_unit:

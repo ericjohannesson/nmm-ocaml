@@ -48,6 +48,7 @@ type token =
   | DATE_COLON_NL_TAB
   | ABSTRACT_COLON_NL_TAB
   | STAR_TAB
+  | BACKSLASH
   | VRB_LINE of string
   | PREAMBLE_LINE of string
   | BACKSLASH_STRING of string

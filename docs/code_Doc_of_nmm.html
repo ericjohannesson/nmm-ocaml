@@ -93,6 +93,7 @@
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">START_PREAMBLE</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"START_PREAMBLE"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">END_PREAMBLE</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"END_PREAMBLE"</span><br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">PREAMBLE_LINE</span>&nbsp;s&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"PREAMBLE_LINE&nbsp;"</span>&nbsp;^&nbsp;<span class="string">"\""</span>&nbsp;^&nbsp;s&nbsp;^&nbsp;<span class="string">"\""</span><br>
+&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;<span class="constructor">BACKSLASH</span>&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="string">"BACKSLASH"</span><br>
 <br>
 <span class="keyword">let</span>&nbsp;sedlexer&nbsp;(print_tokens&nbsp;:&nbsp;bool)&nbsp;(b&nbsp;:&nbsp;<span class="constructor">Sedlexing</span>.lexbuf)&nbsp;:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">Nmm_parser</span>.token&nbsp;*&nbsp;<span class="constructor">Lexing</span>.position&nbsp;*&nbsp;<span class="constructor">Lexing</span>.position&nbsp;=<br>
