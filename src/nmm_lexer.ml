@@ -84,7 +84,6 @@ let date_colon_nl_tab = [%sedlex.regexp? "DATE", colon, nl, tab]
 let abstract_colon_nl_tab = [%sedlex.regexp? "ABSTRACT", colon, nl, tab]
 let section_refs_nls = [%sedlex.regexp? Utf8 "§", Plus " ", "REFS", Plus nl]
 let pilcrow_refs_nls = [%sedlex.regexp? Utf8 "¶", Plus " ", "REFS", Plus nl]
-let esc_char = [%sedlex.regexp? '\\', any]
 let start_vrb = [%sedlex.regexp? "START", tab, "VERBATIM", nl]
 let vrb_line = [%sedlex.regexp? Plus (Compl (Chars "\r\n\t")), nl]
 let end_vrb = [%sedlex.regexp? "END", tab, "VERBATIM", nl]
@@ -101,6 +100,9 @@ let start_preamble = [%sedlex.regexp? "START", tab, "PREAMBLE", nl]
 let end_preamble = [%sedlex.regexp? "END", tab, "PREAMBLE", nl]
 let preamble_line = [%sedlex.regexp? tab, Star (Compl (Chars "\r\n")), nl]
 let nl_not_nl = [%sedlex.regexp? nl, Compl (Chars "\n\r")]
+
+let backslash = [%sedlex.regexp? "\\"]
+let esc_char = [%sedlex.regexp? '\\', (ch_tag_or_id | section | pilcrow | star | backslash | itm_id | c_ref | nte_ref | nte_id)]
 
 (* helper functions *)
 
