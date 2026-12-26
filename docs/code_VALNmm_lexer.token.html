@@ -38,7 +38,7 @@
       <span class="keyword">match</span>%sedlex lexbuf <span class="keyword">with</span>
       <span class="keywordsign">|</span> start_preamble <span class="keywordsign">-&gt;</span> set_preamble_and_return_token <span class="constructor">START_PREAMBLE</span>
       <span class="keywordsign">|</span> start_qtn <span class="keywordsign">-&gt;</span> set_quotation_and_return_token <span class="constructor">START_QTN</span>
-      <span class="keywordsign">|</span> esc_char <span class="keywordsign">-&gt;</span> <span class="constructor">ESC_CHAR</span> (get_esc_char (lexeme lexbuf))
+      <span class="keywordsign">|</span> backslash_string <span class="keywordsign">-&gt;</span> <span class="constructor">BACKSLASH_STRING</span> (get_esc_string (lexeme lexbuf))
       <span class="keywordsign">|</span> title_colon_nl_tab <span class="keywordsign">-&gt;</span> <span class="constructor">TITLE_COLON_NL_TAB</span>
       <span class="keywordsign">|</span> author_colon_nl_tab <span class="keywordsign">-&gt;</span> <span class="constructor">AUTHOR_COLON_NL_TAB</span>
       <span class="keywordsign">|</span> date_colon_nl_tab <span class="keywordsign">-&gt;</span> <span class="constructor">DATE_COLON_NL_TAB</span>
@@ -109,7 +109,7 @@
               ^ lexeme lexbuf ^ <span class="string">"\""</span>)))
   <span class="keywordsign">|</span> _, <span class="keyword">true</span>, _, _ <span class="keywordsign">-&gt;</span> (
       <span class="keyword">match</span>%sedlex lexbuf <span class="keyword">with</span>
-      <span class="keywordsign">|</span> esc_char <span class="keywordsign">-&gt;</span> <span class="constructor">ESC_CHAR</span> (get_esc_char (lexeme lexbuf))
+      <span class="keywordsign">|</span> backslash_string <span class="keywordsign">-&gt;</span> <span class="constructor">BACKSLASH_STRING</span> (get_esc_string (lexeme lexbuf))
       <span class="keywordsign">|</span> star <span class="keywordsign">-&gt;</span> <span class="constructor">STAR</span>
       <span class="keywordsign">|</span> lbr <span class="keywordsign">-&gt;</span> <span class="constructor">LBR</span>
       <span class="keywordsign">|</span> rbr <span class="keywordsign">-&gt;</span> <span class="constructor">RBR</span>
@@ -149,7 +149,7 @@
       <span class="keywordsign">|</span> section <span class="keywordsign">-&gt;</span> <span class="constructor">SECTION</span>
       <span class="keywordsign">|</span> pilcrow <span class="keywordsign">-&gt;</span> <span class="constructor">PILCROW</span>
       <span class="keywordsign">|</span> txt <span class="keywordsign">-&gt;</span> <span class="constructor">TXT</span> (lexeme lexbuf)
-      <span class="keywordsign">|</span> esc_char <span class="keywordsign">-&gt;</span> <span class="constructor">ESC_CHAR</span> (get_esc_char (lexeme lexbuf))
+      <span class="keywordsign">|</span> backslash_string <span class="keywordsign">-&gt;</span> <span class="constructor">BACKSLASH_STRING</span> (get_esc_string (lexeme lexbuf))
       <span class="keywordsign">|</span> _ <span class="keywordsign">-&gt;</span>
           raise
             (<span class="constructor">ERROR</span>

@@ -50,7 +50,7 @@ type token =
   | STAR_TAB
   | VRB_LINE of string
   | PREAMBLE_LINE of string
-  | ESC_CHAR of string
+  | BACKSLASH_STRING of string
   | TXT of string
   | C_REF of string
   | DSP_ID of string

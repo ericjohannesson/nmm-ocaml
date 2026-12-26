@@ -167,7 +167,7 @@ let date_of_string (s : string) : tu_date =
 %token                          TITLE_COLON_NL_TAB AUTHOR_COLON_NL_TAB DATE_COLON_NL_TAB ABSTRACT_COLON_NL_TAB
 %token                          STAR_TAB
 %token <string>                 VRB_LINE PREAMBLE_LINE
-%token <string>                 ESC_CHAR
+%token <string>                 BACKSLASH_STRING
 %token <string>                 TXT C_REF
 %token <string>                 DSP_ID
 %token <string>                 CH_TAG_OR_ID_NL SECTION_SPACES_TAG_OR_ID_NL PILCROW_SPACES_TAG_OR_ID_NL PILCROW_SPACES_RPT_SPACES_ID_NL
@@ -1202,11 +1202,11 @@ txt_unit_wysiwyg_nte:
 
 
 txt_unit_esc:
-  |ESC_CHAR                                       { Cs_txt_unit_esc $1 : ts_txt_unit_esc }
+  |BACKSLASH_STRING                               { Cs_txt_unit_esc $1 : ts_txt_unit_esc }
 ;
 
 qtn_unit_esc:
-  |ESC_CHAR                                       { Cs_qtn_unit_esc $1 : ts_qtn_unit_esc }
+  |BACKSLASH_STRING                               { Cs_qtn_unit_esc $1 : ts_qtn_unit_esc }
 ;
 
 
@@ -1233,7 +1233,7 @@ emph_unit_std:
 ;
 
 emph_unit_esc:
-  |ESC_CHAR                                       { Cs_emph_unit_esc $1 : ts_emph_unit_esc }
+  |BACKSLASH_STRING                               { Cs_emph_unit_esc $1 : ts_emph_unit_esc }
 ;
 
 

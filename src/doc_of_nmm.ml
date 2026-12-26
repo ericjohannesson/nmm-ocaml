@@ -45,7 +45,7 @@ let string_of_token (t : Nmm_parser.token) : string =
   | AUTHOR_COLON_NL_TAB -> "AUTHOR_COLON_NL_TAB"
   | DATE_COLON_NL_TAB -> "DATE_COLON_NL_TAB"
   | ABSTRACT_COLON_NL_TAB -> "ABSTRACT_COLON_NL_TAB"
-  | ESC_CHAR s -> "ESC_CHAR " ^ "\"" ^ s ^ "\""
+  | BACKSLASH_STRING s -> "BACKSLASH_STRING " ^ "\"" ^ s ^ "\""
   | SECTION_REFS_NLS -> "SECTION_REFS_NLS"
   | PILCROW_REFS_NLS -> "PICLROW_REFS_NLS"
   | VRB_LINE s -> "VRB_LINE " ^ "\"" ^ s ^ "\""

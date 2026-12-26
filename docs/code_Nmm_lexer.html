@@ -113,7 +113,6 @@
 <span class="keyword">let</span>&nbsp;abstract_colon_nl_tab&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="string">"ABSTRACT"</span>,&nbsp;colon,&nbsp;nl,&nbsp;tab]<br>
 <span class="keyword">let</span>&nbsp;section_refs_nls&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="constructor">Utf8</span>&nbsp;<span class="string">"§"</span>,&nbsp;<span class="constructor">Plus</span>&nbsp;<span class="string">"&nbsp;"</span>,&nbsp;<span class="string">"REFS"</span>,&nbsp;<span class="constructor">Plus</span>&nbsp;nl]<br>
 <span class="keyword">let</span>&nbsp;pilcrow_refs_nls&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="constructor">Utf8</span>&nbsp;<span class="string">"¶"</span>,&nbsp;<span class="constructor">Plus</span>&nbsp;<span class="string">"&nbsp;"</span>,&nbsp;<span class="string">"REFS"</span>,&nbsp;<span class="constructor">Plus</span>&nbsp;nl]<br>
-<span class="keyword">let</span>&nbsp;esc_char&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="string">'\\'</span>,&nbsp;any]<br>
 <span class="keyword">let</span>&nbsp;start_vrb&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="string">"START"</span>,&nbsp;tab,&nbsp;<span class="string">"VERBATIM"</span>,&nbsp;nl]<br>
 <span class="keyword">let</span>&nbsp;vrb_line&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="constructor">Plus</span>&nbsp;(<span class="constructor">Compl</span>&nbsp;(<span class="constructor">Chars</span>&nbsp;<span class="string">"\r\n\t"</span>)),&nbsp;nl]<br>
 <span class="keyword">let</span>&nbsp;end_vrb&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="string">"END"</span>,&nbsp;tab,&nbsp;<span class="string">"VERBATIM"</span>,&nbsp;nl]<br>
@@ -131,9 +130,12 @@
 <span class="keyword">let</span>&nbsp;preamble_line&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;tab,&nbsp;<span class="constructor">Star</span>&nbsp;(<span class="constructor">Compl</span>&nbsp;(<span class="constructor">Chars</span>&nbsp;<span class="string">"\r\n"</span>)),&nbsp;nl]<br>
 <span class="keyword">let</span>&nbsp;nl_not_nl&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;nl,&nbsp;<span class="constructor">Compl</span>&nbsp;(<span class="constructor">Chars</span>&nbsp;<span class="string">"\n\r"</span>)]<br>
 <br>
+<span class="keyword">let</span>&nbsp;backslash&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;<span class="string">"\\"</span>]<br>
+<span class="keyword">let</span>&nbsp;backslash_string&nbsp;=&nbsp;[%sedlex.regexp?&nbsp;backslash,&nbsp;(ch_tag_or_id&nbsp;<span class="keywordsign">|</span>&nbsp;section&nbsp;<span class="keywordsign">|</span>&nbsp;pilcrow&nbsp;<span class="keywordsign">|</span>&nbsp;star&nbsp;<span class="keywordsign">|</span>&nbsp;backslash&nbsp;<span class="keywordsign">|</span>&nbsp;itm_id&nbsp;<span class="keywordsign">|</span>&nbsp;c_ref&nbsp;<span class="keywordsign">|</span>&nbsp;nte_ref&nbsp;<span class="keywordsign">|</span>&nbsp;nte_id)]<br>
+<br>
 <span class="comment">(*&nbsp;helper&nbsp;functions&nbsp;*)</span><br>
 <br>
-<span class="keyword">let</span>&nbsp;get_esc_char&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.sub&nbsp;s&nbsp;1&nbsp;(<span class="constructor">String</span>.length&nbsp;s&nbsp;-&nbsp;1)<br>
+<span class="keyword">let</span>&nbsp;get_esc_string&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.sub&nbsp;s&nbsp;1&nbsp;(<span class="constructor">String</span>.length&nbsp;s&nbsp;-&nbsp;1)<br>
 <span class="keyword">let</span>&nbsp;get_label&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=&nbsp;<span class="constructor">String</span>.sub&nbsp;s&nbsp;1&nbsp;(<span class="constructor">String</span>.length&nbsp;s&nbsp;-&nbsp;3)<br>
 <br>
 <span class="keyword">let</span>&nbsp;get_tag_or_id&nbsp;(s&nbsp;:&nbsp;string)&nbsp;:&nbsp;string&nbsp;=<br>
@@ -250,7 +252,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>%sedlex&nbsp;lexbuf&nbsp;<span class="keyword">with</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;start_preamble&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_preamble_and_return_token&nbsp;<span class="constructor">START_PREAMBLE</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;start_qtn&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;set_quotation_and_return_token&nbsp;<span class="constructor">START_QTN</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;esc_char&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ESC_CHAR</span>&nbsp;(get_esc_char&nbsp;(lexeme&nbsp;lexbuf))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;backslash_string&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">BACKSLASH_STRING</span>&nbsp;(get_esc_string&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;title_colon_nl_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">TITLE_COLON_NL_TAB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;author_colon_nl_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">AUTHOR_COLON_NL_TAB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;date_colon_nl_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">DATE_COLON_NL_TAB</span><br>
@@ -321,7 +323,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^&nbsp;lexeme&nbsp;lexbuf&nbsp;^&nbsp;<span class="string">"\""</span>)))<br>
 &nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_,&nbsp;<span class="keyword">true</span>,&nbsp;_,&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">match</span>%sedlex&nbsp;lexbuf&nbsp;<span class="keyword">with</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;esc_char&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ESC_CHAR</span>&nbsp;(get_esc_char&nbsp;(lexeme&nbsp;lexbuf))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;backslash_string&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">BACKSLASH_STRING</span>&nbsp;(get_esc_string&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;star&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">STAR</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;lbr&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">LBR</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;rbr&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">RBR</span><br>
@@ -361,7 +363,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;section&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">SECTION</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;pilcrow&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">PILCROW</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;txt&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">TXT</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;esc_char&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ESC_CHAR</span>&nbsp;(get_esc_char&nbsp;(lexeme&nbsp;lexbuf))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;backslash_string&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">BACKSLASH_STRING</span>&nbsp;(get_esc_string&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;_&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">ERROR</span><br>
