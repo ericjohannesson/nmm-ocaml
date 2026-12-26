@@ -742,7 +742,7 @@ if [ $exit_code -gt 0 ]; then
   printf '\e[1;31m%-6s\e[m\n' "nmm-ocaml: run 'cat tests/test.log' for more info" 1>&2
   exit $exit_code
 else
-#  rm -f test.log
+  rm -f test.log
   printf '\e[1;32m%-6s\e[m\n' "nmm-ocaml: all tests PASSED"
 fi
 
