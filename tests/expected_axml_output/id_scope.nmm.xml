@@ -184,10 +184,10 @@
 <cs_txt_unit_wysiwyg> is ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:intro]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:intro]’ and thus has no scope-defining</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’ and thus has no scope-defining</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>

@@ -131,10 +131,10 @@
 <cs_txt_unit_wysiwyg>, by using ‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:par:GBL]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:par:GBL]’.</cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’.</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 </cs_txt_units>
 </cs_txt_line>
@@ -172,10 +172,10 @@
 <cs_txt_unit_wysiwyg>‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:par_default_scope]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:par_default_scope]’: </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’: </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -207,10 +207,10 @@
 <cs_txt_unit_wysiwyg>‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:par:GBL]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:par:GBL]’:           </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’:           </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -243,10 +243,10 @@
 <cs_txt_unit_wysiwyg>‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:par:SEC]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:par:SEC]’:           </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’:           </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -355,10 +355,10 @@
 <cs_txt_unit_wysiwyg>‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:par_default_scope]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:par_default_scope]’: </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’: </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -390,10 +390,10 @@
 <cs_txt_unit_wysiwyg>‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:par:GBL]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:par:GBL]’:           </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’:           </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
@@ -426,10 +426,10 @@
 <cs_txt_unit_wysiwyg>‘</cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_esc>
-<cs_txt_unit_esc>[</cs_txt_unit_esc>
+<cs_txt_unit_esc>[PAR:par:SEC]</cs_txt_unit_esc>
 </cu_txt_unit_esc>
 <cu_txt_unit_wysiwyg>
-<cs_txt_unit_wysiwyg>PAR:par:SEC]’:           </cs_txt_unit_wysiwyg>
+<cs_txt_unit_wysiwyg>’:           </cs_txt_unit_wysiwyg>
 </cu_txt_unit_wysiwyg>
 <cu_txt_unit_c_ref>
 <cs_txt_unit_c_ref>
