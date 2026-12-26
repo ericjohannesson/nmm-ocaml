@@ -151,7 +151,7 @@ let help_msg : string =
 
 let help_msg_of_command (command : string) : string =
   match command with
-  | "" -> "Usage:\n  " ^ usage_msg
+  | "" -> "Usage:\n" ^ usage_msg
   | _ -> (
       let usage_msg : string =
         match usage_msg_of_command command with
