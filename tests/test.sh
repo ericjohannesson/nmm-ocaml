@@ -19,8 +19,8 @@ test_default_css () {
 }
 
 
-test_xml_schemas () {
-  echo -n 'test_xml_schemas:'
+check_xml_schemas () {
+  echo -n 'check_xml_schemas:'
   local exit_code=0
   local curr_code=0
   mkdir -p dtd_output
@@ -603,7 +603,7 @@ make_tests () {
   local exit_code=0
   local curr_code=0
 
-  test_xml_schemas
+  check_xml_schemas
     curr_code=$?
     if [ $curr_code -gt 0 ]; then
       exit_code=$curr_code
@@ -729,7 +729,6 @@ make_tests () {
       exit_code=$curr_code
     fi
 
-  echo "all tests:$exit_code"
   return $exit_code
 }
 
