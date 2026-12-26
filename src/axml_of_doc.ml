@@ -614,29 +614,6 @@ let unite_axml_qtn_units_wysiwyg (xml_list : Xml.xml list) : Xml.xml =
         Xml.Element ("cs_qtn_unit_wysiwyg", [], [ Xml.PCData (aux xml_list "") ]);
       ] )
 
-let normalize_axml_txt_units (xml_list : Xml.xml list) : Xml.xml list =
-  let rec aux (lst : Xml.xml list) (acc_list : Xml.xml list)
-      (acc_wysiwyg : Xml.xml list) =
-    match lst with
-    | [] -> (
-        match acc_wysiwyg with
-        | [] -> acc_list
-        | _ :: _ ->
-            unite_axml_txt_units_wysiwyg (List.rev acc_wysiwyg) :: acc_list)
-    | hd :: tl -> (
-        match (hd, acc_wysiwyg) with
-        | Xml.Element ("cu_txt_unit_wysiwyg", _, [ xml ]), _ ->
-            aux tl acc_list (xml :: acc_wysiwyg)
-        | _, _ :: _ ->
-            aux tl
-              (hd
-              :: unite_axml_txt_units_wysiwyg (List.rev acc_wysiwyg)
-              :: acc_list)
-              []
-        | _, [] -> aux tl (hd :: acc_list) [])
-  in
-  List.rev (aux xml_list [] [])
-
 let normalize_axml_qtn_units (xml_list : Xml.xml list) : Xml.xml list =
   let rec aux (lst : Xml.xml list) (acc_list : Xml.xml list)
       (acc_wysiwyg : Xml.xml list) =
@@ -669,6 +646,29 @@ let rec normalize_axml (xml : Xml.xml) : Xml.xml =
   | Xml.Element (tag, attr_list, xml_list) ->
       Xml.Element (tag, attr_list, List.map normalize_axml xml_list)
   | Xml.PCData s -> Xml.PCData s
+
+and normalize_axml_txt_units (xml_list : Xml.xml list) : Xml.xml list =
+  let rec aux (lst : Xml.xml list) (acc_list : Xml.xml list)
+      (acc_wysiwyg : Xml.xml list) =
+    match lst with
+    | [] -> (
+        match acc_wysiwyg with
+        | [] -> acc_list
+        | _ :: _ ->
+            unite_axml_txt_units_wysiwyg (List.rev acc_wysiwyg) :: acc_list)
+    | hd :: tl -> (
+        match (hd, acc_wysiwyg) with
+        | Xml.Element ("cu_txt_unit_wysiwyg", _, [ xml ]), _ ->
+            aux tl acc_list (xml :: acc_wysiwyg)
+        | _, _ :: _ ->
+            aux tl
+              (normalize_axml hd
+              :: unite_axml_txt_units_wysiwyg (List.rev acc_wysiwyg)
+              :: acc_list)
+              []
+        | _, [] -> aux tl (normalize_axml hd :: acc_list) [])
+  in
+  List.rev (aux xml_list [] [])
 
 (* axml.dtd *)
 
