@@ -566,6 +566,12 @@ let default_css (tab_length : string) (margin_left : string) : string =
   float : none;
 }
 
+.sec.blks > .sec_main {
+  margin-left : "
+  ^ margin_left
+  ^ "
+}
+
 /************** PAR *********************/
 
 .par + .par {
@@ -614,12 +620,6 @@ let default_css (tab_length : string) (margin_left : string) : string =
 
 .par_tag.hdr + .blk.txt {
   display : inline;
-}
-
-.sec_main > .blk {
-  margin-left : "
-  ^ margin_left
-  ^ ";
 }
 
 .blk.txt {
