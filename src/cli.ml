@@ -102,16 +102,23 @@ let indent_description : string =
 
 let txt_margin_description : string =
   "
-      Set the size of the left margin, which is reserved for section- and
-      paragraph-labels. Default is 2 plus the number of characters of the
-      longest label.
+      Set the size of the left margin (which is reserved for section- and
+      paragraph-labels) in number of characters. Default is 2 plus the number
+      of characters of the longest label.
+"
+
+let html_margin_description : string =
+  "
+      Set the size of the left margin (which is reserved for section- and
+      paragraph-labels) in number of rem:s. Default is to adjust the size
+      according to the length of the longest label.
 "
 
 let allow_custom_numbering_description : string =
   "
       If the first numbered block in an uninterrupted sequence of blocks
       on a certain level has a custom label '[1]', '[a]', or '[i]',
-      then all subsequent blocks in that sequence are labeled accordingly.
+      then all subsequent blocks in that sequence are numbered accordingly.
 "
 
 let axml_options : (string * string) list =
@@ -159,7 +166,7 @@ let html_options : (string * string) list =
     [
       exml_options;
       [
-        ("--margin NON-NEGATIVE-INTEGER", "");
+        ("--margin NON-NEGATIVE-INTEGER", html_margin_description);
         ("--indent NON-NEGATIVE-INTEGER", indent_description);
         ("--lang ISO-LANGUAGE-CODE", "");
         ("--internal-css PATH-TO-CSS-FILE", "");
