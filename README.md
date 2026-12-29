@@ -85,6 +85,9 @@ Usage:
     --width NON-NEGATIVE-INTEGER
     --quiet
     --trim
+
+For more information, run
+  nmm-ocaml { txt-of-nmm | html-of-nmm | ... } -h
 ```
 
 ## Install pre-built binary on debian-based linux with apt

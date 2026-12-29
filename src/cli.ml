@@ -45,63 +45,131 @@ let usage_msg : string =
   ]"
 
 let stdin_msg : string =
-  "  In cases where '-' may be provided instead of a path, the program
-  reads from standard input."
+  "
+  In cases where '-' may be provided instead of a path, the program
+  reads from standard input.
+"
 
-let axml_options : string list = [ "--tags PATH-TO-TSV-FILE" ]
+let tags_description : string =
+  "
+      Choose a tsv-file each line of which specifies a custom tag
+      according to the format
 
-let nmm_options : string list =
+        [sg.tag]      TAB [pl.tag]      TAB
+        [sg.ref-form] TAB
+        [sg.lbl-form] TAB [pl.ref-form] TAB
+                          [pl.lbl-form]
+"
+
+let numbering_description : string =
+  "
+      The default is 'a1i', which means that
+        numbered items on level 0 are labeled '(a)', '(b)', '(c)',... 
+        numbered items on level 1 are labeled '(1)', '(2)', '(3)',...
+        numbered items on level 2 are labeled '(i)', '(ii)', '(iii)',...
+"
+
+let trim_desription : string =
+  "
+      Remove leading and trailing spaces on each line,
+      except in verbatim and displayed blocks.
+"
+
+let quiet_description : string = "
+      Supress warnings.
+"
+
+let nmm_width_description : string =
+  "
+      Set the total width of your document in characters (default is 68).
+"
+
+let txt_width_description : string =
+  "
+      Set the total width of your document (including the left margin)
+      in characters. Default is either 80, or 68 plus the size of the
+      left margin ─ whichever is smaller.
+"
+
+let blind_description : string = "
+      Omit authors.
+"
+
+let indent_description : string =
+  "
+      Set the number of characters corresponding to a tab (default is 6).
+"
+
+let txt_margin_description : string =
+  "
+      Set the size of the left margin, which is reserved for section- and
+      paragraph-labels. Default is 2 plus the number of characters of the
+      longest label.
+"
+
+let allow_custom_numbering_description : string =
+  "
+      If the first numbered block in an uninterrupted sequence of blocks
+      on a certain level has a custom label '[1]', '[a]', or '[i]',
+      then all subsequent blocks in that sequence are labeled accordingly.
+"
+
+let axml_options : (string * string) list =
+  [ ("--tags PATH-TO-TSV-FILE", tags_description) ]
+
+let nmm_options : (string * string) list =
   List.concat
     [
       axml_options;
       [
-        "--indent NON-NEGATIVE-INTEGER";
-        "--width NON-NEGATIVE-INTEGER";
-        "--quiet";
-        "--trim";
+        ("--indent NON-NEGATIVE-INTEGER", indent_description);
+        ("--width NON-NEGATIVE-INTEGER", nmm_width_description);
+        ("--quiet", quiet_description);
+        ("--trim", trim_desription);
       ];
     ]
 
-let exml_options : string list =
+let exml_options : (string * string) list =
   List.concat
     [
       axml_options;
       [
-        "--numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }";
-        "--allow-custom-numbering";
-        "--quiet";
-        "--blind";
+        ( "--numbering { a1i | ai1 | 1ai | 1ia | ia1 | i1a }",
+          numbering_description );
+        ("--allow-custom-numbering", allow_custom_numbering_description);
+        ("--quiet", quiet_description);
+        ("--blind", blind_description);
       ];
     ]
 
-let txt_options : string list =
+let txt_options : (string * string) list =
   List.concat
     [
       exml_options;
       [
-        "--margin NON-NEGATIVE-INTEGER";
-        "--indent NON-NEGATIVE-INTEGER";
-        "--width NON-NEGATIVE-INTEGER";
-        "--trim";
+        ("--margin NON-NEGATIVE-INTEGER", txt_margin_description);
+        ("--indent NON-NEGATIVE-INTEGER", indent_description);
+        ("--width NON-NEGATIVE-INTEGER", txt_width_description);
+        ("--trim", trim_desription);
       ];
     ]
 
-let html_options : string list =
+let html_options : (string * string) list =
   List.concat
     [
       exml_options;
       [
-        "--margin NON-NEGATIVE-INTEGER";
-        "--indent NON-NEGATIVE-INTEGER";
-        "--lang ISO-LANGUAGE-CODE";
-        "--internal-css PATH-TO-CSS-FILE";
-        "--external-css URI";
-        "--print-only-body";
-        "--print-only-css";
+        ("--margin NON-NEGATIVE-INTEGER", "");
+        ("--indent NON-NEGATIVE-INTEGER", indent_description);
+        ("--lang ISO-LANGUAGE-CODE", "");
+        ("--internal-css PATH-TO-CSS-FILE", "");
+        ("--external-css URI", "");
+        ("--print-only-body", "");
+        ("--print-only-css", "");
       ];
     ]
 
-let options_of_command (command : string) : string list =
+let options_of_command (command : string) : (string * string) list =
   match command with
   | "txt-of-nmm" | "txt-of-axml" -> txt_options
   | "html-of-nmm" | "html-of-axml" -> html_options
@@ -111,7 +179,10 @@ let options_of_command (command : string) : string list =
   | "nmm-of-nmm" -> nmm_options
   | _ -> []
 
-let options_msg_of_command (command : string) : string =
+let string_of_option (verbose : bool) ((o, d) : string * string) : string =
+  match verbose with false -> o | true -> String.concat "\n      " [ o; d ]
+
+let options_msg_of_command (verbose : bool) (command : string) : string =
   match options_of_command command with
   | [] -> ""
   | options ->
@@ -119,34 +190,40 @@ let options_msg_of_command (command : string) : string =
         [
           "\n  OPTIONS:\n";
           "    ";
-          String.concat "\n    " (options_of_command command);
+          String.concat "\n    " (List.map (string_of_option verbose) options);
         ]
+
+let run_msg : string =
+  "For more information, run
+  nmm-ocaml { txt-of-nmm | html-of-nmm | ... } -h"
 
 let help_msg : string =
   String.concat ""
     [
       "Usage:\n";
       usage_msg;
-      "\n\n";
+      "\n";
       stdin_msg;
-      "\n\n";
+      "\n";
       "  TXT-OPTIONS:\n    ";
-      String.concat "\n    " txt_options;
+      String.concat "\n    " (List.map (string_of_option false) txt_options);
       "\n\n";
       "  HTML-OPTIONS:\n    ";
-      String.concat "\n    " html_options;
+      String.concat "\n    " (List.map (string_of_option false) html_options);
       "\n\n";
       "  EXML-OPTIONS:";
       "\n    ";
-      String.concat "\n    " exml_options;
+      String.concat "\n    " (List.map (string_of_option false) exml_options);
       "\n\n";
       "  AXML-OPTIONS:";
       "\n    ";
-      String.concat "\n    " axml_options;
+      String.concat "\n    " (List.map (string_of_option false) axml_options);
       "\n\n";
       "  NMM-OPTIONS:";
       "\n    ";
-      String.concat "\n    " nmm_options;
+      String.concat "\n    " (List.map (string_of_option false) nmm_options);
+      "\n\n";
+      run_msg;
     ]
 
 let help_msg_of_command (command : string) : string =
@@ -158,7 +235,7 @@ let help_msg_of_command (command : string) : string =
         | "" -> String.concat " " [ "nmm-ocaml"; command ]
         | s -> String.concat " " [ "nmm-ocaml"; command; s ]
       in
-      match options_msg_of_command command with
+      match options_msg_of_command true command with
       | "" -> String.concat "\n  " [ "Usage:"; usage_msg ]
       | s -> String.concat "\n  " [ "Usage:"; usage_msg; s ])
 
