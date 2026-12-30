@@ -261,7 +261,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;author_colon_nl_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">AUTHOR_COLON_NL_TAB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;date_colon_nl_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">DATE_COLON_NL_TAB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;abstract_colon_nl_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ABSTRACT_COLON_NL_TAB</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;ch_tag_or_id_nl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">CH_TAG_OR_ID_NL</span>&nbsp;(remove_nls&nbsp;(lexeme&nbsp;lexbuf))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;ch_tag_or_id_nl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">CH_TAG_OR_ID_NL</span>&nbsp;(<span class="constructor">String</span>.trim&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nte_ref&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">NTE_REF</span>&nbsp;(lexeme&nbsp;lexbuf,&nbsp;increase_nte_count_and_return_previous&nbsp;())<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;c_ref&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">C_REF</span>&nbsp;(lexeme&nbsp;lexbuf)<br>
@@ -285,8 +285,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="constructor">DSP_CUSTOM_TAB</span>&nbsp;(get_label&nbsp;(lexeme&nbsp;lexbuf)))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_auto_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_AUTO_TAB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_custom_tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_CUSTOM_TAB</span>&nbsp;(get_label&nbsp;(lexeme&nbsp;lexbuf))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_auto_tab_id_nls&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_AUTO_TAB_ID</span>&nbsp;(remove_nls&nbsp;(lexeme&nbsp;lexbuf))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_custom_tab_id_nls&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_CUSTOM_TAB_ID</span>&nbsp;(remove_nls&nbsp;(lexeme&nbsp;lexbuf))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_auto_tab_id_nls&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_AUTO_TAB_ID</span>&nbsp;(<span class="constructor">String</span>.trim&nbsp;(lexeme&nbsp;lexbuf))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;itm_custom_tab_id_nls&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">ITM_CUSTOM_TAB_ID</span>&nbsp;(<span class="constructor">String</span>.trim&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nl&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span>&nbsp;_&nbsp;:&nbsp;unit&nbsp;=&nbsp;skip_newlines&nbsp;lexbuf&nbsp;<span class="keyword">in</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="constructor">NL</span><br>
@@ -318,7 +318,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;tab_tab_end_vrb&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;reset_verbatim_and_return_token&nbsp;<span class="constructor">TAB_TAB_END_VRB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;tab_tab_tab_end_vrb&nbsp;<span class="keywordsign">-&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reset_verbatim_and_return_token&nbsp;<span class="constructor">TAB_TAB_TAB_END_VRB</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;vrb_line_nl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">VRB_LINE</span>&nbsp;(remove_nls&nbsp;(lexeme&nbsp;lexbuf))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;vrb_line_nl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">VRB_LINE</span>&nbsp;(<span class="constructor">String</span>.trim&nbsp;(lexeme&nbsp;lexbuf))<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;nl&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">VRB_LINE_EMPTY</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;tab&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">TAB</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keywordsign">|</span>&nbsp;backslash&nbsp;<span class="keywordsign">-&gt;</span>&nbsp;<span class="constructor">BACKSLASH</span><br>

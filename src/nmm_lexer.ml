@@ -232,7 +232,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | author_colon_nl_tab -> AUTHOR_COLON_NL_TAB
       | date_colon_nl_tab -> DATE_COLON_NL_TAB
       | abstract_colon_nl_tab -> ABSTRACT_COLON_NL_TAB
-      | ch_tag_or_id_nl -> CH_TAG_OR_ID_NL (remove_nls (lexeme lexbuf))
+      | ch_tag_or_id_nl -> CH_TAG_OR_ID_NL (String.trim (lexeme lexbuf))
       | nte_ref ->
           NTE_REF (lexeme lexbuf, increase_nte_count_and_return_previous ())
       | c_ref -> C_REF (lexeme lexbuf)
@@ -256,8 +256,8 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
             (DSP_CUSTOM_TAB (get_label (lexeme lexbuf)))
       | itm_auto_tab -> ITM_AUTO_TAB
       | itm_custom_tab -> ITM_CUSTOM_TAB (get_label (lexeme lexbuf))
-      | itm_auto_tab_id_nls -> ITM_AUTO_TAB_ID (remove_nls (lexeme lexbuf))
-      | itm_custom_tab_id_nls -> ITM_CUSTOM_TAB_ID (remove_nls (lexeme lexbuf))
+      | itm_auto_tab_id_nls -> ITM_AUTO_TAB_ID (String.trim (lexeme lexbuf))
+      | itm_custom_tab_id_nls -> ITM_CUSTOM_TAB_ID (String.trim (lexeme lexbuf))
       | nl ->
           let _ : unit = skip_newlines lexbuf in
           NL
@@ -289,7 +289,7 @@ let token (lexbuf : Sedlexing.lexbuf) : Nmm_parser.token =
       | tab_tab_end_vrb -> reset_verbatim_and_return_token TAB_TAB_END_VRB
       | tab_tab_tab_end_vrb ->
           reset_verbatim_and_return_token TAB_TAB_TAB_END_VRB
-      | vrb_line_nl -> VRB_LINE (remove_nls (lexeme lexbuf))
+      | vrb_line_nl -> VRB_LINE (String.trim (lexeme lexbuf))
       | nl -> VRB_LINE_EMPTY
       | tab -> TAB
       | backslash -> BACKSLASH
